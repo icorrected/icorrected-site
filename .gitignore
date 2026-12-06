@@ -1,0 +1,9 @@
+﻿# أسرار وملفات محلية: لا تُرفع أبدًا
+.env
+.env.*
+.dev.vars
+node_modules/
+.wrangler/
+*.pem
+*.key
+Thumbs.db
