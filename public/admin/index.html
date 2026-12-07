@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>إدارة iCorrected</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: right-hand sidebar (RTL), one page at a time, summary first then detail */
+:root{
+  --bg:#f4f3f1; --surface:#ffffff; --surface2:#efeeeb; --line:#e0ded9; --fg:#1b1a19; --mute:#6b6862;
+  --brand:#d6303a; --ink:#1b1a19; --onink:#ffffff;
+  --good:#16794a; --goodbg:#e2f3ea; --warn:#9a5b00; --warnbg:#fbefd5; --crit:#b42318; --critbg:#fbe4e1; --info:#1d5fa8; --infobg:#e1edf9;
+  --c1:#1d5fa8; --c2:#d6303a; --c3:#16794a;
+  --font:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e0e0f; --surface:#171718; --surface2:#1f1f21; --line:#2b2b2e; --fg:#ecebe8; --mute:#9a978f;
+  --brand:#ef4a53; --ink:#ecebe8; --onink:#0e0e0f;
+  --good:#4cc790; --goodbg:#12301f; --warn:#e8b04a; --warnbg:#33260c; --crit:#ff7b70; --critbg:#3a1613; --info:#6fb0f2; --infobg:#10253b;
+  --c1:#6fb0f2; --c2:#ef4a53; --c3:#4cc790; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0e0f; --surface:#171718; --surface2:#1f1f21; --line:#2b2b2e; --fg:#ecebe8; --mute:#9a978f;
+  --brand:#ef4a53; --ink:#ecebe8; --onink:#0e0e0f;
+  --good:#4cc790; --goodbg:#12301f; --warn:#e8b04a; --warnbg:#33260c; --crit:#ff7b70; --critbg:#3a1613; --info:#6fb0f2; --infobg:#10253b;
+  --c1:#6fb0f2; --c2:#ef4a53; --c3:#4cc790; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.6}
+*{box-sizing:border-box}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:24px}
+nav.side{position:sticky;top:0;align-self:start;padding:20px 0;display:flex;flex-direction:column;gap:4px;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.brand b{display:block;font-size:15px}.brand span{color:var(--mute);font-size:12px}
+nav.side a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--mute);text-decoration:none;font-weight:500;border:1px solid transparent}
+nav.side a:hover{background:var(--surface2);color:var(--fg)}
+nav.side a[aria-current="page"]{background:var(--surface);color:var(--fg);border-color:var(--line);font-weight:600}
+nav.side a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
+nav.side .grow{flex:1}
+.sample{font-size:11.5px;color:var(--warn);background:var(--warnbg);border-radius:8px;padding:8px 10px}
+main{padding:22px 0 60px;min-width:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:22px;margin:0;font-weight:700}.sub{color:var(--mute);margin:2px 0 0}
+h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:9px;padding:7px 13px;cursor:pointer}
+.btn:hover{background:var(--surface2)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.btn.pri{background:var(--ink);color:var(--onink);border-color:var(--ink)}.btn.pri:hover{opacity:.9}
+.btn.sm{padding:3px 9px;font-size:12.5px}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.kpi .l{color:var(--mute);font-size:12.5px;display:flex;justify-content:space-between;gap:6px}
+.kpi .v{font-family:var(--mono);font-size:27px;font-weight:500;letter-spacing:-.02em;margin:4px 0 2px;direction:ltr;text-align:right}
+.kpi .v small{font-size:13px;color:var(--mute);margin-inline-start:4px;font-family:var(--font)}
+.kpi .d{font-size:12.5px;color:var(--mute)}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.p-good{background:var(--goodbg);color:var(--good)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-crit{background:var(--critbg);color:var(--crit)}.p-info{background:var(--infobg);color:var(--info)}.p-mute{background:var(--surface2);color:var(--mute)}
+.alerts{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.alert{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);border-inline-start-width:4px}
+.alert.warn{border-inline-start-color:var(--warn)}.alert.crit{border-inline-start-color:var(--crit)}.alert.info{border-inline-start-color:var(--info)}
+.alert span.grow{flex:1}
+table{width:100%;border-collapse:collapse}
+.tw{overflow-x:auto}
+th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{font-family:var(--mono);direction:ltr;text-align:left}
+tbody tr.row{cursor:pointer}tbody tr.row:hover{background:var(--surface2)}tbody tr.sel{background:var(--surface2)}
+tbody tr:last-child td{border-bottom:0}
+.bar{height:6px;border-radius:9px;background:var(--surface2);overflow:hidden}.bar i{display:block;height:100%;background:var(--c1)}
+label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
+input,select,textarea{font:inherit;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:7px 10px}
+input[type=number]{font-family:var(--mono);direction:ltr;text-align:left}
+textarea{min-height:92px;resize:vertical}
+.fgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:embed}
+.note{color:var(--mute);font-size:12.5px}
+.tabs{display:inline-flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:500;border:0;background:none;color:var(--mute);padding:5px 14px;border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--mute);font-family:var(--mono);font-size:10px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-top:6px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.detail{border:1px dashed var(--line);border-radius:12px;padding:16px;margin-top:14px;background:var(--surface)}
+.bubble{background:var(--goodbg);color:var(--fg);border-radius:12px 12px 12px 3px;padding:10px 12px;max-width:340px;white-space:pre-wrap}
+.phone{background:var(--surface2);border-radius:14px;padding:14px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}.step .no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);background:var(--surface2);font-weight:500}
+.step.done .no{background:var(--goodbg);color:var(--good)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--onink);padding:9px 16px;border-radius:10px;font-weight:500;z-index:30;max-width:90vw}
+ul.plain{margin:0;padding-inline-start:18px}ul.plain li{margin:3px 0}
+.email{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.email:last-child{border-bottom:0}.email b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:12px 0;gap:6px;border-bottom:1px solid var(--line)}
+  nav.side .brand{margin:0 0 0 10px}nav.side .brand span,nav.side .grow,nav.side .sample{display:none}
+  nav.side a{white-space:nowrap}
+}
+@media (prefers-reduced-motion:no-preference){.page{animation:in .25s ease}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+
+body{margin:0}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gbox{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+#adm[hidden],#gate[hidden]{display:none!important}
+</style></head><body>
+<div id="gate" dir="rtl" lang="ar"><div class="gbox">
+ <div class="brand"><div class="logo">ic</div><div><b>iCorrected</b><span>لوحة الإدارة</span></div></div>
+ <p id="gmsg" class="note">جارٍ التحقق…</p>
+ <form id="gform" hidden novalidate>
+  <label for="ge">البريد</label><input id="ge" type="email" dir="ltr" autocomplete="email">
+  <label for="gp" style="margin-top:10px">كلمة السر</label><input id="gp" type="password" dir="ltr" autocomplete="current-password">
+  <button class="btn pri" id="gb" type="submit" style="margin-top:14px;width:100%">دخول</button>
+ </form>
+ <div id="gden" hidden><button class="btn" id="gout" type="button">خروج</button> <a class="btn" href="/">الموقع</a></div>
+</div></div>
+<div id="adm" hidden><div class="app" id="admRoot" dir="rtl" lang="ar">
+<nav class="side" aria-label="التنقل">
+  <div class="brand"><div class="logo">ic</div><div><b>iCorrected</b><span>لوحة الإدارة</span></div></div>
+  <a href="#overview" data-p="overview"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>نظرة عامة</a>
+  <a href="#teachers" data-p="teachers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.8.7 3 2.4 3.3 5"/></svg>الأساتذة</a>
+  <a href="#cc" data-p="cc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a3.5 3.5 0 100 5.6"/></svg>قيمة CC</a>
+  <a href="#money" data-p="money"><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/></svg>المال والمصاريف</a>
+  <a href="#inbox" data-p="inbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>البريد وواتساب</a>
+  <a href="#announce" data-p="announce"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10H4zM18 9a4 4 0 010 6"/></svg>الإعلانات</a>
+  <a href="#admins" data-p="admins"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/></svg>فريق الإدارة</a>
+  <a href="#plan" data-p="plan"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>الخطة والتقدير</a>
+  <div class="grow"></div>
+  <button class="btn sm" id="out" type="button">خروج</button>
+  <div class="sample">الحسابات والأرصدة حقيقية من Supabase. أي رقم موسوم «مثال» أو كل ما في بقية الصفحات تصميم فقط حتى نبنيه.</div>
+</nav>
+<main id="main"></main>
+</div>
+<div id="toast" class="toast" hidden></div></div>
+<script src="/config.js"></script>
+<script src="/vendor/supabase.js"></script>
+<script>
+(function(){
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nz(v){return v==null?'—':v}
+var $=function(s,r){return (r||document).querySelector(s)};
+var fmt=function(n,d){return Number(n).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2600)}
+
+/* ---------- sample data ---------- */
+var TEACH=[];
+var HIST=[{d:'2026-12-01',v:0.38,by:'مالك',n:'تحديث أسعار Haiku'},{d:'2026-11-12',v:0.42,by:'مالك',n:'سعر الدولار'},{d:'2026-10-30',v:0.45,by:'مالك',n:'إطلاق التجربة'}];
+var MAILS=[
+ {f:'أستاذ T-007',s:'لم يصلني الرصيد بعد الدفع',tag:'دفع',t:'قبل 12 د',u:1},
+ {f:'أستاذ T-010',s:'الورقة الثالثة قُرئت خطأ',tag:'دعم',t:'قبل ساعة',u:1},
+ {f:'مصرف الدفع',s:'إشعار تسوية أسبوعية',tag:'مالي',t:'قبل 3 ساعات',u:0},
+ {f:'Anthropic',s:'Your credit balance is running low',tag:'خدمة',t:'أمس',u:1},
+ {f:'أستاذ جديد',s:'سؤال قبل الاشتراك: هل يدعم الفرنسية؟',tag:'مبيعات',t:'أمس',u:0},
+ {f:'Supabase',s:'Project usage summary',tag:'خدمة',t:'قبل يومين',u:0}
+];
+var ANN=[
+ {t:'التحديث 2.1: تصحيح أسرع بنمط «توفير»',tg:'البرنامج + الهاتف',s:'منشور',d:'05 ديسمبر'},
+ {t:'صيانة قصيرة مساء الجمعة',tg:'الجميع',s:'مسودة',d:'—'},
+ {t:'فرض الدورة الأولى: نصائح لجودة المسح',tg:'الموقع',s:'منشور',d:'28 نوفمبر'}
+];
+
+/* ---------- tiny SVG charts ---------- */
+function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280}}
+function lineChart(el,series,labels,o){
+  o=o||{};var W=640,H=o.h||220,P={l:40,r:10,t:10,b:22};
+  var max=0;series.forEach(function(s){s.v.forEach(function(x){if(x>max)max=x})});max=Math.ceil(max*1.1/10)*10||10;
+  var n=series[0].v.length;var x=function(i){return P.l+(W-P.l-P.r)*i/(n-1)};var y=function(v){return P.t+(H-P.t-P.b)*(1-v/max)};
+  var g='';for(var k=0;k<=4;k++){var gv=max*k/4;g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(gv)+'" y2="'+y(gv)+'" stroke="var(--line)"/><text x="'+(P.l-6)+'" y="'+(y(gv)+3)+'" text-anchor="end">'+fmt(gv)+'</text>'}
+  [0,Math.floor(n/2),n-1].forEach(function(i){g+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="'+(i==0?'start':i==n-1?'end':'middle')+'">'+labels[i]+'</text>'});
+  var p='';series.forEach(function(s){
+    var d=s.v.map(function(v,i){return (i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)}).join(' ');
+    if(s.fill)p+='<path d="'+d+' L'+x(n-1)+' '+y(0)+' L'+x(0)+' '+y(0)+'Z" fill="'+s.c+'" opacity=".12"/>';
+    p+='<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+x(n-1)+'" cy="'+y(s.v[n-1])+'" r="3.5" fill="'+s.c+'"><title>'+s.n+': '+fmt(s.v[n-1],o.d)+'</title></circle>'});
+  el.innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(o.label||'مخطط')+'">'+g+p+'</svg>'+
+   '<div class="legend">'+series.map(function(s){return '<span><i style="background:'+s.c+'"></i>'+s.n+'</span>'}).join('')+'</div>';
+}
+function days(n){var a=[];for(var i=n-1;i>=0;i--){var d=new Date(2026,11,7-i);a.push((d.getDate())+'/'+(d.getMonth()+1))}return a}
+function kpi(l,v,u,d,pill){return '<div class="card kpi"><div class="l"><span>'+l+'</span>'+(pill||'')+'</div><div class="v">'+v+(u?'<small>'+u+'</small>':'')+'</div><div class="d">'+d+'</div></div>'}
+function head(t,s,extra){return '<div class="top"><div><h1>'+t+'</h1><p class="sub">'+s+'</p></div><div class="row2">'+(extra||'')+'</div></div>'}
+
+/* ---------- pages ---------- */
+var P={};
+P.overview=function(m){
+  var tot=TEACH.reduce(function(a,t){a.cc+=t.cc;return a},{cc:0});
+  var conf=TEACH.filter(function(t){return t.conf}).length;var EX='<span class="pill p-mute">مثال</span>',RL='<span class="pill p-good">حقيقي</span>';
+  m.innerHTML=head('نظرة عامة','الأرقام الموسومة «حقيقي» من Supabase، والبقية أمثلة حتى نبنيها','<button class="btn" id="rf">تحديث</button>')+
+  '<div class="alerts">'+
+   '<div class="alert warn"><span class="pill p-warn">تنبيه</span><span class="grow">رصيد Anthropic يكفي نحو <b class="mono">18</b> يومًا بمعدل الاستهلاك الحالي. اشحن قبل 25 ديسمبر.</span><a class="btn sm" href="#money">التفاصيل</a></div>'+
+   '<div class="alert crit"><span class="pill p-crit">عاجل</span><span class="grow">أستاذ دفع ولم يصله الرصيد (T-007). راجع البريد.</span><a class="btn sm" href="#inbox">افتح</a></div>'+
+   '<div class="alert info"><span class="pill p-info">معلومة</span><span class="grow">قيمة CC المحسوبة اليوم أقل من المنشورة بـ <b class="mono">2.1%</b>. الفرق ضمن الحد، لا يلزم تغيير.</span><a class="btn sm" href="#cc">احسب</a></div>'+
+  '</div>'+
+  '<div class="grid g4">'+
+   kpi('الحسابات المسجلة',TEACH.length,'',conf+' منها مؤكَّد البريد',RL)+
+   kpi('رصيد Anthropic','38.40','$','معدل الصرف 2.10$ يوميًا',EX)+
+   kpi('إيراد ديسمبر','4,860','MAD','بعد رسوم الدفع: 4,714',EX)+
+   kpi('كلفة الذكاء الاصطناعي','1,120','MAD','23% من الإيراد',EX)+
+  '</div><div class="grid g4" style="margin-top:14px">'+
+   kpi('الأقسام عند الأساتذة','—','','تصل من البرنامج عند المزامنة (لاحقًا)')+
+   kpi('عدد التلاميذ','—','','أعداد فقط، لا أسماء ولا نقط (لاحقًا)')+
+   kpi('أوراق صُححت هذا الشهر','—','','يسجلها وسيط Anthropic (لاحقًا)')+
+   kpi('رصيد CC غير المستهلك',fmt(tot.cc),'CC','التزام علينا: ≈ '+fmt(tot.cc*0.38)+' MAD',RL)+
+  '</div>'+
+  '<div class="grid g2" style="margin-top:14px"><div class="card"><h2>الإيراد مقابل كلفة الذكاء الاصطناعي (30 يومًا، MAD)</h2><div id="c1"></div></div>'+
+  '<div class="card"><h2>الأساتذة حسب الحالة</h2><div id="st"></div><h2 style="margin-top:18px">آخر الأحداث</h2><ul class="plain note" style="line-height:2">'+
+   '<li>أستاذ T-011 اشترى 500 CC · قبل 40 د</li><li>أستاذ جديد سجّل وأكد بريده · قبل ساعة</li><li>أستاذ T-010 وصل رصيده إلى 0 · قبل ساعتين</li><li>أُرسل إعلان «التحديث 2.1» · 5 ديسمبر</li></ul></div></div>';
+  var r=rnd(7),rev=[],cost=[];for(var i=0;i<30;i++){var v=60+r()*140+i*2.5;rev.push(Math.round(v));cost.push(Math.round(v*(0.2+r()*0.08)))}
+  lineChart($('#c1'),[{n:'الإيراد',v:rev,c:'var(--c1)',fill:1},{n:'كلفة AI',v:cost,c:'var(--c2)'}],days(30),{label:'الإيراد مقابل الكلفة'});
+  var cnt={};TEACH.forEach(function(t){cnt[t.st]=(cnt[t.st]||0)+1});
+  $('#st').innerHTML=Object.keys(cnt).map(function(k){return '<div class="row2" style="margin:7px 0"><span style="width:96px">'+k+'</span><div class="bar" style="flex:1"><i style="width:'+(cnt[k]/TEACH.length*100)+'%"></i></div><span class="mono">'+cnt[k]+'</span></div>'}).join('');
+  $('#rf').onclick=function(){toast('سيجلب الأرقام من Supabase عند الربط')};
+};
+
+P.teachers=function(m){
+  m.innerHTML=head('الأساتذة','كل حساب: عدد أقسامه وتلاميذه ورصيده. لا يصل إلى الخادم اسم تلميذ ولا نقطة.','<button class="btn pri" id="add">إضافة أستاذ</button>')+
+  '<div class="card"><div class="row2" style="margin-bottom:10px"><div style="flex:1;min-width:180px"><input id="q" placeholder="ابحث بالرمز أو الحالة"></div><select id="f" style="width:auto"><option value="">كل الحالات</option><option>نشط</option><option>رصيد ضعيف</option><option>غير مؤكَّد</option></select></div>'+
+  '<div class="tw"><table><thead><tr><th>البريد</th><th>الخطة</th><th class="n">الأقسام</th><th class="n">التلاميذ</th><th class="n">أوراق الشهر</th><th class="n">رصيد CC</th><th>آخر ظهور</th><th>الحالة</th></tr></thead><tbody id="tb"></tbody></table></div></div><div id="dt"></div>';
+  function draw(){
+    var q=$('#q').value.trim(),f=$('#f').value;
+    $('#tb').innerHTML=TEACH.filter(function(t){return (!f||t.st===f)&&(!q||(t.id+t.st+t.plan).indexOf(q)>-1)}).map(function(t){
+      var pc=t.st==='نشط'?'p-good':t.st==='خامل'?'p-mute':'p-warn';
+      return '<tr class="row" data-id="'+esc(t.id)+'" tabindex="0"><td class="mono">'+esc(t.id)+'</td><td>'+esc(t.plan)+'</td><td class="n">'+nz(t.cls)+'</td><td class="n">'+nz(t.stu)+'</td><td class="n">'+nz(t.papers)+'</td><td class="n">'+fmt(t.cc)+'</td><td>'+esc(t.seen)+'</td><td><span class="pill '+pc+'">'+t.st+'</span></td></tr>'}).join('');
+    [].forEach.call(document.querySelectorAll('#tb tr'),function(tr){tr.onclick=function(){show(tr.getAttribute('data-id'))};tr.onkeydown=function(e){if(e.key==='Enter')tr.click()}});
+  }
+  function show(id){
+    var t=TEACH.filter(function(x){return x.id===id})[0];
+    [].forEach.call(document.querySelectorAll('#tb tr'),function(tr){tr.classList.toggle('sel',tr.getAttribute('data-id')===id)});
+    $('#dt').innerHTML='<div class="detail"><div class="top" style="margin-bottom:8px"><div><h2 style="margin:0">الأستاذ <span class="mono">'+esc(t.id)+'</span></h2><p class="sub">البريد وكلمة السر عند Supabase Auth فقط. هنا الأرقام والإجراءات.</p></div></div>'+
+     '<div class="grid g4" style="margin-bottom:12px">'+kpi('الأقسام',nz(t.cls),'','')+kpi('التلاميذ',nz(t.stu),'','')+kpi('أوراق هذا الشهر',nz(t.papers),'','')+kpi('رصيد CC',fmt(t.cc),'','')+'</div>'+
+     '<div class="fgrid"><div><label for="gr">منح رصيد CC</label><input type="number" id="gr" value="100" min="1"></div><div><label for="gn">سبب المنح (يُسجَّل)</label><input id="gn" placeholder="تعويض عن خطأ قراءة"></div></div>'+
+     '<div class="row2" style="margin-top:12px"><button class="btn pri" id="g1">منح الرصيد</button><button class="btn" id="g2">إيقاف الحساب</button><button class="btn" id="g3">إرسال رسالة واتساب</button><button class="btn" id="g4">سجل الاستهلاك</button></div></div>';
+    $('#g1').onclick=function(){var n=+$('#gr').value;toast('منح الرصيد يحتاج دالة خادم (الخطوة التالية). لم يتغير شيء.')};
+    $('#g2').onclick=function(){toast('الإيقاف يتطلب تأكيدًا من المالك')};
+    $('#g3').onclick=function(){location.hash='#inbox'};
+    $('#g4').onclick=function(){toast('سيعرض جدول ledger لهذا الحساب')};
+  }
+  $('#q').oninput=draw;$('#f').onchange=draw;draw();
+  $('#add').onclick=function(){$('#dt').innerHTML='<div class="detail"><h2>إضافة أستاذ يدويًا</h2><p class="note">ينشئ الحساب في Supabase Auth ويرسل له رابط تعيين كلمة السر، ثم يضع رصيد البداية.</p><div class="fgrid"><div><label for="ae">البريد</label><input id="ae" type="email" dir="ltr"></div><div><label for="ac">رصيد البداية (CC)</label><input id="ac" type="number" value="200"></div><div><label for="ap">الخطة</label><select id="ap"><option>تجريبي</option><option>مشترك</option></select></div></div><div class="row2" style="margin-top:12px"><button class="btn pri" id="ad">إنشاء الحساب</button></div></div>';$('#ad').onclick=function(){toast('تتطلب هذه العملية دالة خادم بصلاحية إدارية')}};
+};
+
+P.cc=function(m){
+  m.innerHTML=head('قيمة CC','احسب ثمن 1 CC بالدرهم من أسعار Anthropic وسعر الصرف. أي رقم تغيّره هنا يعيد الحساب مباشرة.','')+
+  '<div class="grid g2"><div class="card"><h2>المدخلات</h2><div class="fgrid">'+
+   '<div><label for="rate">الدولار بالدرهم</label><input id="rate" type="number" step="0.01" value="9.40"></div>'+
+   '<div><label for="ph">Haiku: $ لكل مليون توكن (دخل)</label><input id="phi" type="number" step="0.1" value="1"></div>'+
+   '<div><label for="pho">Haiku: $ للمليون (خرج)</label><input id="pho" type="number" step="0.1" value="5"></div>'+
+   '<div><label for="psi">Sonnet: $ للمليون (دخل)</label><input id="psi" type="number" step="0.1" value="3"></div>'+
+   '<div><label for="pso">Sonnet: $ للمليون (خرج)</label><input id="pso" type="number" step="0.1" value="15"></div>'+
+   '<div><label for="tin">توكن الدخل لكل ورقة</label><input id="tin" type="number" value="5000"></div>'+
+   '<div><label for="tout">توكن الخرج لكل ورقة</label><input id="tout" type="number" value="600"></div>'+
+   '<div><label for="mg">هامش الربح %</label><input id="mg" type="number" value="100"></div>'+
+   '<div><label for="gw">رسوم بوابة الدفع %</label><input id="gw" type="number" step="0.1" value="3"></div>'+
+   '<div><label for="vat">TVA %</label><input id="vat" type="number" value="20"></div>'+
+   '<div><label for="ccp">ورقة (نمط متوازن) = كم CC؟</label><input id="ccp" type="number" step="0.5" value="1"></div>'+
+   '<div><label for="pub">القيمة المنشورة اليوم (MAD لكل CC)</label><input id="pub" type="number" step="0.01" value="0.38"></div>'+
+  '</div><p class="note" style="margin-top:10px">أسعار Anthropic أعلاه أمثلة. انسخ الأسعار الحالية من صفحتها الرسمية. وعدد التوكن يُعاير من سجل القياس الحقيقي (<span class="mono">ai_measure.jsonl</span>).</p></div>'+
+  '<div class="card"><h2>النتيجة</h2><div id="ccout"></div></div></div>'+
+  '<div class="grid g2" style="margin-top:14px"><div class="card"><h2>الأنماط الثلاثة</h2><div class="tw"><table><thead><tr><th>النمط</th><th class="n">حصة Sonnet</th><th class="n">كلفتنا / ورقة</th><th class="n">ثمنها للأستاذ</th><th class="n">CC / ورقة</th></tr></thead><tbody id="modes"></tbody></table></div></div>'+
+  '<div class="card"><h2>سجل القيم</h2><div class="tw"><table><thead><tr><th>التاريخ</th><th class="n">MAD / CC</th><th>السبب</th></tr></thead><tbody id="hist"></tbody></table></div><div class="row2" style="margin-top:12px"><button class="btn pri" id="sv">اعتماد القيمة المحسوبة</button></div><p class="note" style="margin-top:8px">يُكتب في جدول <span class="mono">settings</span> فتقرأه كل البرامج. الأرصدة المخزّنة بـ CC لا تتغير، يتغير ثمن شراء CC الجديد فقط.</p></div></div>';
+  function g(i){return +$('#'+i).value||0}
+  function calc(){
+    var rate=g('rate'),H=(g('tin')*g('phi')+g('tout')*g('pho'))/1e6,S=(g('tin')*g('psi')+g('tout')*g('pso'))/1e6;
+    var mg=1+g('mg')/100,gw=1-g('gw')/100,vat=1+g('vat')/100;
+    var price=function(sh){var c=(H*(1-sh)+S*sh)*rate;return {cost:c,price:c*mg/gw*vat}};
+    var bal=price(.5),ccv=bal.price/(g('ccp')||1);
+    window.__cc=ccv;
+    var pub=g('pub'),diff=pub?(ccv-pub)/pub*100:0;
+    var net=pub*(g('ccp')||1)/vat*gw,profit=net-bal.cost;
+    $('#ccout').innerHTML='<div class="kpi"><div class="l"><span>ثمن 1 CC المحسوب</span><span class="pill '+(Math.abs(diff)>10?'p-warn':'p-good')+'">'+(diff>=0?'+':'')+fmt(diff,1)+'% عن المنشور</span></div><div class="v">'+fmt(ccv,3)+'<small>MAD</small></div><div class="d">بعد الهامش ورسوم الدفع وTVA</div></div>'+
+     '<div class="row2" style="margin:12px 0;gap:22px"><div><div class="note">ربحنا الفعلي لكل ورقة بالقيمة المنشورة</div><b class="mono">'+fmt(profit,3)+' MAD</b></div><div><div class="note">كلفة ورقة متوازنة</div><b class="mono">'+fmt(bal.cost,3)+' MAD</b></div></div>'+
+     '<div class="alert '+(Math.abs(diff)>10?'warn':'info')+'">'+(Math.abs(diff)>10?'الفرق يتجاوز 10%. راجع سعر الباقات وانشر القيمة الجديدة.':'الفرق ضمن الحد المسموح. لا حاجة لتغيير الأسعار الآن.')+'</div>'+
+     '<h2 style="margin-top:14px">الباقات</h2><div class="row2">'+[100,500,1000].map(function(n){return '<div class="card" style="padding:10px 14px"><b class="mono">'+n+' CC</b><div class="note mono">'+fmt(n*ccv,0)+' MAD</div></div>'}).join('')+'</div>';
+    $('#modes').innerHTML=[['توفير',.1],['متوازن',.5],['دقة',.9]].map(function(a){var p=price(a[1]);return '<tr><td>'+a[0]+'</td><td class="n">'+a[1]*100+'%</td><td class="n">'+fmt(p.cost,3)+'</td><td class="n">'+fmt(p.price,3)+'</td><td class="n">'+fmt(p.price/ccv,2)+'</td></tr>'}).join('');
+  }
+  function hist(){$('#hist').innerHTML=HIST.map(function(h){return '<tr><td class="mono">'+h.d+'</td><td class="n">'+fmt(h.v,3)+'</td><td>'+h.n+'</td></tr>'}).join('')}
+  [].forEach.call(document.querySelectorAll('.card input'),function(i){i.oninput=calc});calc();hist();
+  $('#sv').onclick=function(){HIST.unshift({d:'2026-12-07',v:window.__cc,by:'مالك',n:'اعتماد من اللوحة'});$('#pub').value=window.__cc.toFixed(2);calc();hist();toast('اعتُمدت القيمة (مثال، لم تُحفظ في الخادم)')};
+};
+
+P.money=function(m){
+  m.innerHTML=head('المال والمصاريف','ما دخل، وما صُرف على الذكاء الاصطناعي، وما تبقى عند Anthropic.','')+
+  '<div class="grid g4">'+kpi('رصيد Anthropic','38.40','$','يكفي 18 يومًا','<span class="pill p-warn">منخفض</span>')+kpi('إيراد الشهر','4,860','MAD','12 عملية دفع')+kpi('صافي بعد الكلفة','3,740','MAD','هامش 77%')+kpi('مصاريف ثابتة','0','MAD','Supabase وCloudflare مجانيان')+'</div>'+
+  '<div class="grid g2" style="margin-top:14px"><div class="card"><h2>رصيد Anthropic (14 يومًا، $)</h2><div id="c2"></div><p class="note">لا أعتمد أن Anthropic تعرض الرصيد المتبقي عبر API. نحسبه: ما شحنته (تدخله هنا) ناقص كلفة الاستهلاك المسجلة، ثم نطابقه مع لوحتهم كل أسبوع. تحقق من هذا قبل البناء.</p></div>'+
+  '<div class="card"><h2>كلفة كل نمط تصحيح (هذا الشهر)</h2><div id="md"></div><h2 style="margin-top:18px">شحن الرصيد</h2><div class="fgrid"><div><label for="top">المبلغ المشحون ($)</label><input id="top" type="number" value="50"></div><div><label for="topn">ملاحظة</label><input id="topn" placeholder="شحن 7 ديسمبر"></div></div><div class="row2" style="margin-top:10px"><button class="btn pri" id="tp">تسجيل الشحن</button></div></div></div>'+
+  '<div class="card" style="margin-top:14px"><h2>آخر المدفوعات</h2><div class="tw"><table><thead><tr><th>التاريخ</th><th>الأستاذ</th><th>الباقة</th><th class="n">المبلغ MAD</th><th>الحالة</th></tr></thead><tbody>'+
+   [['07 ديسمبر','T-011','500 CC',190,'ناجح'],['07 ديسمبر','T-007','100 CC',38,'لم يصل الرصيد'],['06 ديسمبر','T-004','1000 CC',380,'ناجح'],['05 ديسمبر','T-002','500 CC',190,'ناجح']].map(function(r){return '<tr><td>'+r[0]+'</td><td class="mono">'+r[1]+'</td><td>'+r[2]+'</td><td class="n">'+r[3]+'</td><td><span class="pill '+(r[4]==='ناجح'?'p-good':'p-crit')+'">'+r[4]+'</span></td></tr>'}).join('')+'</tbody></table></div></div>';
+  var r=rnd(3),b=[],v=62;for(var i=0;i<14;i++){b.push(+v.toFixed(1));v-=1.2+r()*1.8}b[13]=38.4;
+  lineChart($('#c2'),[{n:'الرصيد المتبقي',v:b,c:'var(--c1)',fill:1}],days(14),{h:180,d:1,label:'رصيد Anthropic'});
+  $('#md').innerHTML=[['توفير',22,'var(--c3)'],['متوازن',56,'var(--c1)'],['دقة',22,'var(--c2)']].map(function(a){return '<div class="row2" style="margin:7px 0"><span style="width:70px">'+a[0]+'</span><div class="bar" style="flex:1"><i style="width:'+a[1]+'%;background:'+a[2]+'"></i></div><span class="mono">'+a[1]+'%</span></div>'}).join('');
+  $('#tp').onclick=function(){toast('سُجّل الشحن (مثال)')};
+};
+
+P.inbox=function(m){
+  m.innerHTML=head('البريد وواتساب','ما يصل إلى بريد الدعم، وما نرسله للأساتذة.','')+
+  '<div class="tabs" role="group"><button id="t1" aria-pressed="true">البريد الوارد</button><button id="t2" aria-pressed="false">رسائل واتساب</button></div><div id="tab"></div>';
+  function mail(){
+    $('#tab').innerHTML='<div class="grid g2"><div class="card"><h2>بريد الدعم <span class="pill p-crit">3 غير مقروءة</span></h2>'+MAILS.map(function(e){return '<div class="email"><span class="pill '+(e.tag==='دفع'?'p-crit':e.tag==='دعم'?'p-warn':'p-mute')+'">'+e.tag+'</span><div><b style="font-weight:'+(e.u?700:400)+'">'+e.s+'</b><span class="note">'+e.f+'</span></div><span class="note">'+e.t+'</span></div>'}).join('')+'</div>'+
+     '<div class="card"><h2>كيف يصل البريد إلى هنا</h2><ul class="plain" style="line-height:2"><li>نقرأ <b>بريد الدعم فقط</b> (support@ على نطاقنا)، وليس بريدك الشخصي.</li><li>Cloudflare Email Routing يمرر كل رسالة إلى دالة تحفظها في جدول <span class="mono">inbox</span>.</li><li>تصنيف تلقائي: دفع، دعم، مبيعات، خدمة.</li><li>الرد يتم من بريدك المعتاد. اللوحة للمراقبة والتنبيه.</li></ul><p class="note">يحتاج نطاقًا خاصًا، لذلك يأتي بعد شرائه.</p></div></div>';
+  }
+  function wa(){
+    $('#tab').innerHTML='<div class="grid g2"><div class="card"><h2>رسالة جديدة</h2><div class="fgrid"><div><label for="seg">المستلمون</label><select id="seg"><option value="12">كل المشتركين (31)</option><option value="3">رصيد أقل من 50 CC (3)</option><option value="2">خاملون 7 أيام (2)</option><option value="1">أستاذ واحد (T-007)</option></select></div><div><label for="tpl">قالب</label><select id="tpl"><option value="a">رصيد ضعيف</option><option value="b">ترحيب</option><option value="c">إعلان تحديث</option></select></div></div><label for="msg" style="margin-top:10px">نص الرسالة</label><textarea id="msg"></textarea><div class="note" id="cnt"></div><div class="row2" style="margin-top:10px"><button class="btn pri" id="snd" disabled>إرسال</button><span class="note">الإرسال معطل حتى نفعّل WhatsApp Business API.</span></div></div>'+
+     '<div class="card"><h2>كيف تراها الأستاذة</h2><div class="phone"><div class="bubble" id="bub"></div></div><ul class="plain note" style="margin-top:12px;line-height:1.9"><li>لا نرسل إلا لمن وافق صراحة (حقل موافقة عند التسجيل).</li><li>واتساب يحاسب على كل محادثة، فنرسل للقوالب المفيدة فقط.</li><li>قوالب الرسائل الأولى تحتاج موافقة Meta مسبقًا.</li></ul></div></div>';
+    var T={a:'مرحبًا {الاسم}، رصيدك في iCorrected أقل من 50 CC. اشحن من حسابك قبل فرضك القادم.',b:'مرحبًا {الاسم}، تم تفعيل حسابك في iCorrected. افتح البرنامج وجرّب أول فرض.',c:'مرحبًا {الاسم}، صدر تحديث جديد في iCorrected. افتح البرنامج ليبدأ التحديث.'};
+    function up(){$('#bub').textContent=$('#msg').value.replace('{الاسم}','أستاذة');$('#cnt').textContent=$('#msg').value.length+' حرفًا · '+$('#seg').value+' مستلمًا'}
+    $('#tpl').onchange=function(){$('#msg').value=T[$('#tpl').value];up()};$('#msg').oninput=up;$('#seg').onchange=up;$('#msg').value=T.a;up();
+  }
+  $('#t1').onclick=function(){$('#t1').setAttribute('aria-pressed','true');$('#t2').setAttribute('aria-pressed','false');mail()};
+  $('#t2').onclick=function(){$('#t2').setAttribute('aria-pressed','true');$('#t1').setAttribute('aria-pressed','false');wa()};
+  mail();
+};
+
+P.announce=function(m){
+  m.innerHTML=head('الإعلانات','رسالة تظهر داخل البرنامج والهاتف والموقع عند فتحه، دون تحديث.','')+
+  '<div class="grid g2"><div class="card"><h2>إعلان جديد</h2><label for="at">العنوان</label><input id="at" value="الدورة 2 تبدأ: حدّث البرنامج"><label for="ab" style="margin-top:10px">النص</label><textarea id="ab">افتح البرنامج ثم اضغط «تحديث» ليصلك آخر إصدار.</textarea><div class="fgrid" style="margin-top:10px"><div><label for="atg">أين يظهر</label><select id="atg"><option>البرنامج + الهاتف</option><option>الموقع</option><option>الجميع</option></select></div><div><label for="alv">الأهمية</label><select id="alv"><option>عادي</option><option>مهم</option><option>عاجل (يمنع الإغلاق)</option></select></div></div><div class="row2" style="margin-top:12px"><button class="btn pri" id="ap">نشر</button><button class="btn" id="ad">حفظ كمسودة</button></div></div>'+
+  '<div class="card"><h2>معاينة داخل البرنامج</h2><div class="phone"><div style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px"><span class="pill p-info">جديد</span><b style="display:block;margin-top:6px" id="pt"></b><span class="note" id="pb"></span></div></div><h2 style="margin-top:18px">الإعلانات السابقة</h2>'+ANN.map(function(a){return '<div class="email" style="grid-template-columns:minmax(0,1fr) auto"><div><b>'+a.t+'</b><span class="note">'+a.tg+' · '+a.d+'</span></div><span class="pill '+(a.s==='منشور'?'p-good':'p-mute')+'">'+a.s+'</span></div>'}).join('')+'</div></div>';
+  function up(){$('#pt').textContent=$('#at').value;$('#pb').textContent=$('#ab').value}
+  $('#at').oninput=up;$('#ab').oninput=up;up();
+  $('#ap').onclick=function(){toast('سيُكتب في جدول announcements ويقرؤه البرنامج عند التشغيل')};$('#ad').onclick=function(){toast('حُفظت المسودة (مثال)')};
+};
+
+P.admins=function(m){
+  m.innerHTML=head('فريق الإدارة','من يدخل هذه اللوحة وماذا يستطيع. كل إجراء حساس يُسجَّل.','')+
+  '<div class="grid g2"><div class="card"><h2>المستخدمون</h2><div class="tw"><table><thead><tr><th>الحساب</th><th>الدور</th><th>آخر دخول</th></tr></thead><tbody><tr><td class="mono">owner@…</td><td><span class="pill p-info">مالك</span></td><td>الآن</td></tr><tr><td class="mono">support@…</td><td><span class="pill p-mute">دعم</span></td><td>أمس</td></tr></tbody></table></div>'+
+  '<h2 style="margin-top:16px">إضافة مستخدم</h2><div class="fgrid"><div><label for="ue">البريد</label><input id="ue" type="email" dir="ltr"></div><div><label for="ur">الدور</label><select id="ur"><option>دعم</option><option>مالية</option><option>مالك</option></select></div></div><div class="row2" style="margin-top:10px"><button class="btn pri" id="ua">دعوة</button></div></div>'+
+  '<div class="card"><h2>الصلاحيات</h2><div class="tw"><table><thead><tr><th>الإجراء</th><th>مالك</th><th>مالية</th><th>دعم</th></tr></thead><tbody>'+
+   [['رؤية الأساتذة والأرصدة','✓','✓','✓'],['منح رصيد CC','✓','','✓ حتى 100'],['تغيير قيمة CC','✓','',''],['رؤية الإيراد','✓','✓',''],['نشر إعلان','✓','','✓'],['إضافة مستخدم إدارة','✓','','']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</tbody></table></div>'+
+   '<h2 style="margin-top:16px">سجل التدقيق</h2><ul class="plain note" style="line-height:2"><li>owner · اعتماد قيمة CC 0.38 · 05 ديسمبر</li><li>support · منح 50 CC لـ T-010 · 04 ديسمبر</li><li>owner · نشر إعلان التحديث 2.1 · 05 ديسمبر</li></ul></div></div>';
+  $('#ua').onclick=function(){toast('الدعوة تنشئ الحساب بدور في جدول admins (مثال)')};
+};
+
+P.plan=function(m){
+  var S=[
+   [1,'done','تسجيل الأستاذ والرصيد','Supabase Auth وجدول wallets والدخول من البرنامج. أُنجز واختُبر.','أُنجز'],
+   [2,'','الجداول وأمانها','ledger (دفتر الحركات) وusage وsettings (قيمة CC) وannouncements وadmins، مع RLS. المهم: الرصيد لا يتغير إلا من دالة خادم.','1 يوم'],
+   [3,'','وسيط Anthropic','دالة Edge Function تتحقق من الأستاذ والرصيد، تستدعي Anthropic بمفتاح محفوظ في Secrets، تخصم وتسجل في خطوة واحدة.','2 إلى 3 أيام'],
+   [4,'','لوحة الإدارة الإصدار 1','نظرة عامة، الأساتذة، قيمة CC، منح الرصيد. صفحة ويب خاصة على Cloudflare بدخول مالك فقط.','2 إلى 3 أيام'],
+   [5,'','الدفع','YouCan Pay أو CMI. يحتاج قرارك، وقد يتطلب سجلًا تجاريًا. إشعار الدفع (webhook) يضيف CC تلقائيًا.','أسبوع تقريبًا'],
+   [6,'','الإعلانات وفريق الإدارة','جدول announcements يقرؤه البرنامج، ودعوة مستخدمين بأدوار.','1 إلى 2 يوم'],
+   [7,'','البريد وواتساب','البريد بعد شراء النطاق. واتساب يحتاج حساب Business ومراجعة Meta للقوالب، وقد يستغرق أسابيع.','لاحقًا']
+  ];
+  m.innerHTML=head('الخطة والتقدير','ترتيب البناء المقترح، والتقدير تقريبي لجلسات عمل مركّزة.','')+
+  '<div class="grid g2"><div class="card">'+S.map(function(s){return '<div class="step '+s[1]+'"><div class="no">'+s[0]+'</div><div><b>'+s[2]+'</b><div class="note">'+s[3]+'</div></div><span class="pill '+(s[1]?'p-good':'p-mute')+'">'+s[4]+'</span></div>'}).join('')+'</div>'+
+  '<div class="card"><h2>من أين يأتي كل رقم في اللوحة</h2><div class="tw"><table><thead><tr><th>الرقم</th><th>المصدر</th></tr></thead><tbody>'+
+   [['الأساتذة','Supabase Auth + profiles'],['الأقسام والتلاميذ','يرسلها البرنامج أعدادًا فقط عند كل مزامنة'],['الأرصدة','wallets'],['كلفة AI','usage (تسجلها دالة الوسيط)'],['رصيد Anthropic','مشحون − كلفة مسجلة، ونطابقه يدويًا'],['الإيراد','جدول payments من إشعارات الدفع'],['البريد','Email Routing → inbox'],['قيمة CC','settings، تُحسب هنا وتُنشر']].map(function(r){return '<tr><td>'+r[0]+'</td><td class="note">'+r[1]+'</td></tr>'}).join('')+'</tbody></table></div>'+
+  '<h2 style="margin-top:18px">قرارات تنتظرك</h2><ul class="plain" style="line-height:2"><li>اللوحة <b>صفحة ويب</b> خاصة، وليست برنامج ويندوز، لتفتحها من الهاتف أيضًا.</li><li>بوابة الدفع: YouCan Pay أم CMI.</li><li>مسؤول البريد: هل يكفي بريد الدعم وحده؟</li><li>هل نبدأ بالخطوة 2 في جلسة Opus جديدة؟</li></ul></div></div>';
+};
+
+/* ---------- router ---------- */
+function route(){
+  var h=(location.hash||'#overview').slice(1);if(!P[h])h='overview';
+  [].forEach.call(document.querySelectorAll('nav.side a'),function(a){if(a.getAttribute('data-p')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  var m=$('#main');m.className='page';P[h](m);
+}
+window.__adm={set:function(r){TEACH=r},start:function(){window.addEventListener('hashchange',route);route()}};
+})();
+</script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, cfg=window.IC||{};
+  function msg(t,bad){var m=$('#gmsg');m.textContent=t;m.style.color=bad?'var(--crit)':'';}
+  if(!window.supabase||!cfg.SUPABASE_URL){msg('تعذّر تحميل الصفحة.',1);return}
+  var sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  function toRows(a){return (a||[]).map(function(r){
+    var bal=Number(r.balance)||0,conf=!!r.confirmed;
+    var ago=function(x){if(!x)return 'لم يدخل بعد';var m=(Date.now()-new Date(x))/6e4;return m<60?'قبل '+Math.max(1,Math.round(m))+' د':m<1440?'قبل '+Math.round(m/60)+' س':'قبل '+Math.round(m/1440)+' يوم'};
+    return {id:r.email||String(r.user_id).slice(0,8),plan:'—',cls:null,stu:null,papers:null,cc:bal,conf:conf,seen:ago(r.last_sign_in_at),st:!conf?'غير مؤكَّد':bal<50?'رصيد ضعيف':'نشط'}})}
+  async function enter(){
+    $('#gform').hidden=true;$('#gden').hidden=true;msg('جارٍ التحقق…');
+    var s=(await sb.auth.getSession()).data.session;
+    if(!s){msg('ادخل بحساب الإدارة.');$('#gform').hidden=false;return}
+    var a=await sb.rpc('is_admin');
+    if(a.error||a.data!==true){msg('هذا الحساب لا يملك صلاحية الإدارة.',1);$('#gden').hidden=false;return}
+    var t=await sb.rpc('admin_teachers');
+    if(t.error){msg('تعذّر جلب البيانات. أعد المحاولة.',1);$('#gden').hidden=false;return}
+    window.__adm.set(toRows(t.data));$('#gate').hidden=true;$('#adm').hidden=false;window.__adm.start();
+  }
+  $('#gform').addEventListener('submit',async function(e){e.preventDefault();var b=$('#gb');b.disabled=true;
+    var r=await sb.auth.signInWithPassword({email:$('#ge').value.trim().toLowerCase(),password:$('#gp').value});b.disabled=false;$('#gp').value='';
+    if(r.error){msg('البريد أو كلمة السر غير صحيحة.',1);return}enter()});
+  async function out(){await sb.auth.signOut();location.href='/'}
+  $('#gout').onclick=out;$('#out').onclick=out;
+  enter();
+})();
+</script>
+</body></html>

@@ -67,6 +67,8 @@ button{font:inherit}
 .pill ul a:hover{opacity:1;background:rgba(22,19,15,.06)}
 .nav.dark .pill ul a:hover{background:rgba(255,255,255,.08)}
 .pill .btn{min-height:42px;padding:0 20px;font-size:15px}
+.pill .btn.ghost{margin-inline-start:auto}
+@media (max-width:760px){.pill .btn.red{display:none}.pill .btn{padding:0 16px}}
 
 /* ===== البطل ===== */
 .hero{padding-top:calc(env(safe-area-inset-top,0px) + 132px);padding-bottom:clamp(70px,9vw,120px);position:relative;overflow:hidden}
@@ -420,8 +422,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <li><a href="#privacy">الخصوصية</a></li>
       <li><a href="#app">البرنامج</a></li>
       <li><a href="#details">التفاصيل</a></li>
-      <li><a href="#pricing">الأسعار</a></li><li><a href="/account/">حسابي</a></li>
+      <li><a href="#pricing">الأسعار</a></li>
     </ul>
+    <a class="btn ghost" href="/account/" data-login>دخول / حساب جديد</a>
     <a class="btn red" href="#start">اطلب نسخة التجربة</a>
   </div>
 </header>
@@ -436,6 +439,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <div class="cta">
         <a class="btn red" href="#start">اطلب نسخة التجربة</a>
         <a class="btn ghost" href="#journey">شاهد رحلة الورقة</a>
+        <a class="btn ghost" href="/account/" data-login>دخول / حساب جديد</a>
       </div>
       <div class="clock">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="23" fill="none" stroke="#16130F" stroke-width="3"/><circle cx="32" cy="36" r="23" fill="none" stroke="#D2261C" stroke-width="3" stroke-dasharray="20 145" transform="rotate(-90 32 36)"/><rect x="28" y="4" width="8" height="6" rx="2" fill="#16130F"/><path class="hand" d="M32 36 L32 20" stroke="#D2261C" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#16130F"/></svg>
@@ -979,6 +983,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
   $('#f').addEventListener('submit', e => { e.preventDefault();
     $('#ok').textContent = 'سُجّل بريدك. (نموذج تصميم: لم يُرسَل شيء.)'; e.target.reset(); });
 })();
+</script>
+<script>
+/* إن كان الزائر داخلًا فالزر يصير «حسابي» (قراءة محلية فقط، بلا اتصال) */
+(function(){try{var s=localStorage.getItem('sb-jauphinfeyqswzzoujmc-auth-token');if(s&&JSON.parse(s).access_token){document.querySelectorAll('[data-login]').forEach(function(a){a.textContent='حسابي'})}}catch(e){}})();
 </script>
 
 </body>

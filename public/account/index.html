@@ -136,6 +136,7 @@ input[aria-invalid="true"]{border-color:var(--red)}
         <div><b>تحميل البرنامج</b><span>قريبًا</span></div>
       </div>
       <div style="display:grid;gap:10px;margin-top:22px">
+        <a class="btn red" id="btnAdmin" href="/admin/" hidden style="justify-content:center">فتح لوحة الإدارة</a>
         <button class="btn ghost" type="button" id="btnChange">تغيير كلمة السر</button>
         <button class="btn ghost" type="button" id="btnOut">خروج</button>
       </div>
@@ -156,7 +157,8 @@ input[aria-invalid="true"]{border-color:var(--red)}
   if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_KEY) { $("boot").textContent = "تعذّر تحميل الصفحة. أعد المحاولة لاحقًا."; return; }
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   const ORIGIN = location.origin + "/account/";
-  const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/;
+  let justSignedIn = false;   /* صحيح فقط بعد دخول بنموذج الدخول، فيُفتح المدير على لوحته مرة واحدة */
+  const EMAIL_RE =/^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/;
 
   /* ---------- رسائل الأخطاء للأستاذ ---------- */
   function human(err) {
@@ -208,7 +210,7 @@ input[aria-invalid="true"]{border-color:var(--red)}
     const { error } = await sb.auth.signInWithPassword({ email, password });
     busy($("btnIn"), false, "دخول");
     if (error) return show($("msg"), "err", human(error));
-    $("inPass").value = "";           /* الجلسة تُعرض عبر onAuthStateChange */
+    $("inPass").value = ""; justSignedIn = true;          /* الجلسة تُعرض عبر onAuthStateChange */
   });
 
   /* ---------- حساب جديد ---------- */
@@ -263,6 +265,13 @@ input[aria-invalid="true"]{border-color:var(--red)}
     $("hConf").innerHTML = u.email_confirmed_at ? '<span class="badge ok">مؤكَّد</span>' : '<span class="badge warn">غير مؤكَّد</span>';
     hide($("msgH")); if (note) show($("msgH"), "ok", note);
     view("home");
+    /* مدير؟ الجواب من الخادم (دالة is_admin)، وأي فشل يعني «ليس مديرًا» فلا يظهر شيء */
+    $("btnAdmin").hidden = true;
+    try {
+      const r = await sb.rpc("is_admin");
+      if (r.data === true) { $("btnAdmin").hidden = false; if (justSignedIn) { justSignedIn = false; location.replace("/admin/"); } }
+    } catch (_) {}
+    justSignedIn = false;
   }
   $("btnChange").onclick = () => { hide($("msgR")); view("reset"); $("rsPass").focus(); };
   $("btnOut").onclick = async () => { await sb.auth.signOut(); view("guest"); tab("in"); show($("msg"), "ok", "تم الخروج."); };
