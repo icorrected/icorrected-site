@@ -1,0 +1,2 @@
+supabase.js = @supabase/supabase-js 2.120.0 (UMD build من jsdelivr، منسوخ كما هو).
+للتحديث: نزّل الملف الجديد من https://cdn.jsdelivr.net/npm/@supabase/supabase-js@VERSION/dist/umd/supabase.js وجرّب صفحة الحساب قبل الرفع.

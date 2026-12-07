@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حسابي · iCorrected</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#F4F2EC; --sheet:#FFFEFB; --grid:rgba(24,20,16,.055); --ink:#16130F; --ink2:#3B352E; --mut:#6F675E; --line:#DDD6CB;
+  --red:#D2261C; --red-soft:rgba(210,38,28,.09); --ok:#2F8A45; --ok-soft:#E5F3E9; --amb:#A86200; --amb-soft:#FBF0DA; --blu:#2348A8;
+  --f-disp:"Reem Kufi","Readex Pro",Tahoma,sans-serif; --f-body:"Readex Pro","Segoe UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;
+  color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.75;min-height:100vh;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+.wrap{max-width:520px;margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:700 20px var(--f-disp);direction:ltr}
+.logo i{width:36px;height:36px;border-radius:11px;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--f-disp);font-style:normal;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+header a.back{color:var(--mut);font-size:15px;text-decoration:none}
+header a.back:hover{color:var(--ink)}
+h1{font:700 clamp(30px,6vw,40px)/1.2 var(--f-disp);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 24px;font-weight:300}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,30px);box-shadow:0 30px 50px -40px rgba(40,28,18,.5)}
+.tabs{display:flex;gap:4px;padding:4px;background:#EFEAE2;border-radius:999px;margin-bottom:22px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 12px;font:500 15px var(--f-body);color:var(--mut);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+label{display:block;font-size:14.5px;font-weight:500;margin:0 0 6px}
+.field{margin-bottom:16px}
+input[type=email],input[type=password],input[type=text]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:400 16px var(--f-body);background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+input[aria-invalid="true"]{border-color:var(--red)}
+.pw{position:relative}
+.pw button{position:absolute;inset-block:0;inset-inline-start:6px;border:0;background:none;color:var(--mut);font:500 13px var(--f-body);cursor:pointer;padding:0 10px}
+.pw input{padding-inline-start:64px}
+.hint{font-size:13px;color:var(--mut);margin-top:5px}
+.meter{height:5px;border-radius:3px;background:#EAE4DB;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .25s,background .25s}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 18px;font-weight:300}
+.chk input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border-radius:999px;border:1.5px solid transparent;font:500 16px var(--f-body);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 14px 26px -14px rgba(210,38,28,.9)}
+.btn.red:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:wait;transform:none}
+.linkbtn{background:none;border:0;color:var(--blu);font:400 15px var(--f-body);cursor:pointer;padding:6px 0;text-decoration:underline}
+.msg{border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:16px;display:none}
+.msg.on{display:block}
+.msg.err{background:var(--red-soft);color:#8E1510}
+.msg.ok{background:var(--ok-soft);color:#1F6B37}
+.msg.info{background:var(--amb-soft);color:#7A4600}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px dashed var(--line);font-size:15.5px}
+.kv span{color:var(--mut)} .kv b{font-weight:500;text-align:end;overflow-wrap:anywhere;direction:ltr}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:500}
+.badge.ok{background:var(--ok-soft);color:#1F6B37}.badge.warn{background:var(--amb-soft);color:#7A4600}
+.soon{display:grid;gap:10px;margin-top:20px}
+.soon div{border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:15px}
+.soon b{color:var(--ink);font-weight:500}
+.fine{margin-top:22px;font-size:13px;color:var(--mut);text-align:center}
+.fine a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="/" aria-label="iCorrected"><i>iC</i>iCorrected</a><a class="back" href="/">العودة إلى الموقع ←</a></header>
+
+  <!-- ===== غير مسجّل ===== -->
+  <main id="guest" hidden>
+    <h1 id="gTitle">حسابي</h1>
+    <p class="lead" id="gLead">ادخل إلى حسابك، أو افتح حسابًا جديدًا لتجربة iCorrected.</p>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="الدخول أو حساب جديد" id="tabs">
+        <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="formIn">دخول</button>
+        <button type="button" role="tab" id="tabUp" aria-selected="false" aria-controls="formUp">حساب جديد</button>
+      </div>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+      <form id="formIn" novalidate>
+        <div class="field"><label for="inEmail">البريد الإلكتروني</label><input id="inEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" required></div>
+        <div class="field"><label for="inPass">كلمة السر</label><div class="pw"><input id="inPass" type="password" autocomplete="current-password" dir="ltr" required><button type="button" data-eye="inPass" aria-label="إظهار كلمة السر">إظهار</button></div></div>
+        <button class="btn red" type="submit" id="btnIn">دخول</button>
+        <div class="row" style="margin-top:12px"><button type="button" class="linkbtn" id="toForgot">نسيت كلمة السر؟</button></div>
+      </form>
+
+      <form id="formUp" novalidate hidden>
+        <div class="field"><label for="upEmail">البريد الإلكتروني</label><input id="upEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" required><div class="hint">سنرسل إليه رسالة تأكيد.</div></div>
+        <div class="field"><label for="upPass">كلمة السر</label><div class="pw"><input id="upPass" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><button type="button" data-eye="upPass" aria-label="إظهار كلمة السر">إظهار</button></div><div class="meter"><i id="meter"></i></div><div class="hint" id="meterTxt">8 أحرف على الأقل، والأفضل أن تخلط حروفًا وأرقامًا.</div></div>
+        <div class="field"><label for="upPass2">أعد كتابة كلمة السر</label><input id="upPass2" type="password" autocomplete="new-password" dir="ltr" required></div>
+        <label class="chk"><input id="upAgree" type="checkbox"><span>قرأت <a href="/legal/terms/" target="_blank" rel="noopener">الشروط</a> و<a href="/legal/privacy/" target="_blank" rel="noopener">سياسة الخصوصية</a> وأوافق عليهما.</span></label>
+        <button class="btn red" type="submit" id="btnUp">افتح الحساب</button>
+      </form>
+
+      <form id="formForgot" novalidate hidden>
+        <p style="margin:0 0 16px;color:var(--mut)">اكتب بريدك وسنرسل إليك رابطًا لاختيار كلمة سر جديدة.</p>
+        <div class="field"><label for="fgEmail">البريد الإلكتروني</label><input id="fgEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" required></div>
+        <button class="btn red" type="submit" id="btnFg">أرسل الرابط</button>
+        <div class="row" style="margin-top:12px"><button type="button" class="linkbtn" id="fgBack">العودة إلى الدخول</button></div>
+      </form>
+    </div>
+    <p class="fine">بياناتك محمية. أسماء التلاميذ ونتائجهم لا تغادر حاسوبك أبدًا.</p>
+  </main>
+
+  <!-- ===== كلمة سر جديدة ===== -->
+  <main id="reset" hidden>
+    <h1>كلمة سر جديدة</h1>
+    <p class="lead">اختر كلمة سر جديدة لحسابك.</p>
+    <div class="card">
+      <div id="msgR" class="msg" role="status" aria-live="polite"></div>
+      <form id="formReset" novalidate>
+        <div class="field"><label for="rsPass">كلمة السر الجديدة</label><div class="pw"><input id="rsPass" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><button type="button" data-eye="rsPass" aria-label="إظهار كلمة السر">إظهار</button></div><div class="hint">8 أحرف على الأقل.</div></div>
+        <div class="field"><label for="rsPass2">أعد كتابتها</label><input id="rsPass2" type="password" autocomplete="new-password" dir="ltr" required></div>
+        <button class="btn red" type="submit" id="btnRs">احفظ كلمة السر</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== مسجّل ===== -->
+  <main id="home" hidden>
+    <h1>حسابي</h1>
+    <p class="lead" id="hLead">أهلًا بك في iCorrected.</p>
+    <div class="card">
+      <div id="msgH" class="msg" role="status" aria-live="polite"></div>
+      <div class="kv"><span>البريد</span><b id="hEmail">—</b></div>
+      <div class="kv"><span>حالة البريد</span><span id="hConf"></span></div>
+      <div class="kv"><span>تاريخ فتح الحساب</span><b id="hSince" style="direction:rtl">—</b></div>
+      <div class="soon" aria-label="ميزات قادمة">
+        <div><b>الرصيد والاشتراك</b><span>قريبًا</span></div>
+        <div><b>تحميل البرنامج</b><span>قريبًا</span></div>
+      </div>
+      <div style="display:grid;gap:10px;margin-top:22px">
+        <button class="btn ghost" type="button" id="btnChange">تغيير كلمة السر</button>
+        <button class="btn ghost" type="button" id="btnOut">خروج</button>
+      </div>
+    </div>
+  </main>
+
+  <p id="boot" class="lead" style="text-align:center">جارٍ التحميل…</p>
+  <noscript><p class="lead" style="text-align:center">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript>
+</div>
+
+<script src="/config.js"></script>
+<script src="/vendor/supabase.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const cfg = window.IC || {};
+  if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_KEY) { $("boot").textContent = "تعذّر تحميل الصفحة. أعد المحاولة لاحقًا."; return; }
+  const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  const ORIGIN = location.origin + "/account/";
+  const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/;
+
+  /* ---------- رسائل الأخطاء للأستاذ ---------- */
+  function human(err) {
+    const m = String((err && (err.message || err.error_description)) || "").toLowerCase(), c = String((err && err.code) || "").toLowerCase(), st = err && err.status;
+    if (!navigator.onLine || m.includes("failed to fetch") || m.includes("network")) return "تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.";
+    if (m.includes("invalid login") || c === "invalid_credentials") return "البريد أو كلمة السر غير صحيحة.";
+    if (m.includes("email not confirmed") || c === "email_not_confirmed") return "لم تؤكد بريدك بعد. افتح رسالة التأكيد التي وصلتك ثم ادخل.";
+    if (st === 429 || m.includes("rate limit") || c.includes("rate_limit")) return "محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.";
+    if (m.includes("weak") || c === "weak_password") return "كلمة السر ضعيفة. استعمل 8 أحرف على الأقل مع حروف وأرقام.";
+    if (m.includes("same password") || c === "same_password") return "اختر كلمة سر مختلفة عن الحالية.";
+    if (m.includes("session") && m.includes("missing")) return "انتهت الجلسة. ادخل من جديد.";
+    return "حدث خطأ. أعد المحاولة بعد قليل.";
+  }
+  function show(el, kind, text) { el.className = "msg on " + kind; el.textContent = text; }
+  function hide(el) { el.className = "msg"; el.textContent = ""; }
+  function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = on ? "لحظة…" : label; }
+  const view = name => { ["guest", "reset", "home"].forEach(k => { $(k).hidden = k !== name; }); $("boot").hidden = true; };
+
+  /* ---------- التبويبات ---------- */
+  function tab(which) {
+    const up = which === "up", fg = which === "fg";
+    $("formIn").hidden = up || fg; $("formUp").hidden = !up; $("formForgot").hidden = !fg;
+    $("tabs").hidden = fg;
+    $("tabIn").setAttribute("aria-selected", String(!up && !fg)); $("tabUp").setAttribute("aria-selected", String(up));
+    $("gTitle").textContent = fg ? "نسيت كلمة السر" : "حسابي";
+    hide($("msg"));
+    ($(up ? "upEmail" : fg ? "fgEmail" : "inEmail")).focus();
+  }
+  $("tabIn").onclick = () => tab("in"); $("tabUp").onclick = () => tab("up");
+  $("toForgot").onclick = () => { $("fgEmail").value = $("inEmail").value; tab("fg"); };
+  $("fgBack").onclick = () => tab("in");
+  document.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const i = $(b.dataset.eye); const t = i.type === "password"; i.type = t ? "text" : "password"; b.textContent = t ? "إخفاء" : "إظهار"; });
+
+  /* ---------- قوة كلمة السر ---------- */
+  $("upPass").addEventListener("input", () => {
+    const v = $("upPass").value; let s = 0;
+    if (v.length >= 8) s++; if (v.length >= 12) s++; if (/[a-z]/.test(v) && /[A-Z\d]/.test(v)) s++; if (/\d/.test(v) && /[^\w\s]|[A-Za-z]/.test(v)) s++;
+    const lv = [["0%", "var(--red)", "8 أحرف على الأقل، والأفضل أن تخلط حروفًا وأرقامًا."], ["25%", "var(--red)", "ضعيفة."], ["50%", "var(--amb)", "مقبولة."], ["75%", "var(--ok)", "جيدة."], ["100%", "var(--ok)", "قوية."]][v ? s : 0];
+    $("meter").style.width = lv[0]; $("meter").style.background = lv[1]; $("meterTxt").textContent = lv[2];
+  });
+
+  /* ---------- دخول ---------- */
+  $("formIn").addEventListener("submit", async e => {
+    e.preventDefault(); hide($("msg"));
+    const email = $("inEmail").value.trim().toLowerCase(), password = $("inPass").value;
+    if (!email || !password) return show($("msg"), "err", "اكتب البريد وكلمة السر.");
+    if (!EMAIL_RE.test(email)) return show($("msg"), "err", "عنوان البريد غير صالح.");
+    busy($("btnIn"), true, "دخول");
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    busy($("btnIn"), false, "دخول");
+    if (error) return show($("msg"), "err", human(error));
+    $("inPass").value = "";           /* الجلسة تُعرض عبر onAuthStateChange */
+  });
+
+  /* ---------- حساب جديد ---------- */
+  $("formUp").addEventListener("submit", async e => {
+    e.preventDefault(); hide($("msg"));
+    const email = $("upEmail").value.trim().toLowerCase(), p1 = $("upPass").value, p2 = $("upPass2").value;
+    if (!EMAIL_RE.test(email)) return show($("msg"), "err", "عنوان البريد غير صالح.");
+    if (p1.length < 8) return show($("msg"), "err", "كلمة السر قصيرة: 8 أحرف على الأقل.");
+    if (p1 !== p2) return show($("msg"), "err", "كلمتا السر غير متطابقتين.");
+    if (!$("upAgree").checked) return show($("msg"), "err", "وافق على الشروط وسياسة الخصوصية أولًا.");
+    busy($("btnUp"), true, "افتح الحساب");
+    const { error } = await sb.auth.signUp({ email, password: p1, options: { emailRedirectTo: ORIGIN } });
+    busy($("btnUp"), false, "افتح الحساب");
+    if (error) return show($("msg"), "err", human(error));
+    /* رسالة واحدة في كل الحالات، حتى لا يُعرف من الصفحة هل البريد مسجّل من قبل */
+    $("formUp").reset(); $("meter").style.width = "0%";
+    show($("msg"), "ok", "إن كان البريد " + email + " جديدًا فستصلك رسالة تأكيد خلال دقائق، فافتح الرابط فيها. وإن كان مسجّلًا من قبل فادخل أو اطلب استعادة كلمة السر. تفقّد مجلد الرسائل غير المرغوبة أيضًا.");
+  });
+
+  /* ---------- استعادة كلمة السر ---------- */
+  $("formForgot").addEventListener("submit", async e => {
+    e.preventDefault(); hide($("msg"));
+    const email = $("fgEmail").value.trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) return show($("msg"), "err", "عنوان البريد غير صالح.");
+    busy($("btnFg"), true, "أرسل الرابط");
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: ORIGIN });
+    busy($("btnFg"), false, "أرسل الرابط");
+    if (error && (error.status === 429 || !navigator.onLine)) return show($("msg"), "err", human(error));
+    show($("msg"), "ok", "إن كان للبريد حساب فسيصله رابط لاختيار كلمة سر جديدة خلال دقائق.");
+  });
+
+  /* ---------- كلمة سر جديدة ---------- */
+  $("formReset").addEventListener("submit", async e => {
+    e.preventDefault(); hide($("msgR"));
+    const p1 = $("rsPass").value, p2 = $("rsPass2").value;
+    if (p1.length < 8) return show($("msgR"), "err", "كلمة السر قصيرة: 8 أحرف على الأقل.");
+    if (p1 !== p2) return show($("msgR"), "err", "كلمتا السر غير متطابقتين.");
+    busy($("btnRs"), true, "احفظ كلمة السر");
+    const { error } = await sb.auth.updateUser({ password: p1 });
+    busy($("btnRs"), false, "احفظ كلمة السر");
+    if (error) return show($("msgR"), "err", human(error));
+    $("formReset").reset(); await render("تم حفظ كلمة السر الجديدة.");
+  });
+
+  /* ---------- حسابي ---------- */
+  async function render(note) {
+    const { data } = await sb.auth.getSession(), s = data && data.session;
+    if (!s) { view("guest"); tab("in"); return; }
+    const u = s.user;
+    $("hEmail").textContent = u.email || "—";
+    $("hSince").textContent = u.created_at ? new Date(u.created_at).toLocaleDateString("ar-MA-u-nu-latn", { year: "numeric", month: "long", day: "numeric" }) : "—";
+    $("hConf").innerHTML = u.email_confirmed_at ? '<span class="badge ok">مؤكَّد</span>' : '<span class="badge warn">غير مؤكَّد</span>';
+    hide($("msgH")); if (note) show($("msgH"), "ok", note);
+    view("home");
+  }
+  $("btnChange").onclick = () => { hide($("msgR")); view("reset"); $("rsPass").focus(); };
+  $("btnOut").onclick = async () => { await sb.auth.signOut(); view("guest"); tab("in"); show($("msg"), "ok", "تم الخروج."); };
+
+  /* ---------- حالة الجلسة ---------- */
+  let recovering = false;
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") { recovering = true; view("reset"); $("rsPass").focus(); return; }
+    if (event === "SIGNED_IN" && session && !recovering) {
+      const fresh = /type=(signup|email|invite)/.test(location.hash);   /* الدخول عبر رابط التأكيد */
+      setTimeout(() => render(fresh ? "تم تأكيد بريدك. أهلًا بك!" : ""), 0);
+      if (location.hash) history.replaceState(null, "", location.pathname);
+    }
+    if (event === "SIGNED_OUT") { recovering = false; }
+  });
+  /* خطأ في رابط التأكيد أو الاستعادة (انتهت صلاحيته) */
+  const hp = new URLSearchParams(location.hash.slice(1));
+  if (hp.get("error_description")) { history.replaceState(null, "", location.pathname); view("guest"); tab("in"); show($("msg"), "err", "الرابط غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا."); }
+  else if (!/access_token|type=/.test(location.hash)) render("");
+  setTimeout(() => { if (!$("boot").hidden) render(""); }, 4000);      /* احتياط: إن لم تصل حالة الجلسة نعرض الصفحة */
+})();
+</script>
+</body>
+</html>
