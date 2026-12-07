@@ -222,7 +222,7 @@ P.teachers=function(m){
      '<div class="grid g4" style="margin-bottom:12px">'+kpi('الأقسام',nz(t.cls),'','')+kpi('التلاميذ',nz(t.stu),'','')+kpi('أوراق هذا الشهر',nz(t.papers),'','')+kpi('رصيد CC',fmt(t.cc),'','')+'</div>'+
      '<div class="fgrid"><div><label for="gr">منح رصيد CC</label><input type="number" id="gr" value="100" min="1"></div><div><label for="gn">سبب المنح (يُسجَّل)</label><input id="gn" placeholder="تعويض عن خطأ قراءة"></div></div>'+
      '<div class="row2" style="margin-top:12px"><button class="btn pri" id="g1">منح الرصيد</button><button class="btn" id="g2">إيقاف الحساب</button><button class="btn" id="g3">إرسال رسالة واتساب</button><button class="btn" id="g4">سجل الاستهلاك</button></div></div>';
-    $('#g1').onclick=function(){var n=+$('#gr').value;toast('منح الرصيد يحتاج دالة خادم (الخطوة التالية). لم يتغير شيء.')};
+    $('#g1').onclick=async function(){var n=+$('#gr').value;if(!(n>0)){toast('اكتب عددًا موجبًا من CC.');return}var b=$('#g1');b.disabled=true;var r=await window.__adm.grant(t.id,n,$('#gn').value);b.disabled=false;if(r.error){toast(r.error);return}t.cc=r.balance;draw();show(id);toast('مُنح '+n+' CC. الرصيد الآن '+fmt(r.balance,2))};
     $('#g2').onclick=function(){toast('الإيقاف يتطلب تأكيدًا من المالك')};
     $('#g3').onclick=function(){location.hash='#inbox'};
     $('#g4').onclick=function(){toast('سيعرض جدول ledger لهذا الحساب')};
@@ -249,7 +249,7 @@ P.cc=function(m){
   '</div><p class="note" style="margin-top:10px">أسعار Anthropic أعلاه أمثلة. انسخ الأسعار الحالية من صفحتها الرسمية. وعدد التوكن يُعاير من سجل القياس الحقيقي (<span class="mono">ai_measure.jsonl</span>).</p></div>'+
   '<div class="card"><h2>النتيجة</h2><div id="ccout"></div></div></div>'+
   '<div class="grid g2" style="margin-top:14px"><div class="card"><h2>الأنماط الثلاثة</h2><div class="tw"><table><thead><tr><th>النمط</th><th class="n">حصة Sonnet</th><th class="n">كلفتنا / ورقة</th><th class="n">ثمنها للأستاذ</th><th class="n">CC / ورقة</th></tr></thead><tbody id="modes"></tbody></table></div></div>'+
-  '<div class="card"><h2>سجل القيم</h2><div class="tw"><table><thead><tr><th>التاريخ</th><th class="n">MAD / CC</th><th>السبب</th></tr></thead><tbody id="hist"></tbody></table></div><div class="row2" style="margin-top:12px"><button class="btn pri" id="sv">اعتماد القيمة المحسوبة</button></div><p class="note" style="margin-top:8px">يُكتب في جدول <span class="mono">settings</span> فتقرأه كل البرامج. الأرصدة المخزّنة بـ CC لا تتغير، يتغير ثمن شراء CC الجديد فقط.</p></div></div>';
+  '<div class="card"><h2>سجل القيم</h2><div class="tw"><table><thead><tr><th>التاريخ</th><th class="n">MAD / CC</th><th>السبب</th></tr></thead><tbody id="hist"></tbody></table></div><div class="row2" style="margin-top:12px"><button class="btn pri" id="sv">اعتماد القيمة المحسوبة</button></div><p class="note" style="margin-top:8px" id="ccNow"></p><p class="note" style="margin-top:8px">يُكتب في جدول <span class="mono">settings</span> ويخصم به الوسيط فورًا. الأرصدة المخزّنة بـ CC لا تتغير، يتغير ثمن شراء CC الجديد فقط.</p></div></div>';
   function g(i){return +$('#'+i).value||0}
   function calc(){
     var rate=g('rate'),H=(g('tin')*g('phi')+g('tout')*g('pho'))/1e6,S=(g('tin')*g('psi')+g('tout')*g('pso'))/1e6;
@@ -266,8 +266,8 @@ P.cc=function(m){
     $('#modes').innerHTML=[['توفير',.1],['متوازن',.5],['دقة',.9]].map(function(a){var p=price(a[1]);return '<tr><td>'+a[0]+'</td><td class="n">'+a[1]*100+'%</td><td class="n">'+fmt(p.cost,3)+'</td><td class="n">'+fmt(p.price,3)+'</td><td class="n">'+fmt(p.price/ccv,2)+'</td></tr>'}).join('');
   }
   function hist(){$('#hist').innerHTML=HIST.map(function(h){return '<tr><td class="mono">'+h.d+'</td><td class="n">'+fmt(h.v,3)+'</td><td>'+h.n+'</td></tr>'}).join('')}
-  [].forEach.call(document.querySelectorAll('.card input'),function(i){i.oninput=calc});calc();hist();
-  $('#sv').onclick=function(){HIST.unshift({d:'2026-12-07',v:window.__cc,by:'مالك',n:'اعتماد من اللوحة'});$('#pub').value=window.__cc.toFixed(2);calc();hist();toast('اعتُمدت القيمة (مثال، لم تُحفظ في الخادم)')};
+  [].forEach.call(document.querySelectorAll('.card input'),function(i){i.oninput=calc});calc();hist();window.__adm.getCC().then(function(c){if(c&&c.cc_per_usd){$('#ccNow').textContent='المعتمد الآن في الخادم: 1$ = '+c.cc_per_usd+' CC'+(c.mad_per_cc?' (1 CC = '+c.mad_per_cc+' MAD)':'');if(c.mad_per_cc){$('#pub').value=c.mad_per_cc;calc()}}});
+  $('#sv').onclick=async function(){var ccv=window.__cc,rate=g('rate'),k=rate*(1+g('mg')/100)/(1-g('gw')/100)*(1+g('vat')/100);if(!(ccv>0)||!(k>0)){toast('راجع المدخلات.');return}var v={cc_per_usd:+(k/ccv).toFixed(3),mad_per_cc:+ccv.toFixed(4),usd_mad:rate,margin:g('mg'),gateway:g('gw'),vat:g('vat'),cc_per_paper:g('ccp'),at:new Date().toISOString()};var r=await window.__adm.setCC(v);if(r.error){toast(r.error);return}HIST.unshift({d:v.at.slice(0,10),v:ccv,by:'مالك',n:'اعتماد من اللوحة'});$('#pub').value=ccv.toFixed(2);calc();hist();toast('اعتُمدت: 1$ من كلفة الذكاء الاصطناعي = '+v.cc_per_usd+' CC')};
 };
 
 P.money=function(m){
@@ -365,7 +365,7 @@ window.__adm={set:function(r){TEACH=r},start:function(){window.addEventListener(
     if(a.error||a.data!==true){msg('هذا الحساب لا يملك صلاحية الإدارة.',1);$('#gden').hidden=false;return}
     var t=await sb.rpc('admin_teachers');
     if(t.error){msg('تعذّر جلب البيانات. أعد المحاولة.',1);$('#gden').hidden=false;return}
-    window.__adm.set(toRows(t.data));$('#gate').hidden=true;$('#adm').hidden=false;window.__adm.start();
+    window.__adm.grant=async function(email,n,note){var r=await sb.rpc('admin_grant',{p_email:email,p_amount:n,p_note:note||null});if(r.error)return {error:/forbidden/.test(r.error.message)?'لا تملك صلاحية المنح بهذا المقدار.':'تعذّر المنح. أعد المحاولة.'};return {balance:Number(r.data.balance)}};window.__adm.setCC=async function(v){var r=await sb.rpc('admin_set_setting',{p_key:'cc',p_value:v});return r.error?{error:/forbidden/.test(r.error.message)?'المالك وحده يغيّر قيمة CC.':'تعذّر الحفظ. أعد المحاولة.'}:{}};window.__adm.getCC=async function(){var r=await sb.from('settings').select('value').eq('key','cc').maybeSingle();return r.data?r.data.value:null};window.__adm.set(toRows(t.data));$('#gate').hidden=true;$('#adm').hidden=false;window.__adm.start();
   }
   $('#gform').addEventListener('submit',async function(e){e.preventDefault();var b=$('#gb');b.disabled=true;
     var r=await sb.auth.signInWithPassword({email:$('#ge').value.trim().toLowerCase(),password:$('#gp').value});b.disabled=false;$('#gp').value='';
