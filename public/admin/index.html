@@ -208,7 +208,6 @@ td.em{direction:ltr;text-align:right;font-weight:500}
     <div class="brand"><i>iC</i><div><b>iCorrected</b><small>لوحة الإدارة</small></div></div>
     <div id="nav"></div>
     <div class="grp">قريبًا</div>
-    <button class="nav soon" type="button" disabled><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>الأجهزة والحسابات<em>قريبًا</em></button>
     <button class="nav soon" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>الحارس<em>قريبًا</em></button>
     <button class="nav soon" type="button" disabled><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>البريد وواتساب<em>قريبًا</em></button>
     <div class="me"><span id="meI">?</span><div><b>المدير</b><small id="meE"></small></div><button class="btn sm" id="out" type="button">خروج</button></div>
@@ -242,9 +241,9 @@ var KIND={grant:['منح','g','+'],charge:['خصم','c','−'],purchase:['شرا
 var PAGES=[['overview','نظرة عامة','<path d="M3 12l9-8 9 8M5 10v10h14V10"/>'],['money','المال والمصاريف','<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>'],
   ['topups','طلبات الشحن','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['teachers','الأساتذة','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.8.7 3 2.4 3.3 5"/>'],
   ['cc','قيمة العملة CC','<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a3.5 3.5 0 100 5.6"/>'],['ledger','دفتر الحركات','<path d="M5 4h11l3 3v13H5zM9 9h7M9 13h7M9 17h4"/>'],
-  ['limits','الإعدادات والحدود','<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>']];
-var pend=0;
-function nav(){$('nav').innerHTML=PAGES.map(function(p){return '<button class="nav '+(S.page===p[0]?'on':'')+'" type="button" data-p="'+p[0]+'"><svg viewBox="0 0 24 24">'+p[2]+'</svg>'+p[1]+(p[0]==='topups'&&pend?'<span class="ct">'+pend+'</span>':'')+'</button>'}).join('');
+  ['devices','الأجهزة والحسابات','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],['limits','الإعدادات والحدود','<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>']];
+var pend=0,held=0;
+function nav(){$('nav').innerHTML=PAGES.map(function(p){return '<button class="nav '+(S.page===p[0]?'on':'')+'" type="button" data-p="'+p[0]+'"><svg viewBox="0 0 24 24">'+p[2]+'</svg>'+p[1]+(p[0]==='topups'&&pend?'<span class="ct">'+pend+'</span>':'')+(p[0]==='devices'&&held?'<span class="ct">'+held+'</span>':'')+'</button>'}).join('');
   document.querySelectorAll('#nav .nav').forEach(function(b){b.onclick=function(){go(b.dataset.p)}})}
 function go(p){S.page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}render()}
 window.addEventListener('hashchange',function(){var p=location.hash.slice(1);if(p&&p!==S.page){S.page=p;render()}});
@@ -408,8 +407,35 @@ async function ledgerPage(){loading('دفتر الحركات');var L;try{L=await
    +V.map(function(x){var k=KIND[x.kind]||KIND.adjust,a=+x.delta;return '<tr><td><span class="pill '+(a>0?'ok':'mut')+'">'+k[0]+'</span></td><td class="em">'+esc(x.email)+'</td><td>'+esc(x.note||'')+'</td><td class="num" style="color:'+(a>0?'var(--ok)':'var(--fg)')+'">'+(a>0?'+':'')+fmt(a,2)+' CC</td><td class="num">'+fmt(x.balance_after,2)+'</td><td>'+dt(x.created_at)+'</td></tr>'}).join('')
    +'</tbody></table></div>'+(V.length?'':'<p style="color:var(--mut);text-align:center">لا حركات.</p>')+'</div></div>';
   document.querySelectorAll('[data-lf]').forEach(function(b){b.onclick=function(){S.lf=b.dataset.lf;ledgerPage()}});bindCommon()}
+/* ---------- الأجهزة والحسابات ---------- */
+var DEVI='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+var WHY={ip_many:'حسابات كثيرة من العنوان نفسه اليوم',device_used:'جهاز سبق أن أخذ المنحة',device_blocked:'جهاز محظورة عليه المنح'};
+async function devicesPage(){loading('الأجهزة والحسابات');var st,H,DV;try{var r=await Promise.all([rpc('admin_device_stats'),rpc('admin_grant_claims',{p_status:'held'}),rpc('admin_devices',{p_multi:true})]);st=r[0];H=r[1];DV=r[2]}catch(e){return fail('الأجهزة والحسابات',e)}
+  held=H.length;nav();var sid=function(h){return '#'+String(h||'').slice(0,4).toUpperCase()};
+  $('main').innerHTML='<div class="page">'+top('الأجهزة والحسابات','كل حاسوب يُعرف ببصمة مشفّرة. منحة التسجيل مرة واحدة لكل حاسوب، وما يبدو مشبوهًا ينتظر قرارك هنا.','')
+   +'<div class="k4"><div class="card k"><small>أجهزة مسجلة</small><span class="v num">'+fmt(st.devices)+'</span><span class="d">بصمة لكل حاسوب ويندوز</span></div>'
+   +'<div class="card k"><small>أجهزة بأكثر من حساب</small><span class="v num" style="color:'+(st.multi?'var(--bad)':'inherit')+'">'+fmt(st.multi)+'</span><span class="d">منها '+fmt(st.shared)+' جهاز مشترك</span></div>'
+   +'<div class="card k"><small>منح تنتظر قرارك</small><span class="v num" style="color:'+(st.held?'var(--warn)':'inherit')+'">'+fmt(st.held)+'</span><span class="d">أوقفها البرنامج تلقائيًا</span></div>'
+   +'<div class="card k"><small>منح مُنحت / رُفضت</small><span class="v num">'+fmt(st.granted)+' / '+fmt(st.denied)+'</span><span class="d">'+fmt(st.granted_cc,1)+' CC مُنحت</span></div></div>'
+   +'<div class="card held"><div class="ch"><b>تنتظر قرارك</b><small>الحساب يعمل عاديًا، لكن بلا رصيد مجاني حتى تقرر</small></div>'
+   +(H.length?H.map(function(h,i){return '<div class="h"><p><span class="em">'+esc(h.email)+'</span><small>جهاز <b class="num">'+sid(h.device)+'</b> ('+fmt(h.device_accounts)+' حسابات) · <span dir="ltr">'+esc(h.ip||'—')+'</span> · '+dt(h.created_at)+'</small><small class="why">'+esc(WHY[h.reason]||h.reason||'')+'</small></p><div class="acts"><button class="btn sm" type="button" data-hn="'+i+'">ارفض</button><button class="btn pri sm" type="button" data-hy="'+i+'">امنح</button></div></div>'}).join(''):'<p style="color:var(--mut);margin:0">لا شيء ينتظر قرارك.</p>')+'</div>'
+   +'<div class="card"><div class="ch"><b>أجهزة بأكثر من حساب</b><small>المنحة لأول حساب على الجهاز فقط، إلا في جهاز «مشترك»</small></div>'
+   +(DV.length?'<div class="devs">'+DV.map(function(d,i){var acc=d.accounts||[],stl=d.state==='shared'?'<span class="pill mut">جهاز مشترك</span>':d.state==='blocked'?'<span class="pill bad">المنح محظورة</span>':acc.length>2?'<span class="pill bad">مشبوه</span>':'<span class="pill warn">للمراجعة</span>';
+     return '<div class="dev '+(d.state==='shared'?'shared':acc.length>2?'risk':'')+'"><header><span class="di">'+DEVI+'</span><div><b>جهاز '+sid(d.hash)+'</b><small>'+acc.length+' حسابات · أول ظهور '+dd(d.first_seen)+(d.note?' · '+esc(d.note):'')+'</small></div>'+stl+'</header>'
+      +'<ul>'+acc.map(function(a){var g=a.grant==='granted';return '<li><span>'+esc(a.email)+'</span><span class="g '+(g?'y':'n')+'">'+(g?'✓ أخذ المنحة':a.grant==='held'?'تنتظر':'بلا منحة')+'</span><span class="num" style="color:var(--mut)">'+(g?fmt(a.cc,2)+' CC':'0')+'</span></li>'}).join('')+'</ul>'
+      +'<footer><button class="btn sm" type="button" data-ds="'+i+'">'+(d.state==='shared'?'إلغاء «مشترك»':'جهاز مشترك (مؤسسة)')+'</button><button class="btn sm" type="button" data-db="'+i+'"'+(d.state==='blocked'?'':' style="color:var(--bad)"')+'>'+(d.state==='blocked'?'رفع الحظر':'احظر المنح لهذا الجهاز')+'</button></footer></div>'}).join('')+'</div>':'<p style="color:var(--mut);margin:0">لا جهاز عليه أكثر من حساب.</p>')+'</div>'
+   +'<div class="card"><div class="ch"><b>عناوين IP بأكثر من حساب</b><small>آخر 30 يومًا · إشارة فقط، لا تمنع أحدًا · تُمحى بعد 90 يومًا</small></div>'
+   +((st.ips||[]).length?'<div class="tw"><table class="iptab" style="min-width:0"><thead><tr><th>العنوان</th><th>حسابات</th><th>أجهزة</th></tr></thead><tbody>'+st.ips.map(function(r){return '<tr><td>'+esc(r.ip)+'</td><td class="num">'+fmt(r.accounts)+'</td><td class="num">'+fmt(r.devices)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p style="color:var(--mut);margin:0">لا شيء.</p>')+'</div></div>';
+  var decide=async function(i,ok){var h=H[i];try{await rpc('admin_claim_decide',{p_id:h.id,p_ok:ok});toast(ok?'مُنحت منحة التسجيل لـ '+h.email:'رُفضت منحة '+h.email+'. الحساب يعمل ويمكنه الشحن.');devicesPage()}catch(e){toast(e.message)}};
+  document.querySelectorAll('[data-hy]').forEach(function(b){b.onclick=function(){decide(+b.dataset.hy,true)}});
+  document.querySelectorAll('[data-hn]').forEach(function(b){b.onclick=function(){decide(+b.dataset.hn,false)}});
+  var setS=async function(i,s2,msg){try{await rpc('admin_device_set',{p_hash:DV[i].hash,p_state:s2,p_note:null});toast(msg);devicesPage()}catch(e){toast(e.message)}};
+  document.querySelectorAll('[data-ds]').forEach(function(b){b.onclick=function(){var d=DV[+b.dataset.ds];setS(+b.dataset.ds,d.state==='shared'?'':'shared',d.state==='shared'?'أُلغي «مشترك» لجهاز '+sid(d.hash):'جهاز '+sid(d.hash)+' مشترك: كل أستاذ جديد عليه يأخذ منحته.')}});
+  document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){var d=DV[+b.dataset.db];setS(+b.dataset.db,d.state==='blocked'?'':'blocked',d.state==='blocked'?'رُفع الحظر عن '+sid(d.hash):'لن يأخذ أي حساب جديد على '+sid(d.hash)+' منحة.')}});
+  bindCommon()}
 /* ---------- الإعدادات والحدود ---------- */
-async function limitsPage(){loading('الإعدادات والحدود');try{var r=await Promise.all([setting('limits'),setting('bank'),setting('packages')]);S.limits=r[0]||{};S.bank=r[1]||{};S.packages=r[2]||{list:[]}}catch(e){return fail('الإعدادات والحدود',e)}
+async function limitsPage(){loading('الإعدادات والحدود');try{var r=await Promise.all([setting('limits'),setting('bank'),setting('packages'),setting('grant')]);S.limits=r[0]||{};S.bank=r[1]||{};S.packages=r[2]||{list:[]};S.grant=r[3]||{}}catch(e){return fail('الإعدادات والحدود',e)}
+  var G=S.grant,gcc=(+G.papers||5)*(+G.paper_usd||0.0209)*(+((S.cc&&S.cc.cc_per_usd)||35));
   var L=S.limits,B=S.bank,PK=(S.packages.list||[]);
   var LF=[['min_balance','الحد الأدنى للرصيد','CC','تحت هذا الرصيد يتوقف التصحيح ويطلب البرنامج الشحن.'],['user_calls_per_min','طلبات الأستاذ في الدقيقة','طلب','يمنع حلقة خاطئة من استنزاف الرصيد.'],
     ['user_usd_per_day','إنفاق الأستاذ في اليوم','$','حماية من خطأ أو حساب مسروق.'],['global_usd_per_day','إنفاق المشروع كله في اليوم','$','سقف عام فوق كل الأساتذة.'],['max_tokens','أقصى توكن للرد','توكن','يرفض الطلبات غير العادية.']];
@@ -422,16 +448,20 @@ async function limitsPage(){loading('الإعدادات والحدود');try{var
    +'<div class="card"><div class="ch"><b>باقات الشحن</b><small>CC والثمن بالدرهم</small><span class="sp"></span><button class="btn dark sm" type="button" id="pkSave">حفظ الباقات</button></div><div class="lim" id="pkL">'
    +PK.map(function(p,i){return '<div><label>الباقة '+(i+1)+'</label><div style="display:flex;gap:6px"><input data-pc="'+i+'" type="number" min="1" value="'+esc(p.cc)+'" aria-label="CC"><input data-pm="'+i+'" type="number" min="1" value="'+esc(p.mad)+'" aria-label="درهم"></div><small>CC · درهم (اترك الخانة فارغة للحذف)</small></div>'}).join('')
    +'<div><label>باقة جديدة</label><div style="display:flex;gap:6px"><input data-pc="new" type="number" min="1" placeholder="CC" aria-label="CC"><input data-pm="new" type="number" min="1" placeholder="درهم" aria-label="درهم"></div><small>تظهر للأساتذة بعد الحفظ</small></div></div></div>'
-   +'<div class="card"><div class="ch"><b>قريبًا</b></div><p style="margin:0;color:var(--mut)">منحة التسجيل (5 أوراق لكل جهاز)، وإيقاف المنح المشبوهة، وصفحة «الأجهزة والحسابات»: تحتاج إصدارًا جديدًا من البرنامج يرسل بصمة الجهاز.</p></div></div>';
+   +'<div class="card"><div class="ch"><b>منحة التسجيل</b><small>مرة واحدة لكل حاسوب، بعد تأكيد البريد</small><span class="sp"></span><button class="btn dark sm" type="button" id="grSave">حفظ</button></div><div class="lim">'
+   +'<div><label for="g_papers">عدد الأوراق المجانية</label><input id="g_papers" type="number" min="0" max="100" step="1" value="'+esc(G.papers!=null?G.papers:5)+'"><small>≈ '+fmt(gcc,2)+' CC بالقيمة الحالية · 0 = لا منحة</small></div>'
+   +'<div><label for="g_ip">إيقاف المنحة عند</label><input id="g_ip" type="number" min="1" max="50" step="1" value="'+esc(G.ip_day_limit!=null?G.ip_day_limit:3)+'"><small>حسابات من العنوان نفسه في اليوم · بعدها تنتظر قرارك في «الأجهزة والحسابات»</small></div></div></div></div>';
   $('limSave').onclick=async function(){var v=Object.assign({},L);LF.forEach(function(x){var n=$('l_'+x[0]).value;if(n!=='')v[x[0]]=+n});try{await rpc('admin_set_setting',{p_key:'limits',p_value:v});S.limits=v;toast('حُفظت الحدود')}catch(e){toast(e.message)}};
   $('bankSave').onclick=async function(){var v=Object.assign({},B);BF.forEach(function(x){v[x[0]]=$('b_'+x[0]).value.trim()});if(v.rib&&!/^[\d\s]{20,30}$/.test(v.rib)){toast('RIB غير صحيح: 24 رقمًا.');return}
     try{await rpc('admin_set_setting',{p_key:'bank',p_value:v});S.bank=v;toast(v.rib&&v.holder?'حُفظ. الشحن مفتوح للأساتذة.':'حُفظ. الشحن مغلق حتى تكتب الاسم وRIB.')}catch(e){toast(e.message)}};
+  $('grSave').onclick=async function(){var v=Object.assign({},G,{papers:Math.max(0,Math.round(+$('g_papers').value||0)),ip_day_limit:Math.max(1,Math.round(+$('g_ip').value||3))});
+    try{await rpc('admin_set_setting',{p_key:'grant',p_value:v});toast('حُفظت المنحة: '+v.papers+' أوراق');limitsPage()}catch(e){toast(e.message)}};
   $('pkSave').onclick=async function(){var list=[];document.querySelectorAll('[data-pc]').forEach(function(el){var i=el.dataset.pc,c=+el.value,m=+document.querySelector('[data-pm="'+i+'"]').value;if(c>0&&m>0)list.push({cc:c,mad:m})});
     list.sort(function(a,b){return a.cc-b.cc});if(!list.length){toast('أبقِ باقة واحدة على الأقل.');return}
     try{await rpc('admin_set_setting',{p_key:'packages',p_value:{list:list}});toast('حُفظت '+list.length+' باقات');limitsPage()}catch(e){toast(e.message)}};
   bindCommon()}
 /* ---------- تشغيل ---------- */
-function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
+function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(S.page==='overview'&&$('chart'))overview()},400)});
 async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جارٍ التحقق…');
   var s=(await sb.auth.getSession()).data.session;
