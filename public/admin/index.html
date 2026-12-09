@@ -195,7 +195,16 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 .btn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
 .paused{border:1px solid color-mix(in srgb,var(--bad) 50%,var(--line));background:var(--badbg)}
 .held p .t{font-weight:600}.held p .pill{margin-inline-end:6px;vertical-align:1px}
-.evtab td{white-space:normal}.evtab td.em{white-space:nowrap}
+.evtab td{white-space:normal}.evtab td.em,.evtab td.etm{white-space:nowrap}.evtab td.eip{text-align:right}
+@media (max-width:700px){.evtab{min-width:0}.evtab thead{display:none}
+  .evtab tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ev lv" "tm tm" "em em" "dt dt" "ip ip";gap:3px 10px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:default}
+  .evtab tbody tr:last-child{border:0}.evtab tbody tr:hover{background:none}
+  .evtab td{padding:0;border:0;min-width:0}
+  .evtab .eev{grid-area:ev;font-weight:600}.evtab .elv{grid-area:lv;align-self:start}
+  .evtab .etm{grid-area:tm;color:var(--mut);font-size:12.5px}
+  .evtab td.em{grid-area:em;font-size:13px;overflow:hidden;text-overflow:ellipsis}.evtab td.em.none{display:none}
+  .evtab .edt{grid-area:dt;font-size:13px}.evtab .eip{grid-area:ip;color:var(--mut);font-size:12px;text-align:start}
+  .evtab .edt:empty,.evtab .eip:empty{display:none}}
 .gsel{min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:500 12.5px var(--body);padding:0 12px}
 @media (max-width:700px){.gst{flex-wrap:wrap}.gst .day{margin-inline-start:0;width:100%;justify-content:space-around}}
 .page{display:flex;flex-direction:column;gap:14px}
@@ -537,7 +546,7 @@ async function guardPage(){loading('الحارس');var G,E;
    +[['','الكل'],['warn','تنبيه وخطر'],['bad','خطر فقط']].map(function(c){return '<button type="button" class="'+(S.gl===c[0]?'on':'')+'" data-gl="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>'
    +'<select class="gsel" id="gK" aria-label="نوع الحدث"><option value="">كل الأنواع</option>'+(G.kinds||[]).map(function(k){return '<option value="'+esc(k.kind)+'"'+(S.gk===k.kind?' selected':'')+'>'+esc(SK[k.kind]||k.kind)+' · '+fmt(k.c)+'</option>'}).join('')+'</select></div>'
    +(E.length?'<div class="tw"><table class="evtab"><thead><tr><th>الوقت</th><th>المستوى</th><th>الحدث</th><th>الأستاذ</th><th>التفاصيل</th><th>العنوان</th></tr></thead><tbody>'
-     +E.map(function(x){var lv=LV[x.level]||LV.info;return '<tr><td style="white-space:nowrap">'+dt(x.created_at)+'</td><td><span class="pill '+lv[1]+'">'+lv[0]+'</span></td><td>'+esc(SK[x.kind]||x.kind)+'</td><td class="em">'+esc(x.email||'—')+'</td><td>'+esc(evWhy(x))+'</td><td class="num" dir="ltr" style="text-align:right">'+esc(x.ip||'')+'</td></tr>'}).join('')+'</tbody></table></div>'
+     +E.map(function(x){var lv=LV[x.level]||LV.info,w=evWhy(x);return '<tr><td class="etm">'+dt(x.created_at)+'</td><td class="elv"><span class="pill '+lv[1]+'">'+lv[0]+'</span></td><td class="eev">'+esc(SK[x.kind]||x.kind)+'</td><td class="em'+(x.email?'':' none')+'">'+esc(x.email||'—')+'</td><td class="edt">'+esc(w)+'</td><td class="eip num" dir="ltr">'+esc(x.ip||'')+'</td></tr>'}).join('')+'</tbody></table></div>'
      :'<p style="color:var(--mut);margin:0">لا أحداث'+(S.gl||S.gk?' بهذا التصفية':' بعد')+'.</p>')+'</div>'
    +'<div class="card"><div class="ch"><b>حدود القواعد</b><small>'+(own?'يطبقها الفحص القادم':'المالك وحده يغيّرها')+'</small><span class="sp"></span>'+(own?'<button class="btn dark sm" type="button" id="gSave">حفظ الحدود</button>':'')+'</div><div class="lim">'
    +GF.map(function(x){return '<div><label for="gf_'+x[0]+'">'+x[1]+'</label><input id="gf_'+x[0]+'" type="number" min="1" step="any" value="'+esc(st[x[0]]!=null?st[x[0]]:'')+'"'+(own?'':' disabled')+'><small>'+x[2]+' · '+x[3]+'</small></div>'}).join('')+'</div></div></div>';
