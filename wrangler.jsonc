@@ -1,7 +1,12 @@
-﻿{
+{
   "name": "icorrected",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
-  }
+  },
+  // النطاق الخاص: Cloudflare يضيف سجلات DNS وشهادة HTTPS وحده عند النشر. لا يُدمج في main قبل أن يصير icorrected.ma «Active».
+  "routes": [
+    { "pattern": "icorrected.ma", "custom_domain": true },
+    { "pattern": "www.icorrected.ma", "custom_domain": true }
+  ]
 }
