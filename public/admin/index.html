@@ -176,7 +176,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 .iptab td:first-child{direction:ltr;text-align:right;font-family:var(--num)}
 @media (max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* limits */
-.pkr{display:flex;gap:8px}.pkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pkr small{margin:0!important}.pkr em{font-style:normal;font-size:12px;color:var(--mut);text-align:center}
+.pkr{display:flex;gap:8px}.pkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pkr small{margin:0!important}.pkin{position:relative;display:block}.pkin input{padding-left:56px!important}.pkin em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 13px var(--body);font-style:normal;color:var(--mut);pointer-events:none}
 .lim{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .lim div{border:1px solid var(--line);border-radius:16px;padding:14px}
 .lim label{display:block;font-weight:500;margin-bottom:6px}.lim small{color:var(--mut);font-size:12px;display:block;margin-top:6px}
@@ -488,8 +488,8 @@ async function devicesPage(){loading('الأجهزة والحسابات');var st
   bindCommon()}
 /* ---------- الإعدادات والحدود ---------- */
 function pkPapers(cc){var r=+((S.cc&&S.cc.cc_per_usd)||35),pp=MODES[1][1]*r;return cc>0&&pp>0?'يكفي حوالي '+fmt(cc/pp)+' ورقة (متوازن)':'اكتب الرصيد والثمن'}
-function pkBox(t,i,cc,mad){return '<div><label>'+t+'</label><span class="pkr"><span><small>الأستاذ يأخذ</small><input data-pc="'+i+'" type="number" min="1" value="'+esc(cc)+'" placeholder="مثال: 100" aria-label="'+t+': الرصيد بـ CC"><em>CC</em></span>'
-  +'<span><small>ويدفع</small><input data-pm="'+i+'" type="number" min="1" value="'+esc(mad)+'" placeholder="مثال: 100" aria-label="'+t+': الثمن بالدرهم"><em>درهم</em></span></span>'
+function pkBox(t,i,cc,mad){return '<div><label>'+t+'</label><span class="pkr"><span><small>الأستاذ يأخذ</small><span class="pkin"><input data-pc="'+i+'" type="number" min="1" value="'+esc(cc)+'" placeholder="100" aria-label="'+t+': الرصيد بـ CC"><em>CC</em></span></span>'
+  +'<span><small>ويدفع</small><span class="pkin"><input data-pm="'+i+'" type="number" min="1" value="'+esc(mad)+'" placeholder="100" aria-label="'+t+': الثمن بالدرهم"><em>درهم</em></span></span></span>'
   +'<small data-pp="'+i+'">'+(i==='new'?'تظهر للأساتذة بعد «حفظ الباقات»':pkPapers(+cc))+'</small>'+(i==='new'?'':'<button class="btn sm" type="button" data-pdel="'+i+'" style="margin-top:8px">حذف هذه الباقة</button>')+'</div>'}
 async function limitsPage(){loading('الإعدادات والحدود');try{var r=await Promise.all([setting('limits'),setting('bank'),setting('packages'),setting('grant')]);S.limits=r[0]||{};S.bank=r[1]||{};S.packages=r[2]||{list:[]};S.grant=r[3]||{}}catch(e){return fail('الإعدادات والحدود',e)}
   var G=S.grant,gcc=(+G.papers||5)*(+G.paper_usd||0.0209)*(+((S.cc&&S.cc.cc_per_usd)||35));
