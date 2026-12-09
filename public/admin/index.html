@@ -430,17 +430,24 @@ async function ccPage(){loading('قيمة العملة CC');var hist=[];try{S.cc
   var c=S.cc||{};S.calc=S.calc||{fx:+c.fx||9.5,margin:+c.margin||3.6,gw:+(c.gw!=null?c.gw:c.gateway!=null?c.gateway:3),vat:+c.vat||0};var k=S.calc;
   var fld=function(id,lab,sub,min,max,st,val,unit){return '<div class="fld"><label for="'+id+'">'+lab+'<small>'+sub+'</small></label><div class="row"><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+st+'" value="'+val+'"><output class="num" id="'+id+'o">'+val+unit+'</output></div></div>'};
   $('main').innerHTML='<div class="page">'+top('قيمة العملة CC','<bdi>1 CC = 1</bdi> درهم للأستاذ. هنا تحدد كم CC يقابل الدولار الذي ندفعه لـ Anthropic.','')
-   +'<div class="ccg"><div class="card" style="align-self:start"><div class="ch"><b>المعطيات</b><small>حرّك القيم، والنتيجة تتغير مباشرة</small></div>'
-   +fld('fx','سعر الدولار','بالدرهم','8','12','0.05',k.fx,' د')+fld('mg','الهامش','ما نربحه فوق الكلفة','1','6','0.1',k.margin,'×')+fld('gw','رسوم الدفع','البنك أو بوابة الدفع','0','8','0.5',k.gw,'%')+fld('vat','الضريبة','0 = معفى','0','20','1',k.vat,'%')
+   +'<div class="ccg"><div class="card" style="align-self:start"><div class="ch"><b>المعطيات</b><small>سعر الدولار من السوق، والباقي قراراتك</small></div>'
+   +'<div class="fld" id="fxRow"><label>سعر الدولار اليوم<small>من سوق الصرف، تلقائيًا</small></label><div class="row"><b class="num" id="fxV" dir="ltr" style="font-size:20px">…</b><small id="fxWhen" style="color:var(--mut)">جارٍ جلب السعر…</small></div></div>'
+   +fld('mg','الهامش','ما نربحه فوق الكلفة','1','6','0.1',k.margin,'×')+fld('gw','رسوم الدفع','البنك أو بوابة الدفع','0','8','0.5',k.gw,'%')+fld('vat','الضريبة','0 = معفى','0','20','1',k.vat,'%')
    +'</div><div class="res" id="ccRes"></div></div></div>';
-  [['fx','fx',' د'],['mg','margin','×'],['gw','gw','%'],['vat','vat','%']].forEach(function(x){var el=$(x[0]);el.oninput=function(){k[x[1]]=+el.value;$(x[0]+'o').textContent=el.value+x[2];ccRes(hist)}});
-  ccRes(hist);bindCommon();fxLive()}
-async function fxLive(){var el=$('fx');if(!el)return;var box=document.createElement('div');box.id='fxLive';box.style.cssText='margin:-4px 0 10px;font-size:13px;color:var(--mut)';box.textContent='جارٍ جلب سعر الدولار الحي…';el.closest('.fld').appendChild(box);
+  [['mg','margin','×'],['gw','gw','%'],['vat','vat','%']].forEach(function(x){var el=$(x[0]);el.oninput=function(){k[x[1]]=+el.value;$(x[0]+'o').textContent=el.value+x[2];ccRes(hist)}});
+  ccRes(hist);bindCommon();fxLive(hist)}
+/* the USD rate is a market fact, not a choice: read it live; only if that fails, ask for it once */
+async function fxLive(hist){var v0=$('fxV'),when=$('fxWhen');if(!v0)return;
   try{var r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});var j=await r.json();var v=j&&j.rates&&+j.rates.MAD;if(!(v>0))throw 0;v=Math.round(v*100)/100;
     var t=j.time_last_update_unix?new Date(j.time_last_update_unix*1000):new Date();
-    box.innerHTML='السعر الحي: <b class="num">'+v+' د</b> · '+t.toLocaleString('ar-MA',{dateStyle:'short',timeStyle:'short'})+' <button class="btn sm" type="button" id="fxUse">استعمله</button>'+(function(){var c=+S.calc.fx;return c&&Math.abs(v-c)/c>0.02?' <b style="color:var(--bad,#c62828)">تغيّر أكثر من 2% عن المعتمد ('+c+')</b>':''})();
-    $('fxUse').onclick=function(){el.min=Math.min(+el.min,Math.floor(v)-1);el.max=Math.max(+el.max,Math.ceil(v)+1);el.step='0.01';el.value=v;el.dispatchEvent(new Event('input'))};}
-  catch(e){box.textContent='تعذّر جلب السعر الحي. اكتب السعر يدويًا.'}}
+    S.calc.fx=v;v0.textContent=v.toFixed(2)+' DH';
+    var was=+((S.cc&&S.cc.fx)||0);when.innerHTML='تحديث '+dt(t)+(was&&Math.abs(v-was)/was>0.02?' · <b style="color:var(--bad)">تغيّر أكثر من 2% منذ آخر اعتماد ('+was.toFixed(2)+' DH)</b>':'');
+    ccRes(hist)}
+  catch(e){v0.innerHTML='';when.textContent='';var row=$('fxRow');
+    row.querySelector('label small').textContent='تعذّر جلب السعر الحي. اكتبه من موقع بنكك.';
+    var inp=document.createElement('input');inp.id='fxIn';inp.type='number';inp.min='5';inp.max='20';inp.step='0.01';inp.value=(+S.calc.fx).toFixed(2);inp.dataset.u='DH';
+    inp.style.cssText='width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:600 15px var(--num);padding:0 12px';
+    v0.replaceWith(inp);inp.oninput=function(){var x=+inp.value;if(x>0){S.calc.fx=x;ccRes(hist)}}}}
 function ccRes(hist){var k=S.calc,rate=k.fx*k.margin/(1-k.gw/100)*(1+k.vat/100),sug=Math.round(rate),cur=+((S.cc&&S.cc.cc_per_usd)||0);
   $('ccRes').innerHTML='<div class="big"><span class="coin big">CC</span><div style="flex:1"><small>القيمة المقترحة</small><span class="v num">1 $ = '+sug+' CC</span><span class="was">المعتمدة الآن: '+(cur||'—')+' CC · '+(sug===cur?'لا تغيير':(sug>cur?'ترتفع':'تنخفض')+' كلفة الورقة على الأستاذ')+'</span></div></div>'
    +'<div class="formula">1 $ × '+k.fx+' MAD × '+k.margin+' ÷ '+(1-k.gw/100).toFixed(3)+' × '+(1+k.vat/100).toFixed(2)+' = '+rate.toFixed(2)+' ≈ '+sug+' CC</div>'
