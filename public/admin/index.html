@@ -276,12 +276,26 @@ async function overview(){loading('نظرة عامة');var st;try{st=await rpc('
    +'<div class="card"><div class="ch"><b>صحة الوسيط</b><span class="sp"></span><span class="pill ok">يعمل</span></div><div class="hl">'
    +'<div><span>طلبات الدقيقة الأخيرة</span><b class="num">'+fmt(st.calls_min)+' / '+fmt(lim.user_calls_per_min||40)+' للأستاذ</b></div><div><span>زمن الطلب الوسيط (24 س)</span><b class="num">'+(st.median_ms?fmt(st.median_ms/1000,1)+' ث':'—')+'</b></div>'
    +'<div><span>الإنفاق اليوم / الحد اليومي</span><b class="num">$'+fmt(st.today_usd,2)+' / $'+fmt(lim.global_usd_per_day||5)+'</b></div>'
-   +'<div><span>رصيد مجاني لم يُصرف بعد</span><b class="num">'+fmt(st.free_left,1)+' CC</b></div><div><span>رصيد Anthropic</span><span class="pill mut">قريبًا</span></div></div></div></div>'
+   +'<div><span>رصيد مجاني لم يُصرف بعد</span><b class="num">'+fmt(st.free_left,1)+' CC</b></div><div><span>رصيد Anthropic المتبقي</span><b class="num" id="anRow">…</b></div></div></div></div>'
+   +'<div class="card" id="anCard"><div class="ch"><b>رصيد Anthropic</b><small>مقدَّر من كلفة كل ما مرّ عبر الوسيط</small></div><div id="anBody"><small style="color:var(--mut)">…</small></div></div>'
    +'<div class="grid2b"><div class="card"><div class="ch"><b>آخر الحركات</b><span class="sp"></span><button class="btn sm" type="button" data-go="ledger">كل الحركات</button></div><div class="feed" id="feed"><small style="color:var(--mut)">…</small></div></div>'
    +'<div class="card"><div class="ch"><b>الأكثر استهلاكًا</b><small>CC في '+S.period+' يومًا</small></div><div class="top5">'
    +((st.top||[]).length?st.top.map(function(t,i,a){return '<div><p>'+esc(t.email)+'</p><span class="bar"><i style="width:'+Math.round(100*t.cc/(a[0].cc||1))+'%"></i></span><b class="num">'+fmt(t.cc,1)+'</b></div>'}).join(''):'<small style="color:var(--mut)">لا استهلاك في الفترة.</small>')+'</div></div></div></div>';
   $('main').innerHTML=h;drawChart(D);bindSeg(overview);bindCommon();
+  anLoad();
   try{var L=await rpc('admin_ledger',{p_limit:6});$('feed').innerHTML=L.length?feed(L):'<small style="color:var(--mut)">لا حركات بعد.</small>'}catch(e){$('feed').textContent=e.message}}
+async function anLoad(){var box=$('anBody'),row=$('anRow');if(!box)return;var a;
+  try{a=(await rpc('admin_anthropic',{}))||{}}catch(e){var m=/admin_anthropic|PGRST202|404/.test(e.message||'')?'شغّل ملف sql/005_anthropic_balance.sql في Supabase أولًا.':e.message;box.innerHTML='<small style="color:var(--mut)">'+esc(m)+'</small>';if(row)row.textContent='—';return}
+  var form='<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px"><label style="flex:1;min-width:150px">الرصيد الآن في console.anthropic.com ($)<input id="anBal" class="inp num" type="number" min="0" step="0.01" dir="ltr" value="'+(a.set?fmt(a.balance_usd,2).replace(/,/g,''):'')+'"></label>'
+   +'<label style="width:130px">نبّهني تحت ($)<input id="anWarn" class="inp num" type="number" min="0" step="1" dir="ltr" value="'+(+a.warn_usd||5)+'"></label><button class="btn dark sm" type="button" id="anSave">حفظ الرصيد</button></div>';
+  if(!a.set){box.innerHTML='<p style="margin:0">لم تُدخل الرصيد بعد. افتح صفحة Billing في Anthropic، وانسخ الرصيد المتبقي هنا مرة واحدة، وبعدها نطرح الكلفة تلقائيًا.</p>'+form;if(row)row.textContent='—'}
+  else{var left=+a.left_usd,low=left<=+a.warn_usd,dl=a.days_left;
+   box.innerHTML='<div class="split" style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline"><span class="v num" style="font-size:28px;font-weight:700;color:'+(low?'var(--bad,#c62828)':'inherit')+'">$'+fmt(left,2)+'</span><small style="color:var(--mut)">المتبقي المقدَّر'+(dl!=null?' · يكفي حوالي '+fmt(dl,0)+' يومًا بمعدل آخر 7 أيام ($'+fmt(a.daily_usd,2)+' يوميًا)':'')+'</small></div>'
+   +(low?'<p style="margin:8px 0 0;color:var(--bad,#c62828);font-weight:600">الرصيد قارب النفاد. اشحن حساب Anthropic قبل أن يتوقف التصحيح عند كل الأساتذة.</p>':'')
+   +'<small style="color:var(--mut)">آخر ضبط: '+dt(a.as_of)+' · رصيد '+'$'+fmt(a.balance_usd,2)+' · صُرف بعده $'+fmt(a.spent_usd,2)+'. أعد الضبط من console.anthropic.com كلما شحنت أو أردت التصحيح.</small>'+form;
+   if(row){row.textContent='$'+fmt(left,2);if(low)row.style.color='var(--bad,#c62828)'}}
+  $('anSave').onclick=async function(){var b=parseFloat($('anBal').value),w=parseFloat($('anWarn').value);if(!(b>=0)){toast('اكتب الرصيد بالدولار، مثل 12.50');return}
+    this.disabled=true;try{await rpc('admin_set_setting',{p_key:'anthropic',p_value:{balance_usd:b,as_of:new Date().toISOString(),warn_usd:w>=0?w:5}});toast('حُفظ الرصيد');anLoad()}catch(e){toast(e.message);this.disabled=false}}}
 function feed(L){return L.map(function(x){var k=KIND[x.kind]||KIND.adjust,a=+x.delta;return '<div><span class="ic '+k[1]+'">'+k[2]+'</span><p>'+esc(x.note||k[0])+'<small dir="ltr" style="text-align:right">'+esc(x.email)+' · '+dt(x.created_at)+'</small></p><span class="amt num '+(a>0?'pos':'')+'">'+(a>0?'+':'')+fmt(a,2)+' CC</span></div>'}).join('')}
 function drawChart(D){var el=$('chart');if(!el)return;var W=el.clientWidth||600,H=240,pl=8,pr=44,pt=8,pb=24,n=D.length;
   var max=Math.max.apply(null,D.map(function(x){return x.h+x.s}))||0;
@@ -387,7 +401,13 @@ async function ccPage(){loading('قيمة العملة CC');var hist=[];try{S.cc
    +fld('fx','سعر الدولار','بالدرهم','8','12','0.05',k.fx,' د')+fld('mg','الهامش','ما نربحه فوق الكلفة','1','6','0.1',k.margin,'×')+fld('gw','رسوم الدفع','البنك أو بوابة الدفع','0','8','0.5',k.gw,'%')+fld('vat','الضريبة','0 = معفى','0','20','1',k.vat,'%')
    +'</div><div class="res" id="ccRes"></div></div></div>';
   [['fx','fx',' د'],['mg','margin','×'],['gw','gw','%'],['vat','vat','%']].forEach(function(x){var el=$(x[0]);el.oninput=function(){k[x[1]]=+el.value;$(x[0]+'o').textContent=el.value+x[2];ccRes(hist)}});
-  ccRes(hist);bindCommon()}
+  ccRes(hist);bindCommon();fxLive()}
+async function fxLive(){var el=$('fx');if(!el)return;var box=document.createElement('div');box.id='fxLive';box.style.cssText='margin:-4px 0 10px;font-size:13px;color:var(--mut)';box.textContent='جارٍ جلب سعر الدولار الحي…';el.closest('.fld').appendChild(box);
+  try{var r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});var j=await r.json();var v=j&&j.rates&&+j.rates.MAD;if(!(v>0))throw 0;v=Math.round(v*100)/100;
+    var t=j.time_last_update_unix?new Date(j.time_last_update_unix*1000):new Date();
+    box.innerHTML='السعر الحي: <b class="num">'+v+' د</b> · '+t.toLocaleString('ar-MA',{dateStyle:'short',timeStyle:'short'})+' <button class="btn sm" type="button" id="fxUse">استعمله</button>'+(function(){var c=+S.calc.fx;return c&&Math.abs(v-c)/c>0.02?' <b style="color:var(--bad,#c62828)">تغيّر أكثر من 2% عن المعتمد ('+c+')</b>':''})();
+    $('fxUse').onclick=function(){el.min=Math.min(+el.min,Math.floor(v)-1);el.max=Math.max(+el.max,Math.ceil(v)+1);el.step='0.01';el.value=v;el.dispatchEvent(new Event('input'))};}
+  catch(e){box.textContent='تعذّر جلب السعر الحي. اكتب السعر يدويًا.'}}
 function ccRes(hist){var k=S.calc,rate=k.fx*k.margin/(1-k.gw/100)*(1+k.vat/100),sug=Math.round(rate),cur=+((S.cc&&S.cc.cc_per_usd)||0);
   $('ccRes').innerHTML='<div class="big"><span class="coin big">CC</span><div style="flex:1"><small>القيمة المقترحة</small><span class="v num">1 $ = '+sug+' CC</span><span class="was">المعتمدة الآن: '+(cur||'—')+' CC · '+(sug===cur?'لا تغيير':(sug>cur?'ترتفع':'تنخفض')+' كلفة الورقة على الأستاذ')+'</span></div></div>'
    +'<div class="formula">1 $ × '+k.fx+' MAD × '+k.margin+' ÷ '+(1-k.gw/100).toFixed(3)+' × '+(1+k.vat/100).toFixed(2)+' = '+rate.toFixed(2)+' ≈ '+sug+' CC</div>'
