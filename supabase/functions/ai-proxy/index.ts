@@ -178,7 +178,9 @@ Deno.serve(async (req: Request) => {
     return fail(502, "api_error", "ردّ غير صالح من خدمة التصحيح.");
   }
   const u = j.usage ?? {};
-  const ch = await db.rpc("charge_usage", {
+  // وضع التصحيح الذي يرسله البرنامج (توفير / متوازن / دقة): لكل وضع قيمة CC خاصة (SQL 008)
+  const mode = (req.headers.get("x-ic-mode") ?? "").trim().toLowerCase();
+  const args: Record<string, unknown> = {
     p_user: uid,
     p_model: String(j.model ?? model),
     p_in: Number(u.input_tokens) | 0,
@@ -187,7 +189,11 @@ Deno.serve(async (req: Request) => {
     p_cw: Number(u.cache_creation_input_tokens) | 0,
     p_ms: Date.now() - t0,
     p_ref: String(j.id ?? crypto.randomUUID()),
-  });
+  };
+  let ch = await db.rpc("charge_usage", { ...args, p_mode: ["economy", "balanced", "precision"].includes(mode) ? mode : null });
+  if (ch.error && /charge_usage|PGRST202|function/i.test(ch.error.message ?? "")) {
+    ch = await db.rpc("charge_usage", args);   // SQL 008 لم يُشغَّل بعد: الخصم القديم بقيمة واحدة، فلا يضيع أي خصم
+  }
   const headers: Record<string, string> = { "content-type": "application/json" };
   if (ch.error) {
     console.error("charge", uid, ch.error.message);

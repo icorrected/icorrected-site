@@ -963,9 +963,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
 
   /* درجة الدقة: تتغير كلفة الورقة وعدد أوراق كل باقة */
   const USD = {eco: 0.0063, bal: 0.0209, pre: 0.0329};   /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
-  let CCU = 35, COST = {};
-  const costs = () => { for (const k in USD) COST[k] = USD[k] * CCU; };
-  costs(); let MODE = 'bal';
+  let CCM = {eco: 23, bal: 21, pre: 21}, COST = {};   /* CC لكل دولار في كل وضع (تُستبدل بالقيم المعتمدة من لوحة الإدارة) */
+  const costs = () => { for (const k in USD) COST[k] = USD[k] * CCM[k]; };
+  costs(); let MODE = 'eco';
   const WHO = {eco: 'نموذج سريع، ونادرًا ما يستعين بالأقوى', bal: 'نموذج سريع، وأقوى للحالات الصعبة', pre: 'النموذج الأقوى لأغلب الأسئلة'};
   const DOTS = {eco: 3, bal: 4, pre: 5};
   const fmt = v => v.toFixed(2).replace('.', ',');
@@ -973,7 +973,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     if (RM) { el.textContent = to; return; } tween(600, k => el.textContent = Math.round(from + (to - from) * k)); }
   function setMode(m) {
     $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
-    $('#mCost').textContent = '≈ ' + fmt(COST[m]) + ' درهم'; $('#mWho').textContent = WHO[m];
+    $('#mCost').textContent = '≈ ' + fmt(COST[m]) + ' درهم للورقة · القسم (37 ورقة) ≈ ' + Math.max(1, Math.round(COST[m] * 37)) + ' درهم'; $('#mWho').textContent = WHO[m];
     $$('#mDots i').forEach((d, i) => d.classList.toggle('on', i < DOTS[m]));
     MODE = m; $$('[data-cc]').forEach(el => count(el, papers(+el.dataset.cc, m)));
   }
@@ -989,7 +989,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     const C = window.IC || {}; if (!C.SUPABASE_URL) return;
     const r = await fetch(C.SUPABASE_URL + '/rest/v1/rpc/public_pricing', {method: 'POST', headers: {apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json'}, body: '{}'});
     if (!r.ok) return; const d = await r.json();
-    if (+d.cc_per_usd > 0) { CCU = +d.cc_per_usd; costs(); setMode(MODE); }
+    const b = +d.cc_per_usd, mo = d.modes || {};
+    if (b > 0) { CCM = {eco: +mo.economy || b, bal: +mo.balanced || b, pre: +mo.precision || b}; costs(); setMode(MODE); }
     const g = +d.grant_papers; if (g > 0) { $('#gpN').textContent = g; $$('[data-gpn]').forEach(e => e.textContent = g); }
     let L = (d.packages || []).filter(p => +p.cc > 0 && +p.mad > 0).map(p => ({cc: +p.cc, mad: +p.mad})).sort((a, b) => a.cc - b.cc);
     if (L.length > 2) { const mid = L.findIndex(p => p.cc >= 100), at = Math.max(0, Math.min(L.length - 2, mid < 0 ? 0 : mid)); L = L.slice(at, at + 2); }
@@ -997,7 +998,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       P.innerHTML = first + L.map((p, i) => plan(p, i)).join('');
       P.style.gridTemplateColumns = L.length === 1 ? 'repeat(2,1fr)' : ''; }
   } catch (e) {} })();
-  $$('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode)); setMode('bal');
+  $$('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode)); setMode('eco');
 
   /* الملاحظات الجاهزة تتبدل وحدها */
   const gn = $$('#gn span'); if (!RM) { let i = 0; setInterval(() => { gn[i % gn.length].classList.toggle('on'); i += 4; }, 1500); }

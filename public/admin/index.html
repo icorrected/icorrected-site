@@ -154,6 +154,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 @media (max-width:700px){.wf .r{grid-template-columns:minmax(0,1fr) 90px}.wf .tr{grid-column:1/-1;order:3}}
 
 /* profit per 1000 papers */
+.mtab{min-width:640px}.mtab td,.mtab th{text-align:start}
 .p1k{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.p1v{display:flex;flex-direction:column;gap:2px}.p1v .v{font:700 34px/1.2 var(--num)}.p1v .v span{font-size:15px;color:var(--mut);font-weight:500}.p1v small{color:var(--mut);font-size:12.5px}
 .p1m{display:flex;gap:10px;margin-inline-start:auto;flex-wrap:wrap}.p1m span{display:flex;flex-direction:column;background:var(--card2);border-radius:14px;padding:8px 14px;min-width:96px}.p1m small{color:var(--mut);font-size:12px}.p1m b{font-size:15px}
 .p1f{margin:12px 0 0;color:var(--mut);font-size:12.5px;line-height:1.7}
@@ -268,7 +269,12 @@ async function rpc(fn,args){var r=await sb.rpc(fn,args||{});if(r.error){var m=r.
   throw new Error(/forbidden/.test(m)?'لا تملك صلاحية هذا الإجراء.':/not pending/.test(m)?'عولج هذا الطلب من قبل. حدّث الصفحة.':/no such user/.test(m)?'لا يوجد حساب بهذا البريد.':/Could not find the function|does not exist/.test(m)?'شغّل ملف sql/'+(/^admin_(guard|alert|freeze)/.test(fn)?'007_guard':fn==='admin_anthropic'?'005_anthropic_balance':'003_topups')+'.sql في Supabase أولًا.':'تعذّر الاتصال بالخادم. أعد المحاولة.')}return r.data}
 async function setting(k){var r=await sb.from('settings').select('value').eq('key',k).maybeSingle();return r.data?r.data.value:null}
 var S={page:(location.hash||'#overview').slice(1),period:30,me:null,role:null,cc:null,limits:null,bank:null,packages:null,fixed:null,teachers:null,usage:null,tf:'all',q:'',lf:'all',topf:'pending',calc:null};
-var MODES=[['توفير',0.0063],['متوازن',0.0209],['دقة',0.0329]];   /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
+var MODES=[['توفير',0.0063],['متوازن',0.0209],['دقة',0.0329]];
+var MK=['economy','balanced','precision'],CLASS=37,MULT0={economy:2.2,balanced:2,precision:2};
+/* CC per dollar for each mode: the approved per-mode values, or the old single value */
+function modeRates(c){c=c||{};var o={},b=+c.cc_per_usd||0;MK.forEach(function(m){o[m]=+((c.modes||{})[m])||b});return o}
+/* net profit per paper (DH) for a paper costing usd dollars, sold at r CC per dollar (1 CC = 1 DH) */
+function netPer(usd,r,fx,gw,vat){return usd*r/(1+vat/100)*(1-gw/100)-usd*fx}   /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
 var fx=function(){return +((S.cc&&S.cc.fx)||9.5)};
 var KIND={grant:['منح','g','+'],charge:['خصم','c','−'],purchase:['شراء','p','+'],refund:['استرجاع','g','↺'],adjust:['تصحيح يدوي','c','±']};
 var PAGES=[['overview','نظرة عامة','<path d="M3 12l9-8 9 8M5 10v10h14V10"/>'],['money','المال والمصاريف','<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>'],
@@ -320,16 +326,16 @@ async function overview(){loading('نظرة عامة');var st;try{st=await rpc('
   anLoad();p1kFill();
   try{var L=await rpc('admin_ledger',{p_limit:6});$('feed').innerHTML=L.length?feed(L):'<small style="color:var(--mut)">لا حركات بعد.</small>'}catch(e){$('feed').textContent=e.message}}
 /* net profit per 1000 papers: what teachers pay, minus payment fees and VAT, minus what Anthropic costs us. Fixed costs are shown apart. */
-function net1k(usd,ccUsd,fx,gw,vat){return 1000*(usd*ccUsd/(1+vat/100)*(1-gw/100)-usd*fx)}
-async function p1kFill(){var box=$('p1k');if(!box)return;var c=S.cc||{},cc=+c.cc_per_usd||0,gw=+(c.gw!=null?c.gw:3),vat=+c.vat||0,x=null;
+function net1k(usd,ccUsd,fx,gw,vat){return 1000*netPer(usd,ccUsd,fx,gw,vat)}
+async function p1kFill(){var box=$('p1k');if(!box)return;var c=S.cc||{},R=modeRates(c),cc=+R.balanced||0,gw=+(c.gw!=null?c.gw:3),vat=+c.vat||0,x=null;
   try{x=await fxGet()}catch(e){}var fxv=x&&x.v>0?x.v:(+c.fx||9.5);if(!$('p1k'))return;
   if(!cc){box.innerHTML='<small style="color:var(--mut)">اعتمد قيمة CC أولًا من صفحة «قيمة العملة CC».</small>';return}
-  var m=MODES.map(function(o){return [o[0],net1k(o[1],cc,fxv,gw,vat),o[1]]}),bal=m[1][1],fixedM=((S.fixed&&S.fixed.list)||[]).reduce(function(a,y){return a+(+y.m||0)},0);
+  var m=MODES.map(function(o,i){return [o[0],net1k(o[1],R[MK[i]],fxv,gw,vat),o[1],R[MK[i]]]}),bal=m[0][1],fixedM=((S.fixed&&S.fixed.list)||[]).reduce(function(a,y){return a+(+y.m||0)},0);
   var per=bal/1000,need=per>0&&fixedM>0?Math.ceil(fixedM/per):0;
   box.innerHTML='<div class="ch"><b>الربح الصافي لكل 1000 ورقة</b><small>بالإعدادات المعتمدة الآن، ويتغير معها</small><span class="sp"></span><button class="btn sm" type="button" data-go="cc">غيّر القيمة</button></div>'
-   +'<div class="p1k"><div class="p1v"><span class="v num" style="color:'+(bal<0?'var(--bad)':'inherit')+'">'+fmt(bal)+' <span>DH</span></span><small>في الوضع «متوازن»، وهو الافتراضي عند الأساتذة</small></div>'
-   +'<div class="p1m">'+m.map(function(o){return '<span><small>'+o[0]+'</small><b class="num">'+fmt(o[1])+' DH</b></span>'}).join('')+'</div></div>'
-   +'<p class="p1f">يدفع الأستاذ <b class="num">'+fmt(m[1][2]*cc*1000)+' DH</b> لكل 1000 ورقة. نطرح منها رسوم الدفع '+fmt(gw,1)+'%'+(vat?' والضريبة '+fmt(vat)+'%':'')+'، وكلفة Anthropic <b class="num">'+fmt(m[1][2]*fxv*1000)+' DH</b> (الدولار '+fxv.toFixed(2)+' DH). '
+   +'<div class="p1k"><div class="p1v"><span class="v num" style="color:'+(bal<0?'var(--bad)':'inherit')+'">'+fmt(bal)+' <span>DH</span></span><small>في الوضع «توفير»، وهو الافتراضي عند الأساتذة</small></div>'
+   +'<div class="p1m">'+m.map(function(o){return '<span><small>'+o[0]+' · القسم '+fmt(o[2]*o[3]*CLASS,1)+' DH</small><b class="num">'+fmt(o[1])+' DH</b></span>'}).join('')+'</div></div>'
+   +'<p class="p1f">في «توفير» يدفع الأستاذ <b class="num">'+fmt(m[0][2]*m[0][3]*1000)+' DH</b> لكل 1000 ورقة. نطرح منها رسوم الدفع '+fmt(gw,1)+'%'+(vat?' والضريبة '+fmt(vat)+'%':'')+'، وكلفة Anthropic <b class="num">'+fmt(m[0][2]*fxv*1000)+' DH</b> (الدولار '+fxv.toFixed(2)+' DH). '
    +(fixedM?(need?'المصاريف الثابتة ('+fmt(fixedM)+' DH شهريًا) تُغطّى بعد <b class="num">'+fmt(need)+'</b> ورقة في الشهر.':'لا ربح يغطي المصاريف الثابتة بهذه القيمة.'):'لا مصاريف ثابتة مسجلة.')+'</p>';
   bindCommon()}
 async function anLoad(){var box=$('anBody'),row=$('anRow');if(!box)return;var a;
@@ -445,14 +451,15 @@ $('dr').onclick=function(e){if(e.target===$('dr'))$('dr').hidden=true};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('dr').hidden=true});
 /* ---------- قيمة العملة ---------- */
 async function ccPage(){loading('قيمة العملة CC');var hist=[];try{S.cc=await setting('cc');hist=await rpc('admin_actions',{p_prefix:'setting:cc',p_limit:20})}catch(e){return fail('قيمة العملة CC',e)}
-  var c=S.cc||{};S.calc=S.calc||{fx:+c.fx||9.5,margin:+c.margin||3.6,gw:+(c.gw!=null?c.gw:c.gateway!=null?c.gateway:3),vat:+c.vat||0};var k=S.calc;
+  var c=S.cc||{};S.calc=S.calc||{fx:+c.fx||9.5,mult:Object.assign({},MULT0,c.mult||{}),gw:+(c.gw!=null?c.gw:c.gateway!=null?c.gateway:3),vat:+c.vat||0};var k=S.calc;
   var fld=function(id,lab,sub,min,max,st,val,unit){return '<div class="fld"><label for="'+id+'">'+lab+'<small>'+sub+'</small></label><div class="row"><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+st+'" value="'+val+'"><output class="num" id="'+id+'o">'+val+unit+'</output></div></div>'};
   $('main').innerHTML='<div class="page">'+top('قيمة العملة CC','<bdi>1 CC = 1</bdi> درهم للأستاذ. هنا تحدد كم CC يقابل الدولار الذي ندفعه لـ Anthropic.','')
-   +'<div class="ccg"><div class="card" style="align-self:start"><div class="ch"><b>المعطيات</b><small>سعر الدولار من السوق، والباقي قراراتك</small></div>'
+   +'<div class="ccg"><div class="card" style="align-self:start"><div class="ch"><b>المعطيات</b><small>سعر الدولار من السوق، والهوامش قراراتك</small></div>'
    +'<div class="fld" id="fxRow"><label>سعر الدولار اليوم<small>من سوق الصرف، تلقائيًا</small></label><div class="row"><b class="num" id="fxV" dir="ltr" style="font-size:20px">…</b><small id="fxWhen" style="color:var(--mut)">جارٍ جلب السعر…</small></div></div>'
-   +fld('mg','الهامش','ما نربحه فوق الكلفة','1','6','0.1',k.margin,'×')+fld('gw','رسوم الدفع','البنك أو بوابة الدفع','0','8','0.5',k.gw,'%')+fld('vat','الضريبة','0 = معفى','0','20','1',k.vat,'%')
+   +MK.map(function(m,i){return fld('mg_'+m,'هامش '+MODES[i][0],'×1 = بلا ربح · ×2 = ربح 100%','1','6','0.1',k.mult[m],'×')}).join('')+fld('gw','رسوم الدفع','البنك أو بوابة الدفع','0','8','0.5',k.gw,'%')+fld('vat','الضريبة','0 = معفى','0','20','1',k.vat,'%')
    +'</div><div class="res" id="ccRes"></div></div></div>';
-  [['mg','margin','×'],['gw','gw','%'],['vat','vat','%']].forEach(function(x){var el=$(x[0]);el.oninput=function(){k[x[1]]=+el.value;$(x[0]+'o').textContent=el.value+x[2];ccRes(hist)}});
+  MK.forEach(function(m){var el=$('mg_'+m);el.oninput=function(){k.mult[m]=+el.value;$('mg_'+m+'o').textContent=el.value+'×';ccRes(hist)}});
+  [['gw','gw','%'],['vat','vat','%']].forEach(function(x){var el=$(x[0]);el.oninput=function(){k[x[1]]=+el.value;$(x[0]+'o').textContent=el.value+x[2];ccRes(hist)}});
   ccRes(hist);bindCommon();fxLive(hist)}
 /* the USD rate is a market fact, not a choice: read it live (3 sources, cached 3 h); if all fail, keep the last approved rate */
 async function fxGet(){var c=null;try{c=JSON.parse(localStorage.getItem('ic_fx')||'null')}catch(e){}
@@ -473,17 +480,19 @@ async function fxLive(hist){var v0=$('fxV'),when=$('fxWhen');if(!v0)return;var x
   $('fxMan').onclick=function(){var inp=document.createElement('input');inp.id='fxIn';inp.type='number';inp.min='5';inp.max='20';inp.step='0.01';inp.value=(+S.calc.fx).toFixed(2);inp.dataset.u='DH';
     inp.style.cssText='width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:600 15px var(--num);padding:0 12px';
     v0.replaceWith(inp);when.textContent='اكتب السعر كما في موقع بنكك.';inp.focus();inp.oninput=function(){var y=+inp.value;if(y>0){S.calc.fx=y;ccRes(hist)}}}}
-function ccRes(hist){var k=S.calc,rate=k.fx*k.margin/(1-k.gw/100)*(1+k.vat/100),sug=Math.round(rate),cur=+((S.cc&&S.cc.cc_per_usd)||0);
-  $('ccRes').innerHTML='<div class="big"><span class="coin big">CC</span><div style="flex:1"><small>القيمة المقترحة</small><span class="v num">1 $ = '+sug+' CC</span><span class="was">المعتمدة الآن: '+(cur||'—')+' CC · '+(sug===cur?'لا تغيير':(sug>cur?'ترتفع':'تنخفض')+' كلفة الورقة على الأستاذ')+'</span></div></div>'
-   +'<div class="card" style="padding:14px 18px"><div class="ch" style="margin:0"><b>الربح الصافي لكل 1000 ورقة</b><small>بالقيمة المقترحة · متوازن</small><span class="sp"></span><b class="num" style="font-size:20px;color:'+(net1k(MODES[1][1],sug,k.fx,k.gw,k.vat)<0?'var(--bad)':'inherit')+'">'+fmt(net1k(MODES[1][1],sug,k.fx,k.gw,k.vat))+' DH</b></div><small style="color:var(--mut)">المعتمدة الآن ('+(cur||'—')+' CC): '+(cur?fmt(net1k(MODES[1][1],cur,k.fx,k.gw,k.vat))+' DH':'—')+'</small></div>'
-   +'<div class="formula">1 $ × '+k.fx+' MAD × '+k.margin+' ÷ '+(1-k.gw/100).toFixed(3)+' × '+(1+k.vat/100).toFixed(2)+' = '+rate.toFixed(2)+' ≈ '+sug+' CC</div>'
-   +'<div class="card"><div class="ch"><b>كلفة الورقة على الأستاذ</b><small>من قياس حقيقي (7 دجنبر)</small></div><div class="modes">'
-   +MODES.map(function(m){var cc=m[1]*sug;return '<div><b>'+m[0]+'</b><span class="v num">'+fmt(cc,2)+' CC</span><small>كلفتنا $'+m[1]+'</small><small>قسم من 37 ورقة: '+fmt(cc*37,1)+' CC</small><small>100 CC تكفي '+fmt(100/cc)+' ورقة</small></div>'}).join('')+'</div></div>'
-   +'<div id="apBox"><button class="btn dark" type="button" id="ap" '+(sug===cur?'disabled':'')+'>اعتماد '+sug+' CC للدولار</button> <small style="color:var(--mut)">أرصدة الأساتذة لا تتغير؛ تتغير كلفة الأوراق القادمة فقط.</small></div>'
-   +'<div class="card"><div class="ch"><b>سجل القيم</b></div><div class="hist">'+(hist.length?hist.map(function(h){var d=h.detail||{};return '<div><b class="num">'+fmt(d.cc_per_usd)+' CC</b><span>دولار '+(d.fx||'—')+' د · هامش ×'+(d.margin||'—')+' · رسوم '+(d.gw!=null?d.gw:'—')+'% · ضريبة '+(d.vat!=null?d.vat:'—')+'%</span><small style="color:var(--mut)">'+dt(h.created_at)+'</small></div>'}).join(''):'<small style="color:var(--mut)">لا تغييرات مسجلة بعد. القيمة الحالية '+(cur||'—')+' CC.</small>')+'</div></div>';
-  $('ap').onclick=function(){$('apBox').innerHTML='<div class="confirm"><span style="flex:1">اعتماد <b class="num">'+sug+' CC</b> للدولار؟ يقرؤها البرنامج عند كل أستاذ، ويُخصم بها كل طلب جديد.</span><button class="btn sm" type="button" id="apNo">إلغاء</button><button class="btn dark sm" type="button" id="apYes">اعتماد</button></div>';
-    $('apNo').onclick=function(){ccRes(hist)};$('apYes').onclick=async function(){this.disabled=true;var v=Object.assign({},S.cc||{},{cc_per_usd:sug,mad_per_cc:1,fx:k.fx,margin:k.margin,gw:k.gw,vat:k.vat});
-      try{await rpc('admin_set_setting',{p_key:'cc',p_value:v});S.cc=v;toast('اعتُمدت القيمة: 1 $ = '+sug+' CC');ccPage()}catch(e){toast(e.message);this.disabled=false}}}}
+function ccRes(hist){var k=S.calc,rates={},cur=modeRates(S.cc),same=true;
+  MK.forEach(function(m){rates[m]=Math.round(k.fx*k.mult[m]/(1-k.gw/100)*(1+k.vat/100));if(rates[m]!==cur[m])same=false});
+  var row=function(m,i){var usd=MODES[i][1],r=rates[m],pp=usd*r,net=netPer(usd,r,k.fx,k.gw,k.vat),c=cur[m];
+    return '<tr><td><b>'+MODES[i][0]+'</b>'+(i===0?' <span class="pill ok">الافتراضي</span>':'')+'</td><td class="num">×'+k.mult[m]+'</td><td class="num">'+r+' CC</td><td class="num">'+fmt(pp,2)+' DH</td><td class="num"><b>'+fmt(pp*CLASS,1)+' DH</b></td><td class="num" style="color:'+(net<0?'var(--bad)':'var(--ok)')+'">'+fmt(net*CLASS,1)+' DH</td><td class="num">'+(pp>0?fmt(100*net/pp,0)+'%':'—')+'</td><td class="num"><b>'+fmt(net*1000)+' DH</b></td><td class="num" style="color:var(--mut)">'+(c?c+' CC':'—')+'</td></tr>'};
+  $('ccRes').innerHTML='<div class="card"><div class="ch"><b>الثمن والربح لكل وضع</b><small>بالقيم المقترحة · القسم = '+CLASS+' ورقة · الدولار '+k.fx.toFixed(2)+' DH</small></div>'
+   +'<div class="tw"><table class="mtab"><thead><tr><th>الوضع</th><th>الهامش</th><th>1 $ =</th><th>الورقة</th><th>القسم على الأستاذ</th><th>ربحك في القسم</th><th>نسبة الربح</th><th>ربح 1000 ورقة</th><th>المعتمد الآن</th></tr></thead><tbody>'
+   +MK.map(row).join('')+'</tbody></table></div>'
+   +'<p class="p1f">الربح هنا صافٍ من رسوم الدفع ('+fmt(k.gw,1)+'%)'+(k.vat?' والضريبة ('+k.vat+'%)':'')+' وكلفة Anthropic، وقبل المصاريف الثابتة والأوراق المجانية. «نسبة الربح» = الربح ÷ ما يدفعه الأستاذ.</p></div>'
+   +'<div id="apBox"><button class="btn dark" type="button" id="ap" '+(same?'disabled':'')+'>'+(same?'هذه هي القيم المعتمدة':'اعتماد هذه القيم الثلاث')+'</button> <small style="color:var(--mut)">أرصدة الأساتذة لا تتغير؛ تتغير كلفة الأوراق القادمة فقط.</small></div>'
+   +'<div class="card"><div class="ch"><b>سجل القيم</b></div><div class="hist">'+(hist.length?hist.map(function(h){var d=h.detail||{},mo=d.modes;return '<div><b class="num">'+(mo?MK.map(function(m){return mo[m]}).join(' / ')+' CC':fmt(d.cc_per_usd)+' CC')+'</b><span>دولار '+(d.fx||'—')+' DH · '+(d.mult?'هوامش ×'+MK.map(function(m){return d.mult[m]}).join(' / ×'):'هامش ×'+(d.margin||'—'))+' · رسوم '+(d.gw!=null?d.gw:'—')+'%</span><small style="color:var(--mut)">'+dt(h.created_at)+'</small></div>'}).join(''):'<small style="color:var(--mut)">لا تغييرات مسجلة بعد.</small>')+'</div></div>';
+  $('ap').onclick=function(){$('apBox').innerHTML='<div class="confirm"><span style="flex:1">اعتماد <b class="num">'+MK.map(function(m){return rates[m]}).join(' / ')+' CC</b> للدولار (توفير / متوازن / دقة)؟ يُخصم بها كل طلب جديد حسب وضعه.</span><button class="btn sm" type="button" id="apNo">إلغاء</button><button class="btn dark sm" type="button" id="apYes">اعتماد</button></div>';
+    $('apNo').onclick=function(){ccRes(hist)};$('apYes').onclick=async function(){this.disabled=true;var v=Object.assign({},S.cc||{},{cc_per_usd:rates.balanced,modes:rates,mult:Object.assign({},k.mult),mad_per_cc:1,fx:k.fx,gw:k.gw,vat:k.vat});delete v.margin;
+      try{await rpc('admin_set_setting',{p_key:'cc',p_value:v});S.cc=v;toast('اعتُمدت القيم: '+MK.map(function(m){return rates[m]}).join(' / ')+' CC للدولار');ccPage()}catch(e){toast(e.message);this.disabled=false}}}}
 /* ---------- دفتر الحركات ---------- */
 async function ledgerPage(){loading('دفتر الحركات');var L;try{L=await rpc('admin_ledger',{p_limit:300})}catch(e){return fail('دفتر الحركات',e)}
   var F=S.lf,V=L.filter(function(x){return F==='all'||x.kind===F});
@@ -520,10 +529,14 @@ async function devicesPage(){loading('الأجهزة والحسابات');var st
   document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){var d=DV[+b.dataset.db];setS(+b.dataset.db,d.state==='blocked'?'':'blocked',d.state==='blocked'?'رُفع الحظر عن '+sid(d.hash):'لن يأخذ أي حساب جديد على '+sid(d.hash)+' منحة.')}});
   bindCommon()}
 /* ---------- الإعدادات والحدود ---------- */
-function pkPapers(cc){var r=+((S.cc&&S.cc.cc_per_usd)||35),pp=MODES[1][1]*r;return cc>0&&pp>0?'يكفي حوالي '+fmt(cc/pp)+' ورقة (متوازن)':'اكتب الرصيد والثمن'}
+function pkPapers(cc,mad){var R=modeRates(S.cc);if(!(cc>0)||!R.balanced)return 'اكتب الرصيد والثمن';
+  var cls=MK.map(function(m,i){return MODES[i][0]+' '+fmt(cc/(MODES[i][1]*R[m]*CLASS),1)}).join(' · ');
+  var c=S.cc||{},gw=+(c.gw!=null?c.gw:3),vat=+c.vat||0,fx=+c.fx||9.5,inc=(+mad||0)/(1+vat/100)*(1-gw/100);
+  var pr=MK.map(function(m){return inc-cc*fx/R[m]}),lo=Math.min.apply(null,pr),hi=Math.max.apply(null,pr);
+  return 'تكفي من الأقسام: '+cls+(mad>0?' · ربحك: '+(Math.round(lo)===Math.round(hi)?fmt(lo):fmt(lo)+' إلى '+fmt(hi))+' DH':'')}
 function pkBox(t,i,cc,mad){return '<div><label>'+t+'</label><span class="pkr"><span><small>الأستاذ يأخذ</small><span class="pkin"><input data-pc="'+i+'" type="number" min="1" value="'+esc(cc)+'" placeholder="100" aria-label="'+t+': الرصيد بـ CC"><em>CC</em></span></span>'
   +'<span><small>ويدفع</small><span class="pkin"><input data-pm="'+i+'" type="number" min="1" value="'+esc(mad)+'" placeholder="100" aria-label="'+t+': الثمن بالدرهم"><em>DH</em></span></span></span>'
-  +'<small data-pp="'+i+'">'+(i==='new'?'تظهر للأساتذة بعد «حفظ الباقات»':pkPapers(+cc))+'</small>'+(i==='new'?'':'<button class="btn sm" type="button" data-pdel="'+i+'" style="margin-top:8px">حذف هذه الباقة</button>')+'</div>'}
+  +'<small data-pp="'+i+'">'+(i==='new'?'تظهر للأساتذة بعد «حفظ الباقات»':pkPapers(+cc,+mad))+'</small>'+(i==='new'?'':'<button class="btn sm" type="button" data-pdel="'+i+'" style="margin-top:8px">حذف هذه الباقة</button>')+'</div>'}
 async function limitsPage(){loading('الإعدادات والحدود');try{var r=await Promise.all([setting('limits'),setting('bank'),setting('packages'),setting('grant')]);S.limits=r[0]||{};S.bank=r[1]||{};S.packages=r[2]||{list:[]};S.grant=r[3]||{}}catch(e){return fail('الإعدادات والحدود',e)}
   var G=S.grant,gcc=(+G.papers||5)*(+G.paper_usd||0.0209)*(+((S.cc&&S.cc.cc_per_usd)||35));
   var L=S.limits,B=S.bank,PK=(S.packages.list||[]);
@@ -546,7 +559,7 @@ async function limitsPage(){loading('الإعدادات والحدود');try{var
   $('grSave').onclick=async function(){var v=Object.assign({},G,{papers:Math.max(0,Math.round(+$('g_papers').value||0)),ip_day_limit:Math.max(1,Math.round(+$('g_ip').value||3))});
     try{await rpc('admin_set_setting',{p_key:'grant',p_value:v});toast('حُفظت المنحة: '+v.papers+' أوراق');limitsPage()}catch(e){toast(e.message)}};
   document.querySelectorAll('[data-pdel]').forEach(function(b){b.onclick=function(){var i=b.dataset.pdel;document.querySelector('[data-pc="'+i+'"]').value='';document.querySelector('[data-pm="'+i+'"]').value='';b.closest('div').style.opacity='.45';b.textContent='ستُحذف عند «حفظ الباقات»';b.disabled=true}});
-  document.querySelectorAll('[data-pc]').forEach(function(el){el.oninput=function(){var h=document.querySelector('[data-pp="'+el.dataset.pc+'"]');if(h&&el.dataset.pc!=='new')h.textContent=pkPapers(+el.value)}});
+  document.querySelectorAll('[data-pc],[data-pm]').forEach(function(el){el.oninput=function(){var i=el.dataset.pc||el.dataset.pm,h=document.querySelector('[data-pp="'+i+'"]');if(h&&i!=='new')h.textContent=pkPapers(+document.querySelector('[data-pc="'+i+'"]').value,+document.querySelector('[data-pm="'+i+'"]').value)}});
   $('pkSave').onclick=async function(){var list=[];document.querySelectorAll('[data-pc]').forEach(function(el){var i=el.dataset.pc,c=+el.value,m=+document.querySelector('[data-pm="'+i+'"]').value;if(c>0&&m>0)list.push({cc:c,mad:m})});
     list.sort(function(a,b){return a.cc-b.cc});if(!list.length){toast('أبقِ باقة واحدة على الأقل.');return}
     try{await rpc('admin_set_setting',{p_key:'packages',p_value:{list:list}});toast('حُفظت '+list.length+' باقات');limitsPage()}catch(e){toast(e.message)}};
