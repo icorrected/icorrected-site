@@ -176,6 +176,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 .iptab td:first-child{direction:ltr;text-align:right;font-family:var(--num)}
 @media (max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* limits */
+.pkr{display:flex;gap:8px}.pkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pkr small{margin:0!important}.pkr em{font-style:normal;font-size:12px;color:var(--mut);text-align:center}
 .lim{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .lim div{border:1px solid var(--line);border-radius:16px;padding:14px}
 .lim label{display:block;font-weight:500;margin-bottom:6px}.lim small{color:var(--mut);font-size:12px;display:block;margin-top:6px}
@@ -486,6 +487,10 @@ async function devicesPage(){loading('الأجهزة والحسابات');var st
   document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){var d=DV[+b.dataset.db];setS(+b.dataset.db,d.state==='blocked'?'':'blocked',d.state==='blocked'?'رُفع الحظر عن '+sid(d.hash):'لن يأخذ أي حساب جديد على '+sid(d.hash)+' منحة.')}});
   bindCommon()}
 /* ---------- الإعدادات والحدود ---------- */
+function pkPapers(cc){var r=+((S.cc&&S.cc.cc_per_usd)||35),pp=MODES[1][1]*r;return cc>0&&pp>0?'يكفي حوالي '+fmt(cc/pp)+' ورقة (متوازن)':'اكتب الرصيد والثمن'}
+function pkBox(t,i,cc,mad){return '<div><label>'+t+'</label><span class="pkr"><span><small>الأستاذ يأخذ</small><input data-pc="'+i+'" type="number" min="1" value="'+esc(cc)+'" placeholder="مثال: 100" aria-label="'+t+': الرصيد بـ CC"><em>CC</em></span>'
+  +'<span><small>ويدفع</small><input data-pm="'+i+'" type="number" min="1" value="'+esc(mad)+'" placeholder="مثال: 100" aria-label="'+t+': الثمن بالدرهم"><em>درهم</em></span></span>'
+  +'<small data-pp="'+i+'">'+(i==='new'?'تظهر للأساتذة بعد «حفظ الباقات»':pkPapers(+cc))+'</small>'+(i==='new'?'':'<button class="btn sm" type="button" data-pdel="'+i+'" style="margin-top:8px">حذف هذه الباقة</button>')+'</div>'}
 async function limitsPage(){loading('الإعدادات والحدود');try{var r=await Promise.all([setting('limits'),setting('bank'),setting('packages'),setting('grant')]);S.limits=r[0]||{};S.bank=r[1]||{};S.packages=r[2]||{list:[]};S.grant=r[3]||{}}catch(e){return fail('الإعدادات والحدود',e)}
   var G=S.grant,gcc=(+G.papers||5)*(+G.paper_usd||0.0209)*(+((S.cc&&S.cc.cc_per_usd)||35));
   var L=S.limits,B=S.bank,PK=(S.packages.list||[]);
@@ -498,8 +503,7 @@ async function limitsPage(){loading('الإعدادات والحدود');try{var
    +'<div class="card"><div class="ch"><b>الحساب البنكي</b><small>يراه الأستاذ عند طلب الشحن. فارغ = الشحن مغلق</small><span class="sp"></span><button class="btn dark sm" type="button" id="bankSave">حفظ</button></div><div class="lim">'
    +BF.map(function(x){return '<div><label for="b_'+x[0]+'">'+x[1]+'</label><input id="b_'+x[0]+'" type="text" dir="auto" value="'+esc(B[x[0]]||'')+'" style="font-family:var(--body);font-weight:500"><small>'+x[2]+'</small></div>'}).join('')+'</div></div>'
    +'<div class="card"><div class="ch"><b>باقات الشحن</b><small>CC والثمن بالدرهم</small><span class="sp"></span><button class="btn dark sm" type="button" id="pkSave">حفظ الباقات</button></div><div class="lim" id="pkL">'
-   +PK.map(function(p,i){return '<div><label>الباقة '+(i+1)+'</label><div style="display:flex;gap:6px"><input data-pc="'+i+'" type="number" min="1" value="'+esc(p.cc)+'" aria-label="CC"><input data-pm="'+i+'" type="number" min="1" value="'+esc(p.mad)+'" aria-label="درهم"></div><small>CC · درهم (اترك الخانة فارغة للحذف)</small></div>'}).join('')
-   +'<div><label>باقة جديدة</label><div style="display:flex;gap:6px"><input data-pc="new" type="number" min="1" placeholder="CC" aria-label="CC"><input data-pm="new" type="number" min="1" placeholder="درهم" aria-label="درهم"></div><small>تظهر للأساتذة بعد الحفظ</small></div></div></div>'
+   +PK.map(function(p,i){return pkBox('الباقة '+(i+1),i,p.cc,p.mad)}).join('')+pkBox('باقة جديدة','new','','')+'</div></div>'
    +'<div class="card"><div class="ch"><b>منحة التسجيل</b><small>مرة واحدة لكل حاسوب، بعد تأكيد البريد</small><span class="sp"></span><button class="btn dark sm" type="button" id="grSave">حفظ</button></div><div class="lim">'
    +'<div><label for="g_papers">عدد الأوراق المجانية</label><input id="g_papers" type="number" min="0" max="100" step="1" value="'+esc(G.papers!=null?G.papers:5)+'"><small>≈ '+fmt(gcc,2)+' CC بالقيمة الحالية · 0 = لا منحة</small></div>'
    +'<div><label for="g_ip">إيقاف المنحة عند</label><input id="g_ip" type="number" min="1" max="50" step="1" value="'+esc(G.ip_day_limit!=null?G.ip_day_limit:3)+'"><small>حسابات من العنوان نفسه في اليوم · بعدها تنتظر قرارك في «الأجهزة والحسابات»</small></div></div></div></div>';
@@ -508,6 +512,8 @@ async function limitsPage(){loading('الإعدادات والحدود');try{var
     try{await rpc('admin_set_setting',{p_key:'bank',p_value:v});S.bank=v;toast(v.rib&&v.holder?'حُفظ. الشحن مفتوح للأساتذة.':'حُفظ. الشحن مغلق حتى تكتب الاسم وRIB.')}catch(e){toast(e.message)}};
   $('grSave').onclick=async function(){var v=Object.assign({},G,{papers:Math.max(0,Math.round(+$('g_papers').value||0)),ip_day_limit:Math.max(1,Math.round(+$('g_ip').value||3))});
     try{await rpc('admin_set_setting',{p_key:'grant',p_value:v});toast('حُفظت المنحة: '+v.papers+' أوراق');limitsPage()}catch(e){toast(e.message)}};
+  document.querySelectorAll('[data-pdel]').forEach(function(b){b.onclick=function(){var i=b.dataset.pdel;document.querySelector('[data-pc="'+i+'"]').value='';document.querySelector('[data-pm="'+i+'"]').value='';b.closest('div').style.opacity='.45';b.textContent='ستُحذف عند «حفظ الباقات»';b.disabled=true}});
+  document.querySelectorAll('[data-pc]').forEach(function(el){el.oninput=function(){var h=document.querySelector('[data-pp="'+el.dataset.pc+'"]');if(h&&el.dataset.pc!=='new')h.textContent=pkPapers(+el.value)}});
   $('pkSave').onclick=async function(){var list=[];document.querySelectorAll('[data-pc]').forEach(function(el){var i=el.dataset.pc,c=+el.value,m=+document.querySelector('[data-pm="'+i+'"]').value;if(c>0&&m>0)list.push({cc:c,mad:m})});
     list.sort(function(a,b){return a.cc-b.cc});if(!list.length){toast('أبقِ باقة واحدة على الأقل.');return}
     try{await rpc('admin_set_setting',{p_key:'packages',p_value:{list:list}});toast('حُفظت '+list.length+' باقات');limitsPage()}catch(e){toast(e.message)}};
