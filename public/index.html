@@ -307,6 +307,7 @@ button{font:inherit}
 .plan.feat2 li::before{border-color:#FF7A70}
 .plan .btn{justify-content:center;margin-top:10px}
 .plan.feat2 .btn.ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.fcta{display:flex;justify-content:center;margin-top:26px}.fcta .btn b{font-weight:inherit}.fcta .btn{min-height:58px;padding:0 30px;font-size:17px;text-align:center}.fsub{margin:16px 0 0;text-align:center;color:#B9B2A9;font-size:15px}.fsub a{color:#fff}
 .badge{position:absolute;top:22px;inset-inline-end:22px;font:700 18px var(--f-ruq);color:#FF7A70}
 .fine{margin-top:22px;font-size:13.5px;color:var(--mut)}
 
@@ -425,7 +426,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <li><a href="#pricing">الأسعار</a></li>
     </ul>
     <a class="btn ghost" href="/account/" data-login>دخول / حساب جديد</a>
-    <a class="btn red" href="#start">اطلب نسخة التجربة</a>
+    <a class="btn red" href="/account/#signup" data-gp>أنشئ حسابك مجانًا</a>
   </div>
 </header>
 
@@ -437,7 +438,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <h1 style="margin-top:22px">صحّح فرضًا كاملًا<br>قبل أن يبرد <span class="mark">الشاي<svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path id="tea" class="ann" d="M4 20 C 40 8, 80 26, 118 14 S 176 8, 196 18" style="stroke-width:5"/></svg></span>.</h1>
       <p class="lead">iCorrected يقرأ أوراق تلاميذك في كل المواد بعد المسح، ويصحّح كل سؤال في إطاره، ويترك لك الكلمة الأخيرة. ثم يكتب النقط في ملف مسار.</p>
       <div class="cta">
-        <a class="btn red" href="#start">اطلب نسخة التجربة</a>
+        <a class="btn red" href="/account/#signup" data-gp>أنشئ حسابك مجانًا</a>
         <a class="btn ghost" href="#journey">شاهد رحلة الورقة</a>
         <a class="btn ghost" href="/account/" data-login>دخول / حساب جديد</a>
       </div>
@@ -805,22 +806,22 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
         <button type="button" data-mode="pre" aria-pressed="false">الدقة</button>
       </div>
     </div>
-    <div class="plans">
-      <div class="plan"><h3>تجربة</h3><div class="price"><b>0</b><span>درهم</span></div>
-        <div><span class="cap">30</span> <span class="capl">ورقة لتجرّب على فرض حقيقي</span></div>
+    <div class="plans" id="plans">
+      <div class="plan"><h3>هدية التسجيل</h3><div class="price"><b>0</b><span>درهم</span></div>
+        <div><span class="cap" id="gpN">5</span> <span class="capl">أوراق تصحّحها بالذكاء الاصطناعي لتجرّب</span></div>
         <ul><li>كل مزايا البرنامج</li><li>التصحيح اليدوي بلا حدود</li><li>تطبيق الهاتف</li></ul>
-        <a class="btn ghost" href="#start">ابدأ مجانًا</a></div>
-      <div class="plan feat2"><span class="badge">الأنسب للأستاذ</span><h3>شهريًا</h3>
-        <div class="price"><b>49</b><span>درهمًا في الشهر</span><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ann" id="priceCirc" d="M150 10 C 196 22 198 76 120 90 C 50 100 6 80 8 50 C 10 20 70 6 130 8 C 150 9 166 14 176 22" style="stroke:#FF6B5E;stroke-width:2.4"/></svg></div>
-        <div><span class="cap" data-cap="28">140</span> <span class="capl">ورقة في الشهر تقريبًا</span></div>
-        <ul><li>تعبئة رصيد متى شئت</li><li>كل التحديثات</li><li>دعم بالعربية</li></ul>
-        <a class="btn red" href="#start">اشترك</a></div>
-      <div class="plan"><h3>السنة الدراسية</h3><div class="price"><b>399</b><span>درهمًا في السنة</span></div>
-        <div><span class="cap" data-cap="228">1140</span> <span class="capl">ورقة في السنة تقريبًا</span></div>
-        <ul><li>أوفر بنحو الثلث من الشهري</li><li>كل التحديثات</li><li>أولوية في الدعم</li></ul>
-        <a class="btn ghost" href="#start">اشترك سنويًا</a></div>
+        <a class="btn ghost" href="/account/#signup">أنشئ حسابك</a></div>
+      <div class="plan feat2"><span class="badge">الأنسب للأستاذ</span><h3>باقة 100</h3>
+        <div class="price"><b>100</b><span>درهم · 100 CC</span><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ann" id="priceCirc" d="M150 10 C 196 22 198 76 120 90 C 50 100 6 80 8 50 C 10 20 70 6 130 8 C 150 9 166 14 176 22" style="stroke:#FF6B5E;stroke-width:2.4"/></svg></div>
+        <div><span class="cap" data-cc="100">140</span> <span class="capl">ورقة تقريبًا</span></div>
+        <ul><li>تشحن متى شئت، بلا اشتراك</li><li>لا ينتهي رصيدك بنهاية الشهر</li><li>دعم بالعربية</li></ul>
+        <a class="btn red" href="/account/#signup">أنشئ حسابك ثم اشحن</a></div>
+      <div class="plan"><h3>باقة 200</h3><div class="price"><b>200</b><span>درهم · 200 CC</span></div>
+        <div><span class="cap" data-cc="200">270</span> <span class="capl">ورقة تقريبًا</span></div>
+        <ul><li>تشحن متى شئت، بلا اشتراك</li><li>تكفي أقسامًا عدة في الدورة</li><li>دعم بالعربية</li></ul>
+        <a class="btn ghost" href="/account/#signup">أنشئ حسابك ثم اشحن</a></div>
     </div>
-    <p class="fine">الأسعار وعدد الأوراق أمثلة للنقاش، تُحسب نهائيًا من الكلفة الفعلية قبل الإطلاق. ونفاد الرصيد يوقف التصحيح الذكي وحده، ويبقى البرنامج كله يعمل.</p>
+    <p class="fine"><bdi dir="ltr">1 CC = 1</bdi> درهم. عدد الأوراق تقريبي ويتغير مع درجة الدقة التي تختارها في البرنامج. ونفاد الرصيد يوقف التصحيح الذكي وحده، ويبقى البرنامج كله يعمل.</p>
   </div>
 </section>
 
@@ -849,9 +850,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <text class="annt" data-o="1" x="260" y="140" text-anchor="middle" font-size="150" style="fill:#FF5B4F;stroke:#FF5B4F">20/20</text>
       <path class="ann" data-o="2" d="M420 30 C 500 60 492 168 270 178 C 70 184 14 140 26 92 C 38 40 160 14 300 16 C 360 17 400 24 432 36" style="stroke:#FF5B4F;stroke-width:3"/>
     </svg>
-    <p class="sub" style="margin:28px auto 0">اترك بريدك لتصلك نسخة التجربة وخطوات التفعيل. لن نشارك بريدك مع أحد.</p>
-    <form id="f"><input id="em" type="email" required placeholder="بريدك الإلكتروني" autocomplete="email" aria-label="بريدك الإلكتروني"><button class="btn red" type="submit">أرسل لي نسخة التجربة</button></form>
-    <div id="ok" role="status"></div>
+    <p class="sub" style="margin:28px auto 0">أنشئ حسابك في دقيقة، وأكّد بريدك، ثم حمّل البرنامج.</p>
+    <div class="fcta"><a class="btn red" href="/account/#signup" id="fGo"><span>أنشئ حسابك واحصل على <b data-gpn>5</b> أوراق مجانًا</span></a></div>
+    <p class="fsub">لديك حساب؟ <a href="/account/">ادخل إلى حسابك</a></p>
     <footer>
       <a class="logo" href="#top"><i>iC</i>iCorrected</a><span class="sp"></span>
       <span>© 2026 iCorrected</span><span>آخر تحديث: 6 دجنبر 2026</span><a href="/account/">حسابي</a><a href="/legal/privacy/">سياسة الخصوصية</a><a href="/legal/terms/">الشروط</a><a href="#start">اتصل بنا</a>
@@ -860,6 +861,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
 </section>
 </div>
 
+<script src="/config.js"></script>
 <script>
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -957,7 +959,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     names.appendChild(b); });
 
   /* درجة الدقة: تتغير كلفة الورقة وعدد أوراق كل باقة */
-  const COST = {eco: .07, bal: .20, pre: .55};
+  const USD = {eco: 0.0063, bal: 0.0209, pre: 0.0329};   /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
+  let CCU = 35, COST = {};
+  const costs = () => { for (const k in USD) COST[k] = USD[k] * CCU; };
+  costs(); let MODE = 'bal';
   const WHO = {eco: 'نموذج سريع، ونادرًا ما يستعين بالأقوى', bal: 'نموذج سريع، وأقوى للحالات الصعبة', pre: 'النموذج الأقوى لأغلب الأسئلة'};
   const DOTS = {eco: 3, bal: 4, pre: 5};
   const fmt = v => v.toFixed(2).replace('.', ',');
@@ -967,9 +972,29 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     $('#mCost').textContent = '≈ ' + fmt(COST[m]) + ' درهم'; $('#mWho').textContent = WHO[m];
     $$('#mDots i').forEach((d, i) => d.classList.toggle('on', i < DOTS[m]));
-    $$('[data-cap]').forEach(el => count(el, Math.round(+el.dataset.cap / COST[m] / 10) * 10));
+    MODE = m; $$('[data-cc]').forEach(el => count(el, papers(+el.dataset.cc, m)));
   }
-  $$('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  function papers(cc, m) { const n = cc / COST[m]; return n >= 100 ? Math.round(n / 10) * 10 : Math.floor(n); }
+  /* الأسعار الحية: الباقات وقيمة CC وهدية التسجيل من لوحة الإدارة */
+  const plan = (p, i) => { const feat = i === 0;
+    return `<div class="plan${feat ? ' feat2' : ''}">${feat ? '<span class="badge">الأنسب للأستاذ</span>' : ''}<h3>باقة ${p.cc}</h3>
+      <div class="price"><b>${p.mad}</b><span>درهم · ${p.cc} CC</span>${feat ? '<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ann" d="M150 10 C 196 22 198 76 120 90 C 50 100 6 80 8 50 C 10 20 70 6 130 8 C 150 9 166 14 176 22" style="stroke:#FF6B5E;stroke-width:2.4"/></svg>' : ''}</div>
+      <div><span class="cap" data-cc="${p.cc}">${papers(p.cc, MODE)}</span> <span class="capl">ورقة تقريبًا</span></div>
+      <ul><li>تشحن متى شئت، بلا اشتراك</li><li>${feat ? 'لا ينتهي رصيدك بنهاية الشهر' : 'تكفي أقسامًا عدة في الدورة'}</li><li>دعم بالعربية</li></ul>
+      <a class="btn ${feat ? 'red' : 'ghost'}" href="/account/#signup">أنشئ حسابك ثم اشحن</a></div>`; };
+  (async () => { try {
+    const C = window.IC || {}; if (!C.SUPABASE_URL) return;
+    const r = await fetch(C.SUPABASE_URL + '/rest/v1/rpc/public_pricing', {method: 'POST', headers: {apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json'}, body: '{}'});
+    if (!r.ok) return; const d = await r.json();
+    if (+d.cc_per_usd > 0) { CCU = +d.cc_per_usd; costs(); setMode(MODE); }
+    const g = +d.grant_papers; if (g > 0) { $('#gpN').textContent = g; $$('[data-gpn]').forEach(e => e.textContent = g); }
+    let L = (d.packages || []).filter(p => +p.cc > 0 && +p.mad > 0).map(p => ({cc: +p.cc, mad: +p.mad})).sort((a, b) => a.cc - b.cc);
+    if (L.length > 2) { const mid = L.findIndex(p => p.cc >= 100), at = Math.max(0, Math.min(L.length - 2, mid < 0 ? 0 : mid)); L = L.slice(at, at + 2); }
+    if (L.length) { const P = $('#plans'), first = P.firstElementChild.outerHTML;
+      P.innerHTML = first + L.map((p, i) => plan(p, i)).join('');
+      P.style.gridTemplateColumns = L.length === 1 ? 'repeat(2,1fr)' : ''; }
+  } catch (e) {} })();
+  $$('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode)); setMode('bal');
 
   /* الملاحظات الجاهزة تتبدل وحدها */
   const gn = $$('#gn span'); if (!RM) { let i = 0; setInterval(() => { gn[i % gn.length].classList.toggle('on'); i += 4; }, 1500); }
@@ -980,8 +1005,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     once(pc, () => tween(1000, k => pc.style.strokeDashoffset = L * (1 - k))); }
   const fs = $('#finalScore'); once(fs, () => { fs.dataset.run = 'f'; write(fs, null, 'f'); });
 
-  $('#f').addEventListener('submit', e => { e.preventDefault();
-    $('#ok').textContent = 'سُجّل بريدك. (نموذج تصميم: لم يُرسَل شيء.)'; e.target.reset(); });
 })();
 </script>
 <script>

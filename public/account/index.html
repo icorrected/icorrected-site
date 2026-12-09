@@ -293,7 +293,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
   /* ---------- حسابي ---------- */
   async function render(note) {
     const { data } = await sb.auth.getSession(), s = data && data.session;
-    if (!s) { view("guest"); tab("in"); return; }
+    if (!s) { view("guest"); tab(location.hash === "#signup" ? "up" : "in"); return; }
     const u = s.user;
     $("hEmail").textContent = u.email || "—";
     $("hSince").textContent = u.created_at ? new Date(u.created_at).toLocaleDateString("ar-MA-u-nu-latn", { year: "numeric", month: "long", day: "numeric" }) : "—";
