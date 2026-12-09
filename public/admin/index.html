@@ -176,7 +176,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 .iptab td:first-child{direction:ltr;text-align:right;font-family:var(--num)}
 @media (max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* limits */
-.pkr{display:flex;gap:8px}.pkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pkr small{margin:0!important}.pkin{position:relative;display:block;min-width:0}.anf .pkin,.exf .pkin,.form .pkin{width:100%}.pkin input{padding-left:48px!important}.pkin em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 13px var(--body);font-style:normal;color:var(--mut);pointer-events:none}
+.pkr{display:flex;gap:8px}.pkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pkr small{margin:0!important}.pkin{position:relative;display:block;min-width:0}.pkin input{width:100%;box-sizing:border-box}@media (max-width:600px){.exf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.exf>#exN{grid-column:1/-1}}.anf .pkin,.exf .pkin,.form .pkin{width:100%}.pkin input{padding-left:48px!important}.pkin em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 13px var(--body);font-style:normal;color:var(--mut);pointer-events:none}
 .lim{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .lim div{border:1px solid var(--line);border-radius:16px;padding:14px}
 .lim label{display:block;font-weight:500;margin-bottom:6px}.lim small{color:var(--mut);font-size:12px;display:block;margin-top:6px}
@@ -359,7 +359,7 @@ async function moneyPage(){loading('المال والمصاريف');var st;try{s
    +'<p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">الطلبات التي يرفض البرنامج ردّها يدفعها الأستاذ كأي طلب، فليست خسارة. والدَّين يُحسب بكلفتنا الفعلية.</p></div>'
    +'<div class="card"><div class="ch"><b>المصاريف الثابتة</b><small>شهريًا، بالدرهم</small></div><div class="exp">'
    +(fl.length?fl.map(function(x,i){return '<div><span>'+esc(x.n)+'<small>'+esc(x.note||'')+'</small></span><b class="num">'+fmt(x.m)+' د</b><button class="btn sm" type="button" data-rm="'+i+'">حذف</button></div>'}).join(''):'<small style="color:var(--mut)">لا مصاريف ثابتة مسجلة.</small>')
-   +'</div><div class="exf"><input id="exN" placeholder="اسم المصروف" aria-label="اسم المصروف"><input id="exM" data-u="DH شهريًا" type="number" min="0" step="1" placeholder="المبلغ" aria-label="المبلغ الشهري"><button class="btn dark sm" type="button" id="exAdd">إضافة</button></div></div></div></div>';
+   +'</div><div class="exf"><input id="exN" placeholder="اسم المصروف" aria-label="اسم المصروف"><input id="exM" data-u="DH" type="number" min="0" step="1" placeholder="المبلغ" aria-label="المبلغ الشهري"><button class="btn dark sm" type="button" id="exAdd">إضافة</button></div></div></div></div>';
   bindSeg(moneyPage);bindCommon();
   var save=async function(list,msg){try{await rpc('admin_set_setting',{p_key:'fixed',p_value:{list:list}});S.fixed={list:list};toast(msg);moneyPage()}catch(e){toast(e.message)}};
   document.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){var l=fl.slice();var x=l.splice(+b.dataset.rm,1)[0];save(l,'حُذف: '+x.n)}});
@@ -436,18 +436,25 @@ async function ccPage(){loading('قيمة العملة CC');var hist=[];try{S.cc
    +'</div><div class="res" id="ccRes"></div></div></div>';
   [['mg','margin','×'],['gw','gw','%'],['vat','vat','%']].forEach(function(x){var el=$(x[0]);el.oninput=function(){k[x[1]]=+el.value;$(x[0]+'o').textContent=el.value+x[2];ccRes(hist)}});
   ccRes(hist);bindCommon();fxLive(hist)}
-/* the USD rate is a market fact, not a choice: read it live; only if that fails, ask for it once */
-async function fxLive(hist){var v0=$('fxV'),when=$('fxWhen');if(!v0)return;
-  try{var r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});var j=await r.json();var v=j&&j.rates&&+j.rates.MAD;if(!(v>0))throw 0;v=Math.round(v*100)/100;
-    var t=j.time_last_update_unix?new Date(j.time_last_update_unix*1000):new Date();
-    S.calc.fx=v;v0.textContent=v.toFixed(2)+' DH';
-    var was=+((S.cc&&S.cc.fx)||0);when.innerHTML='تحديث '+dt(t)+(was&&Math.abs(v-was)/was>0.02?' · <b style="color:var(--bad)">تغيّر أكثر من 2% منذ آخر اعتماد ('+was.toFixed(2)+' DH)</b>':'');
-    ccRes(hist)}
-  catch(e){v0.innerHTML='';when.textContent='';var row=$('fxRow');
-    row.querySelector('label small').textContent='تعذّر جلب السعر الحي. اكتبه من موقع بنكك.';
-    var inp=document.createElement('input');inp.id='fxIn';inp.type='number';inp.min='5';inp.max='20';inp.step='0.01';inp.value=(+S.calc.fx).toFixed(2);inp.dataset.u='DH';
+/* the USD rate is a market fact, not a choice: read it live (3 sources, cached 3 h); if all fail, keep the last approved rate */
+async function fxGet(){var c=null;try{c=JSON.parse(localStorage.getItem('ic_fx')||'null')}catch(e){}
+  if(c&&c.v>0&&Date.now()-c.at<3*3600e3)return c;
+  var get=async function(u,pick){var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},6000);try{var r=await fetch(u,{cache:'no-store',signal:ac.signal});if(!r.ok)throw 0;var j=await r.json();return pick(j)}finally{clearTimeout(tm)}};
+  var src=[['https://open.er-api.com/v6/latest/USD',function(j){return {v:+j.rates.MAD,t:(j.time_last_update_unix||0)*1000}}],
+    ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',function(j){return {v:+j.usd.mad,t:Date.parse(j.date)}}],
+    ['https://latest.currency-api.pages.dev/v1/currencies/usd.json',function(j){return {v:+j.usd.mad,t:Date.parse(j.date)}}]];
+  for(var i=0;i<src.length;i++){try{var x=await get(src[i][0],src[i][1]);if(x.v>0){x.v=Math.round(x.v*100)/100;x.t=x.t||Date.now();x.at=Date.now();try{localStorage.setItem('ic_fx',JSON.stringify(x))}catch(e){}return x}}catch(e){}}
+  return c&&c.v>0?Object.assign({old:true},c):null}
+async function fxLive(hist){var v0=$('fxV'),when=$('fxWhen');if(!v0)return;var x=await fxGet();if(!$('fxV'))return;
+  var was=+((S.cc&&S.cc.fx)||0);
+  if(x){S.calc.fx=x.v;v0.textContent=x.v.toFixed(2)+' DH';
+    when.innerHTML=(x.old?'آخر سعر معروف · ':'تحديث ')+dt(x.t)+(was&&Math.abs(x.v-was)/was>0.02?' · <b style="color:var(--bad)">تغيّر أكثر من 2% منذ آخر اعتماد ('+was.toFixed(2)+' DH)</b>':'');ccRes(hist);return}
+  /* no source answered: use the last approved rate, and offer a manual box only on demand */
+  S.calc.fx=was||S.calc.fx;v0.textContent=(+S.calc.fx).toFixed(2)+' DH';
+  when.innerHTML='تعذّر الاتصال بسوق الصرف الآن، فاستعملنا آخر سعر اعتمدته. <button class="btn sm" type="button" id="fxMan">اكتب السعر يدويًا</button>';ccRes(hist);
+  $('fxMan').onclick=function(){var inp=document.createElement('input');inp.id='fxIn';inp.type='number';inp.min='5';inp.max='20';inp.step='0.01';inp.value=(+S.calc.fx).toFixed(2);inp.dataset.u='DH';
     inp.style.cssText='width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:600 15px var(--num);padding:0 12px';
-    v0.replaceWith(inp);inp.oninput=function(){var x=+inp.value;if(x>0){S.calc.fx=x;ccRes(hist)}}}}
+    v0.replaceWith(inp);when.textContent='اكتب السعر كما في موقع بنكك.';inp.focus();inp.oninput=function(){var y=+inp.value;if(y>0){S.calc.fx=y;ccRes(hist)}}}}
 function ccRes(hist){var k=S.calc,rate=k.fx*k.margin/(1-k.gw/100)*(1+k.vat/100),sug=Math.round(rate),cur=+((S.cc&&S.cc.cc_per_usd)||0);
   $('ccRes').innerHTML='<div class="big"><span class="coin big">CC</span><div style="flex:1"><small>القيمة المقترحة</small><span class="v num">1 $ = '+sug+' CC</span><span class="was">المعتمدة الآن: '+(cur||'—')+' CC · '+(sug===cur?'لا تغيير':(sug>cur?'ترتفع':'تنخفض')+' كلفة الورقة على الأستاذ')+'</span></div></div>'
    +'<div class="formula">1 $ × '+k.fx+' MAD × '+k.margin+' ÷ '+(1-k.gw/100).toFixed(3)+' × '+(1+k.vat/100).toFixed(2)+' = '+rate.toFixed(2)+' ≈ '+sug+' CC</div>'
