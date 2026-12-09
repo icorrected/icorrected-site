@@ -184,6 +184,21 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 .anf{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}.anf label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut);flex:1 1 150px;min-width:0}.anf input{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:600 15px var(--num);padding:0 12px}.anf .btn{flex:0 0 auto}
 @media (prefers-reduced-motion:no-preference){.page{animation:in .3s ease}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 
+/* guard */
+.gst{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:22px;background:linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--hero-fg)}
+.gst .dot{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center}
+.gst .dot i{width:16px;height:16px;border-radius:50%;background:currentColor;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 25%,transparent)}
+.gst .dot.ok{color:#57C27E}.gst .dot.warn{color:#F0A04B}.gst .dot.bad{color:#FF6B63}
+@media (prefers-reduced-motion:no-preference){.gst .dot.bad i{animation:gpulse 1.4s ease-in-out infinite}@keyframes gpulse{50%{box-shadow:0 0 0 12px transparent}}}
+.gst b{display:block;font:700 20px/1.4 var(--body)}.gst small{display:block;color:var(--hero-mut);font-size:12.5px}
+.gst .day{margin-inline-start:auto;display:flex;gap:14px;font-size:12px;color:var(--hero-mut);text-align:center}.gst .day b{font:600 18px var(--num);color:var(--hero-fg)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+.paused{border:1px solid color-mix(in srgb,var(--bad) 50%,var(--line));background:var(--badbg)}
+.held p .t{font-weight:600}.held p .pill{margin-inline-end:6px;vertical-align:1px}
+.evtab td{white-space:normal}.evtab td.em{white-space:nowrap}
+.gsel{min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:500 12.5px var(--body);padding:0 12px}
+@media (max-width:700px){.gst{flex-wrap:wrap}.gst .day{margin-inline-start:0;width:100%;justify-content:space-around}}
+.page{display:flex;flex-direction:column;gap:14px}
 #gate{min-height:100vh;display:grid;place-items:center;padding:24px}
 .gbox{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -40px rgba(60,20,20,.5)}
 .gbox label{font-weight:500;font-size:13.5px}
@@ -209,7 +224,6 @@ td.em{direction:ltr;text-align:right;font-weight:500}
     <div class="brand"><i>iC</i><div><b>iCorrected</b><small>لوحة الإدارة</small></div></div>
     <div id="nav"></div>
     <div class="grp">قريبًا</div>
-    <button class="nav soon" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>الحارس<em>قريبًا</em></button>
     <button class="nav soon" type="button" disabled><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>البريد وواتساب<em>قريبًا</em></button>
     <div class="me"><span id="meI">?</span><div><b>المدير</b><small id="meE"></small></div><button class="btn sm" id="out" type="button">خروج</button></div>
   </aside>
@@ -233,7 +247,7 @@ if(!window.supabase||!cfg.SUPABASE_URL){gmsg('تعذّر تحميل الصفحة
 var sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 /* every server call: a clear message for the admin, never a raw error */
 async function rpc(fn,args){var r=await sb.rpc(fn,args||{});if(r.error){var m=r.error.message||'';
-  throw new Error(/forbidden/.test(m)?'لا تملك صلاحية هذا الإجراء.':/not pending/.test(m)?'عولج هذا الطلب من قبل. حدّث الصفحة.':/no such user/.test(m)?'لا يوجد حساب بهذا البريد.':/Could not find the function|does not exist/.test(m)?'شغّل ملف sql/003_topups.sql في Supabase أولًا.':'تعذّر الاتصال بالخادم. أعد المحاولة.')}return r.data}
+  throw new Error(/forbidden/.test(m)?'لا تملك صلاحية هذا الإجراء.':/not pending/.test(m)?'عولج هذا الطلب من قبل. حدّث الصفحة.':/no such user/.test(m)?'لا يوجد حساب بهذا البريد.':/Could not find the function|does not exist/.test(m)?'شغّل ملف sql/'+(/^admin_(guard|alert|freeze)/.test(fn)?'007_guard':fn==='admin_anthropic'?'005_anthropic_balance':'003_topups')+'.sql في Supabase أولًا.':'تعذّر الاتصال بالخادم. أعد المحاولة.')}return r.data}
 async function setting(k){var r=await sb.from('settings').select('value').eq('key',k).maybeSingle();return r.data?r.data.value:null}
 var S={page:(location.hash||'#overview').slice(1),period:30,me:null,role:null,cc:null,limits:null,bank:null,packages:null,fixed:null,teachers:null,usage:null,tf:'all',q:'',lf:'all',topf:'pending',calc:null};
 var MODES=[['توفير',0.0063],['متوازن',0.0209],['دقة',0.0329]];   /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
@@ -242,9 +256,10 @@ var KIND={grant:['منح','g','+'],charge:['خصم','c','−'],purchase:['شرا
 var PAGES=[['overview','نظرة عامة','<path d="M3 12l9-8 9 8M5 10v10h14V10"/>'],['money','المال والمصاريف','<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>'],
   ['topups','طلبات الشحن','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['teachers','الأساتذة','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.8.7 3 2.4 3.3 5"/>'],
   ['cc','قيمة العملة CC','<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a3.5 3.5 0 100 5.6"/>'],['ledger','دفتر الحركات','<path d="M5 4h11l3 3v13H5zM9 9h7M9 13h7M9 17h4"/>'],
-  ['devices','الأجهزة والحسابات','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],['limits','الإعدادات والحدود','<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>']];
-var pend=0,held=0;
-function nav(){$('nav').innerHTML=PAGES.map(function(p){return '<button class="nav '+(S.page===p[0]?'on':'')+'" type="button" data-p="'+p[0]+'"><svg viewBox="0 0 24 24">'+p[2]+'</svg>'+p[1]+(p[0]==='topups'&&pend?'<span class="ct">'+pend+'</span>':'')+(p[0]==='devices'&&held?'<span class="ct">'+held+'</span>':'')+'</button>'}).join('');
+  ['devices','الأجهزة والحسابات','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],['limits','الإعدادات والحدود','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'],
+  ['guard','الحارس','<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>']];
+var pend=0,held=0,alerts=0;
+function nav(){$('nav').innerHTML=PAGES.map(function(p){return '<button class="nav '+(S.page===p[0]?'on':'')+'" type="button" data-p="'+p[0]+'"><svg viewBox="0 0 24 24">'+p[2]+'</svg>'+p[1]+(p[0]==='topups'&&pend?'<span class="ct">'+pend+'</span>':'')+(p[0]==='devices'&&held?'<span class="ct">'+held+'</span>':'')+(p[0]==='guard'&&alerts?'<span class="ct">'+alerts+'</span>':'')+'</button>'}).join('');
   document.querySelectorAll('#nav .nav').forEach(function(b){b.onclick=function(){go(b.dataset.p)}})}
 function go(p){S.page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}render()}
 window.addEventListener('hashchange',function(){var p=location.hash.slice(1);if(p&&p!==S.page){S.page=p;render()}});
@@ -484,8 +499,71 @@ async function limitsPage(){loading('الإعدادات والحدود');try{var
     list.sort(function(a,b){return a.cc-b.cc});if(!list.length){toast('أبقِ باقة واحدة على الأقل.');return}
     try{await rpc('admin_set_setting',{p_key:'packages',p_value:{list:list}});toast('حُفظت '+list.length+' باقات');limitsPage()}catch(e){toast(e.message)}};
   bindCommon()}
+/* ---------- الحارس ---------- */
+var SK={auth_bad:'رمز دخول غير صالح للوسيط',bad_request:'طلب خارج المسموح','gate:no_credit':'رُفض: نفد الرصيد','gate:rate':'رُفض: طلبات كثيرة في الدقيقة','gate:user_day':'رُفض: الحد اليومي للأستاذ','gate:global_day':'رُفض: السقف العام اليومي','gate:paused':'رُفض: التصحيح موقوف','gate:frozen':'رُفض: حساب مجمّد',
+  gate_error:'تعذّر فحص الرصيد والحدود',anthropic_key:'Anthropic رفضت مفتاحنا أو رصيدنا',charge_fail:'طلب نجح ولم يُخصم',grant_ip_many:'منحة موقوفة: حسابات كثيرة من عنوان واحد',grant_device_used:'منحة مرفوضة: الجهاز أخذها من قبل',grant_device_blocked:'منحة مرفوضة: جهاز محظور',
+  'admin:pause':'أُوقف التصحيح عند الجميع','admin:resume':'أُعيد تشغيل التصحيح','admin:freeze':'جُمّد حساب','admin:unfreeze':'رُفع تجميد حساب'};
+var WHYK={no_token:'بلا رمز دخول',bad_token:'رمز منتهٍ أو مزوّر',too_large:'طلب أكبر من المسموح',json:'صيغة غير صالحة',messages:'رسائل غير صالحة',option:'خيار ممنوع (أدوات أو بث)',role:'دور غير صالح',image_url:'صورة من رابط خارجي',images:'صور كثيرة في طلب واحد'};
+var LV={info:['معلومة','mut'],warn:['تنبيه','warn'],bad:['خطر','bad']};
+var GF=[['user_usd_hour','استهلاك أستاذ في ساعة','$','فوقه يُفتح إنذار: خطأ في البرنامج أو حساب مسروق.'],['global_pct','الإنفاق العام اليوم','% من السقف','تنبيه قبل أن يتوقف التصحيح عند الجميع.'],
+  ['rejects_10min','رفض متكرر لحساب واحد','في 10 دقائق','برنامج معدَّل أو حلقة خاطئة.'],['auth_bad_10min','رموز دخول غير صالحة','في 10 دقائق','محاولة تخمين أو نسخة قديمة.'],
+  ['topup_hours','طلب شحن ينتظرك','ساعة','حتى لا يبقى أستاذ ينتظر رصيده.'],['big_grant_cc','منح أو سحب كبير','CC','كل عملية كبيرة من اللوحة تُراجع.'],['keep_days','حفظ السجل','يوم','بعدها تُمحى الأحداث والإنذارات المغلقة.']];
+S.gl=S.gl||'';S.gk=S.gk||'';
+function evWhy(x){var d=x.detail||{},o=[];if(d.why)o.push(WHYK[d.why]||(/^model:/.test(d.why)?'نموذج غير مسموح: '+d.why.slice(6):/^content:/.test(d.why)?'محتوى غير مسموح: '+d.why.slice(8):d.why));
+  if(d.status)o.push('رمز '+d.status);if(d.note)o.push(d.note);if(d.device)o.push('جهاز #'+String(d.device).slice(0,4).toUpperCase());if(d.ref)o.push(d.ref);return o.join(' · ')}
+async function guardPage(){loading('الحارس');var G,E;
+  try{var r=await Promise.all([rpc('admin_guard'),rpc('admin_guard_events',{p_level:S.gl||null,p_kind:S.gk||null,p_email:null,p_limit:150})]);G=r[0]||{};E=r[1]||[]}catch(e){return fail('الحارس',e)}
+  var own=G.role==='owner',st=G.settings||{},P=!!st.paused,O=G.open||[],nb=O.filter(function(a){return a.level==='bad'}).length,nw=O.filter(function(a){return a.level==='warn'}).length,day=G.day||{};
+  alerts=nb+nw;nav();
+  var cls=P||nb?'bad':nw?'warn':'ok',ttl=P?'التصحيح متوقف عند كل الأساتذة':nb?nb+' خطر يحتاج تدخلك الآن':nw?nw+' تنبيه يستحق نظرك':'كل شيء طبيعي';
+  var h='<div class="page">'+top('الحارس','يراقب الوسيط والحسابات والمال كل 5 دقائق، ويفتح إنذارًا لكل ما يستحق انتباهك. السجل رموز وأرقام فقط، بلا أوراق ولا أسماء تلاميذ.','<button class="btn" type="button" id="gScan">افحص الآن</button>')
+   +'<div class="gst" role="status"><span class="dot '+cls+'"><i></i></span><div><b>'+ttl+'</b><small>آخر فحص: '+(G.scan_at?dt(G.scan_at):'—')+' · الفحص التلقائي: '+(G.cron?'يعمل كل 5 دقائق':'غير مفعّل، والصفحة تفحص عند فتحها فقط')+'</small></div>'
+   +'<div class="day"><span><b>'+fmt(day.bad)+'</b>خطر</span><span><b>'+fmt(day.warn)+'</b>تنبيه</span><span><b>'+fmt(day.info)+'</b>معلومة</span><span style="align-self:center">آخر 24 ساعة</span></div></div>'
+   +(G.cron?'':'<div class="demo"><i></i>لتشغيل الفحص التلقائي: في Supabase افتح Database ثم Extensions، وفعّل pg_cron، ثم شغّل ملف sql/007_guard.sql مرة أخرى.</div>')
+   +(P?'<div class="card paused"><div class="ch"><b style="color:var(--bad)">التصحيح متوقف عند كل الأساتذة</b><small>منذ '+(st.paused_at?dt(st.paused_at):'—')+'</small></div><p style="margin:0 0 10px">'+(st.pause_note?'السبب: '+esc(st.pause_note)+'. ':'')+'البرنامج عند الأستاذ ينتظر ويعيد المحاولة وحده، ولا يضيع شيء من عمله.</p>'+(own?'<button class="btn pri" type="button" id="gResume">أعد تشغيل التصحيح</button>':'<small style="color:var(--mut)">المالك وحده يعيد التشغيل.</small>')+'</div>'
+     :own?'<div class="card"><div class="ch"><b>زر الطوارئ</b><small>يوقف كل طلبات التصحيح فورًا، عند كل الأساتذة</small></div><p style="margin:0 0 10px;color:var(--mut)">استعمله إن سُرق حساب أو انفجر الإنفاق أو ظهر خلل في الوسيط. البرنامج عند الأستاذ ينتظر ويتابع وحده بعد إعادة التشغيل.</p><div id="gStopBox"><button class="btn stop" type="button" id="gStop">أوقف التصحيح عند الجميع</button></div></div>':'')
+   +'<div class="card held"><div class="ch"><b>الإنذارات المفتوحة</b><small>تبقى مفتوحة حتى تضغط «تمت المعالجة»</small></div>'
+   +(O.length?O.map(function(a,i){var lv=LV[a.level]||LV.info,d=a.detail||{};
+     return '<div class="h" data-al="'+i+'"><p><span class="pill '+lv[1]+'">'+lv[0]+'</span><span class="t">'+esc(a.title)+'</span>'+(d.msg?'<small>'+esc(d.msg)+'</small>':'')
+      +'<small>'+(a.email?'<span dir="ltr">'+esc(a.email)+'</span> · ':'')+'فُتح '+dt(a.opened_at)+(a.hits>1?' · آخر رصد '+dt(a.seen_at)+' · رُصد '+fmt(a.hits)+' مرة':'')+'</small></p>'
+      +'<div class="acts">'+(d.go?'<button class="btn sm" type="button" data-go="'+esc(d.go)+'">افتح</button>':'')+(a.email?'<button class="btn sm" type="button" data-gt="'+i+'">الأستاذ</button>':'')
+      +(a.email&&own?'<button class="btn sm" type="button" data-gfz="'+i+'" style="color:var(--bad)">جمّد</button>':'')+'<button class="btn dark sm" type="button" data-gc="'+i+'">تمت المعالجة</button></div></div>'}).join('')
+     :'<p style="color:var(--mut);margin:0">لا إنذار مفتوح.</p>')+'</div>'
+   +'<div class="grid2b"><div class="card held"><div class="ch"><b>حسابات مجمّدة</b><small>يُرفض تصحيحها، ويبقى الحساب ورصيده</small></div>'
+   +((G.frozen||[]).length?G.frozen.map(function(f,i){return '<div class="h"><p><span class="em">'+esc(f.email)+'</span><small>منذ '+dt(f.at)+(f.note?' · '+esc(f.note):'')+'</small></p>'+(own?'<div class="acts"><button class="btn sm" type="button" data-guf="'+i+'">رفع التجميد</button></div>':'')+'</div>'}).join(''):'<p style="color:var(--mut);margin:0 0 6px">لا حساب مجمّد.</p>')
+   +(own?'<div class="exf" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto"><input id="gfE" type="email" dir="ltr" placeholder="prof@example.ma" aria-label="بريد الأستاذ"><input id="gfN" placeholder="السبب" aria-label="السبب"><button class="btn sm" type="button" id="gfGo" style="color:var(--bad)">جمّد</button></div>':'')+'</div>'
+   +'<div class="card held"><div class="ch"><b>أُغلقت مؤخرًا</b></div>'+((G.closed||[]).length?G.closed.map(function(a){var lv=LV[a.level]||LV.info;return '<div class="h"><p><span class="pill '+lv[1]+'">'+lv[0]+'</span><span class="t">'+esc(a.title)+'</span><small>'+dt(a.closed_at)+(a.closed_by?' · <span dir="ltr">'+esc(a.closed_by)+'</span>':'')+(a.note?' · '+esc(a.note):'')+'</small></p></div>'}).join(''):'<p style="color:var(--mut);margin:0">لا شيء بعد.</p>')+'</div></div>'
+   +'<div class="card"><div class="ch"><b>سجل الأحداث</b><small>آخر 150 حدثًا · يُمحى بعد '+fmt(st.keep_days||90)+' يومًا</small></div><div class="tools"><div class="chips">'
+   +[['','الكل'],['warn','تنبيه وخطر'],['bad','خطر فقط']].map(function(c){return '<button type="button" class="'+(S.gl===c[0]?'on':'')+'" data-gl="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>'
+   +'<select class="gsel" id="gK" aria-label="نوع الحدث"><option value="">كل الأنواع</option>'+(G.kinds||[]).map(function(k){return '<option value="'+esc(k.kind)+'"'+(S.gk===k.kind?' selected':'')+'>'+esc(SK[k.kind]||k.kind)+' · '+fmt(k.c)+'</option>'}).join('')+'</select></div>'
+   +(E.length?'<div class="tw"><table class="evtab"><thead><tr><th>الوقت</th><th>المستوى</th><th>الحدث</th><th>الأستاذ</th><th>التفاصيل</th><th>العنوان</th></tr></thead><tbody>'
+     +E.map(function(x){var lv=LV[x.level]||LV.info;return '<tr><td style="white-space:nowrap">'+dt(x.created_at)+'</td><td><span class="pill '+lv[1]+'">'+lv[0]+'</span></td><td>'+esc(SK[x.kind]||x.kind)+'</td><td class="em">'+esc(x.email||'—')+'</td><td>'+esc(evWhy(x))+'</td><td class="num" dir="ltr" style="text-align:right">'+esc(x.ip||'')+'</td></tr>'}).join('')+'</tbody></table></div>'
+     :'<p style="color:var(--mut);margin:0">لا أحداث'+(S.gl||S.gk?' بهذا التصفية':' بعد')+'.</p>')+'</div>'
+   +'<div class="card"><div class="ch"><b>حدود القواعد</b><small>'+(own?'يطبقها الفحص القادم':'المالك وحده يغيّرها')+'</small><span class="sp"></span>'+(own?'<button class="btn dark sm" type="button" id="gSave">حفظ الحدود</button>':'')+'</div><div class="lim">'
+   +GF.map(function(x){return '<div><label for="gf_'+x[0]+'">'+x[1]+'</label><input id="gf_'+x[0]+'" type="number" min="1" step="any" value="'+esc(st[x[0]]!=null?st[x[0]]:'')+'"'+(own?'':' disabled')+'><small>'+x[2]+' · '+x[3]+'</small></div>'}).join('')+'</div></div></div>';
+  $('main').innerHTML=h;bindCommon();
+  $('gScan').onclick=guardPage;
+  document.querySelectorAll('[data-gl]').forEach(function(b){b.onclick=function(){S.gl=b.dataset.gl;guardPage()}});
+  $('gK').onchange=function(){S.gk=$('gK').value;guardPage()};
+  if($('gStop'))$('gStop').onclick=function(){$('gStopBox').innerHTML='<div class="confirm"><span style="flex:1">إيقاف التصحيح عند <b>كل الأساتذة</b> الآن؟</span><input id="gStopN" placeholder="السبب، للسجل" style="min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 10px;font:inherit"><button class="btn sm" type="button" id="gStopX">إلغاء</button><button class="btn stop sm" type="button" id="gStopY">أوقف الآن</button></div>';
+    $('gStopN').focus();$('gStopX').onclick=guardPage;
+    $('gStopY').onclick=async function(){var n=$('gStopN').value.trim();if(!n){toast('اكتب السبب، مثل: حساب مسروق.');$('gStopN').focus();return}this.disabled=true;try{await rpc('admin_guard_pause',{p_on:true,p_note:n});toast('أُوقف التصحيح عند كل الأساتذة.');guardPage()}catch(e){toast(e.message);this.disabled=false}}};
+  if($('gResume'))$('gResume').onclick=async function(){this.disabled=true;try{await rpc('admin_guard_pause',{p_on:false,p_note:null});toast('عاد التصحيح يعمل عند كل الأساتذة.');guardPage()}catch(e){toast(e.message);this.disabled=false}};
+  var teacher=async function(email){if(!S.teachers){try{S.teachers=await rpc('admin_teachers')}catch(e){}}openT(email)};
+  document.querySelectorAll('[data-gt]').forEach(function(b){b.onclick=function(){teacher(O[+b.dataset.gt].email)}});
+  var freeze=async function(email,on,note){try{await rpc('admin_freeze',{p_email:email,p_on:on,p_note:note||null});toast(on?'جُمّد '+email+': يُرفض تصحيحه حتى ترفع التجميد.':'رُفع التجميد عن '+email+'.');guardPage()}catch(e){toast(e.message)}};
+  document.querySelectorAll('[data-gfz]').forEach(function(b){b.onclick=function(){var a=O[+b.dataset.gfz],row=b.closest('.acts');
+    row.innerHTML='<div class="confirm" style="width:100%"><span style="flex:1">تجميد <b dir="ltr">'+esc(a.email)+'</b>؟ يُرفض كل طلب تصحيح منه، ويبقى حسابه ورصيده.</span><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn stop sm" type="button" data-y>جمّد</button></div>';
+    row.querySelector('[data-x]').onclick=guardPage;row.querySelector('[data-y]').onclick=function(){this.disabled=true;freeze(a.email,true,a.title)}}});
+  document.querySelectorAll('[data-guf]').forEach(function(b){b.onclick=function(){freeze(G.frozen[+b.dataset.guf].email,false)}});
+  if($('gfGo'))$('gfGo').onclick=function(){var e=$('gfE').value.trim(),n=$('gfN').value.trim();if(!e||!n){toast('اكتب البريد والسبب.');return}freeze(e,true,n)};
+  document.querySelectorAll('[data-gc]').forEach(function(b){b.onclick=function(){var a=O[+b.dataset.gc],row=b.closest('.acts');
+    row.innerHTML='<div class="confirm" style="width:100%"><span style="flex:1">إغلاق الإنذار؟</span><input placeholder="ماذا فعلت؟ (اختياري)" style="min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 10px;font:inherit"><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn dark sm" type="button" data-y>إغلاق</button></div>';
+    row.querySelector('[data-x]').onclick=guardPage;row.querySelector('[data-y]').onclick=async function(){this.disabled=true;try{await rpc('admin_alert_close',{p_id:a.id,p_note:row.querySelector('input').value.trim()||null});toast('أُغلق الإنذار.');guardPage()}catch(e){toast(e.message);this.disabled=false}}}});
+  if($('gSave'))$('gSave').onclick=async function(){var v={},badv=false;GF.forEach(function(x){var n=$('gf_'+x[0]).value;if(n==='')return;if(!(+n>0))badv=true;v[x[0]]=+n});if(badv){toast('كل حد يجب أن يكون أكبر من صفر.');return}
+    try{await rpc('admin_guard_set',{p_value:v});toast('حُفظت حدود الحارس.')}catch(e){toast(e.message)}}}
 /* ---------- تشغيل ---------- */
-function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
+function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
 var rt,rw=innerWidth;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth===rw)return;rw=innerWidth;if(S.page==='overview'&&$('chart')&&S.chartD)drawChart(S.chartD)},400)});
 async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جارٍ التحقق…');
   var s=(await sb.auth.getSession()).data.session;
@@ -494,7 +572,8 @@ async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جار
   if(a.error||a.data!==true){gmsg('هذا الحساب لا يملك صلاحية الإدارة.',1);$('gden').hidden=false;return}
   S.me=s.user.email;$('meE').textContent=S.me;$('meI').textContent=(S.me||'?').slice(0,1).toUpperCase();
   try{var r=await Promise.all([setting('cc'),setting('limits'),setting('bank'),setting('fixed')]);S.cc=r[0];S.limits=r[1]||{};S.bank=r[2]||{};S.fixed=r[3]||{list:[]}}catch(e){}
-  $('gate').hidden=true;$('app').hidden=false;render()}
+  $('gate').hidden=true;$('app').hidden=false;render();
+  if(S.page!=='guard')rpc('admin_guard').then(function(G){alerts=(G.open||[]).filter(function(a){return a.level!=='info'}).length;nav()},function(){})}
 $('gform').addEventListener('submit',async function(e){e.preventDefault();var b=$('gb');b.disabled=true;
   var r=await sb.auth.signInWithPassword({email:$('ge').value.trim().toLowerCase(),password:$('gp').value});b.disabled=false;$('gp').value='';
   if(r.error){gmsg(/not confirmed/i.test(r.error.message)?'أكّد بريدك أولًا.':'البريد أو كلمة السر غير صحيحة.',1);return}enter()});
