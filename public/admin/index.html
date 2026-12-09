@@ -176,7 +176,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 .iptab td:first-child{direction:ltr;text-align:right;font-family:var(--num)}
 @media (max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* limits */
-.pkr{display:flex;gap:8px}.pkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pkr small{margin:0!important}.pkin{position:relative;display:block}.pkin input{padding-left:48px!important}.pkin em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 13px var(--body);font-style:normal;color:var(--mut);pointer-events:none}
+.pkr{display:flex;gap:8px}.pkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pkr small{margin:0!important}.pkin{position:relative;display:block;min-width:0}.anf .pkin,.exf .pkin,.form .pkin{width:100%}.pkin input{padding-left:48px!important}.pkin em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 13px var(--body);font-style:normal;color:var(--mut);pointer-events:none}
 .lim{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .lim div{border:1px solid var(--line);border-radius:16px;padding:14px}
 .lim label{display:block;font-weight:500;margin-bottom:6px}.lim small{color:var(--mut);font-size:12px;display:block;margin-top:6px}
@@ -316,8 +316,8 @@ async function overview(){loading('نظرة عامة');var st;try{st=await rpc('
   try{var L=await rpc('admin_ledger',{p_limit:6});$('feed').innerHTML=L.length?feed(L):'<small style="color:var(--mut)">لا حركات بعد.</small>'}catch(e){$('feed').textContent=e.message}}
 async function anLoad(){var box=$('anBody'),row=$('anRow');if(!box)return;var a;
   try{a=(await rpc('admin_anthropic',{}))||{}}catch(e){var m=/admin_anthropic|PGRST202|404/.test(e.message||'')?'شغّل ملف sql/005_anthropic_balance.sql في Supabase أولًا.':e.message;box.innerHTML='<small style="color:var(--mut)">'+esc(m)+'</small>';if(row)row.textContent='—';return}
-  var form='<div class="anf"><label>الرصيد الآن في console.anthropic.com ($)<input id="anBal" type="number" min="0" step="0.01" dir="ltr" value="'+(a.set?fmt(a.balance_usd,2).replace(/,/g,''):'')+'"></label>'
-   +'<label>نبّهني تحت ($)<input id="anWarn" type="number" min="0" step="1" dir="ltr" value="'+(+a.warn_usd||5)+'"></label><button class="btn dark sm" type="button" id="anSave">حفظ الرصيد</button></div>';
+  var form='<div class="anf"><label>الرصيد الآن في console.anthropic.com<input id="anBal" data-u="$" type="number" min="0" step="0.01" dir="ltr" value="'+(a.set?fmt(a.balance_usd,2).replace(/,/g,''):'')+'"></label>'
+   +'<label>نبّهني حين يصير تحت<input id="anWarn" data-u="$" type="number" min="0" step="1" dir="ltr" value="'+(+a.warn_usd||5)+'"></label><button class="btn dark sm" type="button" id="anSave">حفظ الرصيد</button></div>';
   if(!a.set){box.innerHTML='<p style="margin:0">لم تُدخل الرصيد بعد. افتح صفحة Billing في Anthropic، وانسخ الرصيد المتبقي هنا مرة واحدة، وبعدها نطرح الكلفة تلقائيًا.</p>'+form;if(row)row.textContent='—'}
   else{var left=+a.left_usd,low=left<=+a.warn_usd,dl=a.days_left;
    box.innerHTML='<div class="split" style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline"><span class="v num" style="font-size:28px;font-weight:700;color:'+(low?'var(--bad,#c62828)':'inherit')+'">$'+fmt(left,2)+'</span><small style="color:var(--mut)">المتبقي المقدَّر'+(dl!=null?' · يكفي حوالي '+fmt(dl,0)+' يومًا بمعدل آخر 7 أيام ($'+fmt(a.daily_usd,2)+' يوميًا)':'')+'</small></div>'
@@ -359,7 +359,7 @@ async function moneyPage(){loading('المال والمصاريف');var st;try{s
    +'<p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">الطلبات التي يرفض البرنامج ردّها يدفعها الأستاذ كأي طلب، فليست خسارة. والدَّين يُحسب بكلفتنا الفعلية.</p></div>'
    +'<div class="card"><div class="ch"><b>المصاريف الثابتة</b><small>شهريًا، بالدرهم</small></div><div class="exp">'
    +(fl.length?fl.map(function(x,i){return '<div><span>'+esc(x.n)+'<small>'+esc(x.note||'')+'</small></span><b class="num">'+fmt(x.m)+' د</b><button class="btn sm" type="button" data-rm="'+i+'">حذف</button></div>'}).join(''):'<small style="color:var(--mut)">لا مصاريف ثابتة مسجلة.</small>')
-   +'</div><div class="exf"><input id="exN" placeholder="اسم المصروف" aria-label="اسم المصروف"><input id="exM" type="number" min="0" step="1" placeholder="درهم/شهر" aria-label="المبلغ الشهري"><button class="btn dark sm" type="button" id="exAdd">إضافة</button></div></div></div></div>';
+   +'</div><div class="exf"><input id="exN" placeholder="اسم المصروف" aria-label="اسم المصروف"><input id="exM" data-u="DH شهريًا" type="number" min="0" step="1" placeholder="المبلغ" aria-label="المبلغ الشهري"><button class="btn dark sm" type="button" id="exAdd">إضافة</button></div></div></div></div>';
   bindSeg(moneyPage);bindCommon();
   var save=async function(list,msg){try{await rpc('admin_set_setting',{p_key:'fixed',p_value:{list:list}});S.fixed={list:list};toast(msg);moneyPage()}catch(e){toast(e.message)}};
   document.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){var l=fl.slice();var x=l.splice(+b.dataset.rm,1)[0];save(l,'حُذف: '+x.n)}});
@@ -407,7 +407,7 @@ async function openT(email){
   $('dp').innerHTML='<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1'+(t?'':';font-family:var(--body)')+'">'+(t?esc(t.email):'منح رصيد')+'</h2><button class="btn sm" type="button" id="drX">إغلاق</button></div><div id="drB">'+(t?'<small style="color:var(--mut)">جارٍ التحميل…</small>':'')+'</div>'
    +'<div class="card" style="padding:14px"><div class="seg" role="group" aria-label="نوع العملية" style="margin-bottom:8px"><button type="button" class="on" data-gm="0">منح</button><button type="button" data-gm="1">سحب</button></div><small id="gHint" style="display:block;color:var(--mut)">يُضاف إلى رصيده المجاني، ويُحسب صرفه خسارةَ تسويق.</small><div class="form" style="margin-top:10px">'
    +(t?'':'<label for="gE">البريد</label><input id="gE" dir="ltr" type="email" placeholder="prof@example.ma">')
-   +'<label for="gA">المبلغ (CC)</label><input id="gA" type="number" min="1" step="1" value="4"><label for="gN">السبب</label><input id="gN" type="text" placeholder="مثال: تعويض، تجربة"></div>'
+   +'<label for="gA">المبلغ</label><input id="gA" data-u="CC" type="number" min="1" step="1" value="4"><label for="gN">السبب</label><input id="gN" type="text" placeholder="مثال: تعويض، تجربة"></div>'
    +'<div style="margin-top:10px" id="gBox"><button class="btn pri" type="button" id="gGo"><span class="coin">CC</span><span id="gLbl">منح</span></button></div></div>';
   var neg=false;document.querySelectorAll('[data-gm]').forEach(function(b){b.onclick=function(){neg=b.dataset.gm==='1';document.querySelectorAll('[data-gm]').forEach(function(x){x.classList.toggle('on',x===b)});$('gLbl').textContent=neg?'سحب':'منح';$('gHint').textContent=neg?'يُخصم من رصيده، من المجاني أولًا، ولا ينزل تحت الصفر. اكتب السبب، فيظهر له وفي الدفتر.':'يُضاف إلى رصيده المجاني، ويُحسب صرفه خسارةَ تسويق.';$('gGo').className='btn '+(neg?'dark':'pri')+(neg?'':'')}});
   $('dr').hidden=false;$('drX').onclick=function(){$('dr').hidden=true};
@@ -494,19 +494,19 @@ function pkBox(t,i,cc,mad){return '<div><label>'+t+'</label><span class="pkr"><s
 async function limitsPage(){loading('الإعدادات والحدود');try{var r=await Promise.all([setting('limits'),setting('bank'),setting('packages'),setting('grant')]);S.limits=r[0]||{};S.bank=r[1]||{};S.packages=r[2]||{list:[]};S.grant=r[3]||{}}catch(e){return fail('الإعدادات والحدود',e)}
   var G=S.grant,gcc=(+G.papers||5)*(+G.paper_usd||0.0209)*(+((S.cc&&S.cc.cc_per_usd)||35));
   var L=S.limits,B=S.bank,PK=(S.packages.list||[]);
-  var LF=[['min_balance','الحد الأدنى للرصيد','CC','تحت هذا الرصيد يتوقف التصحيح ويطلب البرنامج الشحن.'],['user_calls_per_min','طلبات الأستاذ في الدقيقة','طلب','يمنع حلقة خاطئة من استنزاف الرصيد.'],
-    ['user_usd_per_day','إنفاق الأستاذ في اليوم','$','حماية من خطأ أو حساب مسروق.'],['global_usd_per_day','إنفاق المشروع كله في اليوم','$','سقف عام فوق كل الأساتذة.'],['max_tokens','أقصى توكن للرد','توكن','يرفض الطلبات غير العادية.']];
+  var LF=[['min_balance','الحد الأدنى للرصيد','CC','تحت هذا الرصيد يتوقف التصحيح ويطلب البرنامج الشحن.'],['user_calls_per_min','طلبات الأستاذ في الدقيقة','طلب في الدقيقة','الورقة حوالي 4 طلبات. يمنع حلقة خاطئة من استنزاف الرصيد.'],
+    ['user_usd_per_day','إنفاق الأستاذ في اليوم','$ يوميًا','كل 1$ ≈ 48 ورقة (متوازن). حماية من خطأ أو حساب مسروق.'],['global_usd_per_day','إنفاق المشروع كله في اليوم','$ يوميًا','سقف عام لكل الأساتذة معًا. ارفعه كلما زاد عددهم.'],['max_tokens','أقصى توكن للرد','توكن','يرفض الطلبات غير العادية.']];
   var BF=[['holder','صاحب الحساب','الاسم كما يظهر في البنك'],['bank','البنك','مثال: البنك الشعبي'],['rib','رقم الحساب RIB','24 رقمًا'],['whatsapp','واتساب لإرسال الوصل','+212…']];
   $('main').innerHTML='<div class="page">'+top('الإعدادات والحدود','الحدود يطبقها الوسيط فورًا على كل طلب. معلومات البنك والباقات تظهر للأساتذة في صفحة الشحن.','')
    +'<div class="card"><div class="ch"><b>حدود الوسيط</b><span class="sp"></span><button class="btn dark sm" type="button" id="limSave">حفظ الحدود</button></div><div class="lim">'
-   +LF.map(function(x){return '<div><label for="l_'+x[0]+'">'+x[1]+'</label><input id="l_'+x[0]+'" type="number" min="0" step="any" value="'+esc(L[x[0]]!=null?L[x[0]]:'')+'"><small>'+x[2]+' · '+x[3]+'</small></div>'}).join('')+'</div></div>'
+   +LF.map(function(x){return '<div><label for="l_'+x[0]+'">'+x[1]+'</label><input id="l_'+x[0]+'" data-u="'+x[2]+'" type="number" min="0" step="any" value="'+esc(L[x[0]]!=null?L[x[0]]:'')+'"><small>'+x[3]+'</small></div>'}).join('')+'</div></div>'
    +'<div class="card"><div class="ch"><b>الحساب البنكي</b><small>يراه الأستاذ عند طلب الشحن. فارغ = الشحن مغلق</small><span class="sp"></span><button class="btn dark sm" type="button" id="bankSave">حفظ</button></div><div class="lim">'
    +BF.map(function(x){return '<div><label for="b_'+x[0]+'">'+x[1]+'</label><input id="b_'+x[0]+'" type="text" dir="auto" value="'+esc(B[x[0]]||'')+'" style="font-family:var(--body);font-weight:500"><small>'+x[2]+'</small></div>'}).join('')+'</div></div>'
    +'<div class="card"><div class="ch"><b>باقات الشحن</b><small>CC والثمن بالدرهم</small><span class="sp"></span><button class="btn dark sm" type="button" id="pkSave">حفظ الباقات</button></div><div class="lim" id="pkL">'
    +PK.map(function(p,i){return pkBox('الباقة '+(i+1),i,p.cc,p.mad)}).join('')+pkBox('باقة جديدة','new','','')+'</div></div>'
    +'<div class="card"><div class="ch"><b>منحة التسجيل</b><small>مرة واحدة لكل حاسوب، بعد تأكيد البريد</small><span class="sp"></span><button class="btn dark sm" type="button" id="grSave">حفظ</button></div><div class="lim">'
-   +'<div><label for="g_papers">عدد الأوراق المجانية</label><input id="g_papers" type="number" min="0" max="100" step="1" value="'+esc(G.papers!=null?G.papers:5)+'"><small>≈ '+fmt(gcc,2)+' CC بالقيمة الحالية · 0 = لا منحة</small></div>'
-   +'<div><label for="g_ip">إيقاف المنحة عند</label><input id="g_ip" type="number" min="1" max="50" step="1" value="'+esc(G.ip_day_limit!=null?G.ip_day_limit:3)+'"><small>حسابات من العنوان نفسه في اليوم · بعدها تنتظر قرارك في «الأجهزة والحسابات»</small></div></div></div></div>';
+   +'<div><label for="g_papers">عدد الأوراق المجانية</label><input id="g_papers" data-u="ورقة" type="number" min="0" max="100" step="1" value="'+esc(G.papers!=null?G.papers:5)+'"><small>≈ '+fmt(gcc,2)+' CC بالقيمة الحالية · 0 = لا منحة</small></div>'
+   +'<div><label for="g_ip">إيقاف المنحة عند</label><input id="g_ip" data-u="حساب يوميًا" type="number" min="1" max="50" step="1" value="'+esc(G.ip_day_limit!=null?G.ip_day_limit:3)+'"><small>من العنوان نفسه في اليوم. بعدها تنتظر قرارك في «الأجهزة والحسابات»</small></div></div></div></div>';
   $('limSave').onclick=async function(){var v=Object.assign({},L);LF.forEach(function(x){var n=$('l_'+x[0]).value;if(n!=='')v[x[0]]=+n});try{await rpc('admin_set_setting',{p_key:'limits',p_value:v});S.limits=v;toast('حُفظت الحدود')}catch(e){toast(e.message)}};
   $('bankSave').onclick=async function(){var v=Object.assign({},B);BF.forEach(function(x){v[x[0]]=$('b_'+x[0]).value.trim()});if(v.rib&&!/^[\d\s]{20,30}$/.test(v.rib)){toast('RIB غير صحيح: 24 رقمًا.');return}
     try{await rpc('admin_set_setting',{p_key:'bank',p_value:v});S.bank=v;toast(v.rib&&v.holder?'حُفظ. الشحن مفتوح للأساتذة.':'حُفظ. الشحن مغلق حتى تكتب الاسم وRIB.')}catch(e){toast(e.message)}};
@@ -524,8 +524,8 @@ var SK={auth_bad:'رمز دخول غير صالح للوسيط',bad_request:'ط�
   'admin:pause':'أُوقف التصحيح عند الجميع','admin:resume':'أُعيد تشغيل التصحيح','admin:freeze':'جُمّد حساب','admin:unfreeze':'رُفع تجميد حساب'};
 var WHYK={no_token:'بلا رمز دخول',bad_token:'رمز منتهٍ أو مزوّر',too_large:'طلب أكبر من المسموح',json:'صيغة غير صالحة',messages:'رسائل غير صالحة',option:'خيار ممنوع (أدوات أو بث)',role:'دور غير صالح',image_url:'صورة من رابط خارجي',images:'صور كثيرة في طلب واحد'};
 var LV={info:['معلومة','mut'],warn:['تنبيه','warn'],bad:['خطر','bad']};
-var GF=[['user_usd_hour','استهلاك أستاذ في ساعة','$','فوقه يُفتح إنذار: خطأ في البرنامج أو حساب مسروق.'],['global_pct','الإنفاق العام اليوم','% من السقف','تنبيه قبل أن يتوقف التصحيح عند الجميع.'],
-  ['rejects_10min','رفض متكرر لحساب واحد','في 10 دقائق','برنامج معدَّل أو حلقة خاطئة.'],['auth_bad_10min','رموز دخول غير صالحة','في 10 دقائق','محاولة تخمين أو نسخة قديمة.'],
+var GF=[['user_usd_hour','استهلاك أستاذ في ساعة','$ في الساعة','فوقه يُفتح إنذار: خطأ في البرنامج أو حساب مسروق.'],['global_pct','الإنفاق العام اليوم','%','من السقف اليومي العام. تنبيه قبل أن يتوقف التصحيح عند الجميع.'],
+  ['rejects_10min','رفض متكرر لحساب واحد','رفض','في 10 دقائق: برنامج معدَّل أو حلقة خاطئة.'],['auth_bad_10min','رموز دخول غير صالحة','محاولة','في 10 دقائق: محاولة تخمين أو نسخة قديمة.'],
   ['topup_hours','طلب شحن ينتظرك','ساعة','حتى لا يبقى أستاذ ينتظر رصيده.'],['big_grant_cc','منح أو سحب كبير','CC','كل عملية كبيرة من اللوحة تُراجع.'],['keep_days','حفظ السجل','يوم','بعدها تُمحى الأحداث والإنذارات المغلقة.']];
 S.gl=S.gl||'';S.gk=S.gk||'';
 function evWhy(x){var d=x.detail||{},o=[];if(d.why)o.push(WHYK[d.why]||(/^model:/.test(d.why)?'نموذج غير مسموح: '+d.why.slice(6):/^content:/.test(d.why)?'محتوى غير مسموح: '+d.why.slice(8):d.why));
@@ -559,7 +559,7 @@ async function guardPage(){loading('الحارس');var G,E;
      +E.map(function(x){var lv=LV[x.level]||LV.info,w=evWhy(x);return '<tr><td class="etm">'+dt(x.created_at)+'</td><td class="elv"><span class="pill '+lv[1]+'">'+lv[0]+'</span></td><td class="eev">'+esc(SK[x.kind]||x.kind)+'</td><td class="em'+(x.email?'':' none')+'">'+esc(x.email||'—')+'</td><td class="edt">'+esc(w)+'</td><td class="eip num" dir="ltr">'+esc(x.ip||'')+'</td></tr>'}).join('')+'</tbody></table></div>'
      :'<p style="color:var(--mut);margin:0">لا أحداث'+(S.gl||S.gk?' بهذا التصفية':' بعد')+'.</p>')+'</div>'
    +'<div class="card"><div class="ch"><b>حدود القواعد</b><small>'+(own?'يطبقها الفحص القادم':'المالك وحده يغيّرها')+'</small><span class="sp"></span>'+(own?'<button class="btn dark sm" type="button" id="gSave">حفظ الحدود</button>':'')+'</div><div class="lim">'
-   +GF.map(function(x){return '<div><label for="gf_'+x[0]+'">'+x[1]+'</label><input id="gf_'+x[0]+'" type="number" min="1" step="any" value="'+esc(st[x[0]]!=null?st[x[0]]:'')+'"'+(own?'':' disabled')+'><small>'+x[2]+' · '+x[3]+'</small></div>'}).join('')+'</div></div></div>';
+   +GF.map(function(x){return '<div><label for="gf_'+x[0]+'">'+x[1]+'</label><input id="gf_'+x[0]+'" data-u="'+x[2]+'" type="number" min="1" step="any" value="'+esc(st[x[0]]!=null?st[x[0]]:'')+'"'+(own?'':' disabled')+'><small>'+x[3]+'</small></div>'}).join('')+'</div></div></div>';
   $('main').innerHTML=h;bindCommon();
   $('gScan').onclick=guardPage;
   document.querySelectorAll('[data-gl]').forEach(function(b){b.onclick=function(){S.gl=b.dataset.gl;guardPage()}});
@@ -581,6 +581,11 @@ async function guardPage(){loading('الحارس');var G,E;
     row.querySelector('[data-x]').onclick=guardPage;row.querySelector('[data-y]').onclick=async function(){this.disabled=true;try{await rpc('admin_alert_close',{p_id:a.id,p_note:row.querySelector('input').value.trim()||null});toast('أُغلق الإنذار.');guardPage()}catch(e){toast(e.message);this.disabled=false}}}});
   if($('gSave'))$('gSave').onclick=async function(){var v={},badv=false;GF.forEach(function(x){var n=$('gf_'+x[0]).value;if(n==='')return;if(!(+n>0))badv=true;v[x[0]]=+n});if(badv){toast('كل حد يجب أن يكون أكبر من صفر.');return}
     try{await rpc('admin_guard_set',{p_value:v});toast('حُفظت حدود الحارس.')}catch(e){toast(e.message)}}}
+/* units inside numeric boxes: any <input data-u> gets its unit written inside, at the end of the box */
+function units(root){(root||document).querySelectorAll('input[data-u]').forEach(function(el){if(el.parentNode.classList&&el.parentNode.classList.contains('pkin'))return;
+  var w=document.createElement('span');w.className='pkin';var u=document.createElement('em');u.dir='auto';u.textContent=el.dataset.u;el.parentNode.insertBefore(w,el);w.appendChild(el);w.appendChild(u);
+  el.style.setProperty('padding-left',Math.round(22+el.dataset.u.length*7.5)+'px','important')})}
+new MutationObserver(function(){units($('main'));units($('dp'))}).observe(document.body,{childList:true,subtree:true});
 /* ---------- تشغيل ---------- */
 function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
 var rt,rw=innerWidth;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth===rw)return;rw=innerWidth;if(S.page==='overview'&&$('chart')&&S.chartD)drawChart(S.chartD)},400)});
