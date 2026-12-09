@@ -153,6 +153,10 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 .ltab td{white-space:normal}
 @media (max-width:700px){.wf .r{grid-template-columns:minmax(0,1fr) 90px}.wf .tr{grid-column:1/-1;order:3}}
 
+/* profit per 1000 papers */
+.p1k{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.p1v{display:flex;flex-direction:column;gap:2px}.p1v .v{font:700 34px/1.2 var(--num)}.p1v .v span{font-size:15px;color:var(--mut);font-weight:500}.p1v small{color:var(--mut);font-size:12.5px}
+.p1m{display:flex;gap:10px;margin-inline-start:auto;flex-wrap:wrap}.p1m span{display:flex;flex-direction:column;background:var(--card2);border-radius:14px;padding:8px 14px;min-width:96px}.p1m small{color:var(--mut);font-size:12px}.p1m b{font-size:15px}
+.p1f{margin:12px 0 0;color:var(--mut);font-size:12.5px;line-height:1.7}
 /* devices */
 .k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .held div.h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.held div.h:last-child{border:0}
@@ -302,6 +306,7 @@ async function overview(){loading('نظرة عامة');var st;try{st=await rpc('
    +'<div class="card k"><small>الأساتذة</small><span class="v num">'+fmt(st.teachers)+'</span><span class="d"><b>+'+fmt(st.new_week)+'</b> هذا الأسبوع · '+fmt(st.unconfirmed)+' لم يؤكدوا البريد</span></div>'
    +'<div class="card k"><small>طلبات التصحيح</small><span class="v num">'+fmt(st.calls)+'</span><span class="d">'+fmt(st.calls/Math.max(1,S.period))+' في اليوم</span></div>'
    +'<div class="card k"><small>كلفة الذكاء الاصطناعي</small><span class="v num">$'+fmt(cost,2)+'</span><span class="d">'+(cost?'Sonnet <b class="dn">'+fmt(100*son/cost)+'%</b> من الكلفة':'لا استهلاك في الفترة')+'</span></div></div>'
+   +'<div class="card" id="p1k"><small style="color:var(--mut)">…</small></div>'
    +'<div class="grid2"><div class="card"><div class="ch"><b>كلفة الذكاء الاصطناعي يوميًا</b><small>بالدولار، حسب النموذج</small><span class="sp"></span><span class="legend"><span><i style="background:var(--s1)"></i>Haiku</span><span><i style="background:var(--s2)"></i>Sonnet</span></span></div><div class="chart" id="chart"></div></div>'
    +'<div class="card"><div class="ch"><b>صحة الوسيط</b><span class="sp"></span><span class="pill ok">يعمل</span></div><div class="hl">'
    +'<div><span>طلبات الدقيقة الأخيرة</span><b class="num">'+fmt(st.calls_min)+' / '+fmt(lim.user_calls_per_min||40)+' للأستاذ</b></div><div><span>زمن الطلب الوسيط (24 س)</span><b class="num">'+(st.median_ms?fmt(st.median_ms/1000,1)+' ث':'—')+'</b></div>'
@@ -312,8 +317,21 @@ async function overview(){loading('نظرة عامة');var st;try{st=await rpc('
    +'<div class="card"><div class="ch"><b>الأكثر استهلاكًا</b><small>CC في '+S.period+' يومًا</small></div><div class="top5">'
    +((st.top||[]).length?st.top.map(function(t,i,a){return '<div><p>'+esc(t.email)+'</p><span class="bar"><i style="width:'+Math.round(100*t.cc/(a[0].cc||1))+'%"></i></span><b class="num">'+fmt(t.cc,1)+'</b></div>'}).join(''):'<small style="color:var(--mut)">لا استهلاك في الفترة.</small>')+'</div></div></div></div>';
   $('main').innerHTML=h;S.chartD=D;drawChart(D);bindSeg(overview);bindCommon();
-  anLoad();
+  anLoad();p1kFill();
   try{var L=await rpc('admin_ledger',{p_limit:6});$('feed').innerHTML=L.length?feed(L):'<small style="color:var(--mut)">لا حركات بعد.</small>'}catch(e){$('feed').textContent=e.message}}
+/* net profit per 1000 papers: what teachers pay, minus payment fees and VAT, minus what Anthropic costs us. Fixed costs are shown apart. */
+function net1k(usd,ccUsd,fx,gw,vat){return 1000*(usd*ccUsd/(1+vat/100)*(1-gw/100)-usd*fx)}
+async function p1kFill(){var box=$('p1k');if(!box)return;var c=S.cc||{},cc=+c.cc_per_usd||0,gw=+(c.gw!=null?c.gw:3),vat=+c.vat||0,x=null;
+  try{x=await fxGet()}catch(e){}var fxv=x&&x.v>0?x.v:(+c.fx||9.5);if(!$('p1k'))return;
+  if(!cc){box.innerHTML='<small style="color:var(--mut)">اعتمد قيمة CC أولًا من صفحة «قيمة العملة CC».</small>';return}
+  var m=MODES.map(function(o){return [o[0],net1k(o[1],cc,fxv,gw,vat),o[1]]}),bal=m[1][1],fixedM=((S.fixed&&S.fixed.list)||[]).reduce(function(a,y){return a+(+y.m||0)},0);
+  var per=bal/1000,need=per>0&&fixedM>0?Math.ceil(fixedM/per):0;
+  box.innerHTML='<div class="ch"><b>الربح الصافي لكل 1000 ورقة</b><small>بالإعدادات المعتمدة الآن، ويتغير معها</small><span class="sp"></span><button class="btn sm" type="button" data-go="cc">غيّر القيمة</button></div>'
+   +'<div class="p1k"><div class="p1v"><span class="v num" style="color:'+(bal<0?'var(--bad)':'inherit')+'">'+fmt(bal)+' <span>DH</span></span><small>في الوضع «متوازن»، وهو الافتراضي عند الأساتذة</small></div>'
+   +'<div class="p1m">'+m.map(function(o){return '<span><small>'+o[0]+'</small><b class="num">'+fmt(o[1])+' DH</b></span>'}).join('')+'</div></div>'
+   +'<p class="p1f">يدفع الأستاذ <b class="num">'+fmt(m[1][2]*cc*1000)+' DH</b> لكل 1000 ورقة. نطرح منها رسوم الدفع '+fmt(gw,1)+'%'+(vat?' والضريبة '+fmt(vat)+'%':'')+'، وكلفة Anthropic <b class="num">'+fmt(m[1][2]*fxv*1000)+' DH</b> (الدولار '+fxv.toFixed(2)+' DH). '
+   +(fixedM?(need?'المصاريف الثابتة ('+fmt(fixedM)+' DH شهريًا) تُغطّى بعد <b class="num">'+fmt(need)+'</b> ورقة في الشهر.':'لا ربح يغطي المصاريف الثابتة بهذه القيمة.'):'لا مصاريف ثابتة مسجلة.')+'</p>';
+  bindCommon()}
 async function anLoad(){var box=$('anBody'),row=$('anRow');if(!box)return;var a;
   try{a=(await rpc('admin_anthropic',{}))||{}}catch(e){var m=/admin_anthropic|PGRST202|404/.test(e.message||'')?'شغّل ملف sql/005_anthropic_balance.sql في Supabase أولًا.':e.message;box.innerHTML='<small style="color:var(--mut)">'+esc(m)+'</small>';if(row)row.textContent='—';return}
   var form='<div class="anf"><label>الرصيد الآن في console.anthropic.com<input id="anBal" data-u="$" type="number" min="0" step="0.01" dir="ltr" value="'+(a.set?fmt(a.balance_usd,2).replace(/,/g,''):'')+'"></label>'
@@ -457,6 +475,7 @@ async function fxLive(hist){var v0=$('fxV'),when=$('fxWhen');if(!v0)return;var x
     v0.replaceWith(inp);when.textContent='اكتب السعر كما في موقع بنكك.';inp.focus();inp.oninput=function(){var y=+inp.value;if(y>0){S.calc.fx=y;ccRes(hist)}}}}
 function ccRes(hist){var k=S.calc,rate=k.fx*k.margin/(1-k.gw/100)*(1+k.vat/100),sug=Math.round(rate),cur=+((S.cc&&S.cc.cc_per_usd)||0);
   $('ccRes').innerHTML='<div class="big"><span class="coin big">CC</span><div style="flex:1"><small>القيمة المقترحة</small><span class="v num">1 $ = '+sug+' CC</span><span class="was">المعتمدة الآن: '+(cur||'—')+' CC · '+(sug===cur?'لا تغيير':(sug>cur?'ترتفع':'تنخفض')+' كلفة الورقة على الأستاذ')+'</span></div></div>'
+   +'<div class="card" style="padding:14px 18px"><div class="ch" style="margin:0"><b>الربح الصافي لكل 1000 ورقة</b><small>بالقيمة المقترحة · متوازن</small><span class="sp"></span><b class="num" style="font-size:20px;color:'+(net1k(MODES[1][1],sug,k.fx,k.gw,k.vat)<0?'var(--bad)':'inherit')+'">'+fmt(net1k(MODES[1][1],sug,k.fx,k.gw,k.vat))+' DH</b></div><small style="color:var(--mut)">المعتمدة الآن ('+(cur||'—')+' CC): '+(cur?fmt(net1k(MODES[1][1],cur,k.fx,k.gw,k.vat))+' DH':'—')+'</small></div>'
    +'<div class="formula">1 $ × '+k.fx+' MAD × '+k.margin+' ÷ '+(1-k.gw/100).toFixed(3)+' × '+(1+k.vat/100).toFixed(2)+' = '+rate.toFixed(2)+' ≈ '+sug+' CC</div>'
    +'<div class="card"><div class="ch"><b>كلفة الورقة على الأستاذ</b><small>من قياس حقيقي (7 دجنبر)</small></div><div class="modes">'
    +MODES.map(function(m){var cc=m[1]*sug;return '<div><b>'+m[0]+'</b><span class="v num">'+fmt(cc,2)+' CC</span><small>كلفتنا $'+m[1]+'</small><small>قسم من 37 ورقة: '+fmt(cc*37,1)+' CC</small><small>100 CC تكفي '+fmt(100/cc)+' ورقة</small></div>'}).join('')+'</div></div>'
