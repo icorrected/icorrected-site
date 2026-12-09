@@ -973,7 +973,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     if (RM) { el.textContent = to; return; } tween(600, k => el.textContent = Math.round(from + (to - from) * k)); }
   function setMode(m) {
     $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
-    $('#mCost').textContent = '≈ ' + fmt(COST[m]) + ' درهم للورقة · القسم (37 ورقة) ≈ ' + Math.max(1, Math.round(COST[m] * 37)) + ' درهم'; $('#mWho').textContent = WHO[m];
+    $('#mCost').textContent = '≈ ' + fmt(COST[m]) + ' درهم للورقة · القسم (40 ورقة) ≈ ' + Math.max(1, Math.round(COST[m] * 40)) + ' درهم'; $('#mWho').textContent = WHO[m];
     $$('#mDots i').forEach((d, i) => d.classList.toggle('on', i < DOTS[m]));
     MODE = m; $$('[data-cc]').forEach(el => count(el, papers(+el.dataset.cc, m)));
   }

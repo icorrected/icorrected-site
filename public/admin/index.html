@@ -270,7 +270,7 @@ async function rpc(fn,args){var r=await sb.rpc(fn,args||{});if(r.error){var m=r.
 async function setting(k){var r=await sb.from('settings').select('value').eq('key',k).maybeSingle();return r.data?r.data.value:null}
 var S={page:(location.hash||'#overview').slice(1),period:30,me:null,role:null,cc:null,limits:null,bank:null,packages:null,fixed:null,teachers:null,usage:null,tf:'all',q:'',lf:'all',topf:'pending',calc:null};
 var MODES=[['توفير',0.0063],['متوازن',0.0209],['دقة',0.0329]];
-var MK=['economy','balanced','precision'],CLASS=37,MULT0={economy:2.2,balanced:2,precision:2};
+var MK=['economy','balanced','precision'],CLASS=40,MULT0={economy:2.2,balanced:2,precision:2};
 /* CC per dollar for each mode: the approved per-mode values, or the old single value */
 function modeRates(c){c=c||{};var o={},b=+c.cc_per_usd||0;MK.forEach(function(m){o[m]=+((c.modes||{})[m])||b});return o}
 /* net profit per paper (DH) for a paper costing usd dollars, sold at r CC per dollar (1 CC = 1 DH) */
@@ -483,9 +483,9 @@ async function fxLive(hist){var v0=$('fxV'),when=$('fxWhen');if(!v0)return;var x
 function ccRes(hist){var k=S.calc,rates={},cur=modeRates(S.cc),same=true;
   MK.forEach(function(m){rates[m]=Math.round(k.fx*k.mult[m]/(1-k.gw/100)*(1+k.vat/100));if(rates[m]!==cur[m])same=false});
   var row=function(m,i){var usd=MODES[i][1],r=rates[m],pp=usd*r,net=netPer(usd,r,k.fx,k.gw,k.vat),c=cur[m];
-    return '<tr><td><b>'+MODES[i][0]+'</b>'+(i===0?' <span class="pill ok">الافتراضي</span>':'')+'</td><td class="num">×'+k.mult[m]+'</td><td class="num">'+r+' CC</td><td class="num">'+fmt(pp,2)+' DH</td><td class="num"><b>'+fmt(pp*CLASS,1)+' DH</b></td><td class="num" style="color:'+(net<0?'var(--bad)':'var(--ok)')+'">'+fmt(net*CLASS,1)+' DH</td><td class="num">'+(pp>0?fmt(100*net/pp,0)+'%':'—')+'</td><td class="num"><b>'+fmt(net*1000)+' DH</b></td><td class="num" style="color:var(--mut)">'+(c?c+' CC':'—')+'</td></tr>'};
-  $('ccRes').innerHTML='<div class="card"><div class="ch"><b>الثمن والربح لكل وضع</b><small>بالقيم المقترحة · القسم = '+CLASS+' ورقة · الدولار '+k.fx.toFixed(2)+' DH</small></div>'
-   +'<div class="tw"><table class="mtab"><thead><tr><th>الوضع</th><th>الهامش</th><th>1 $ =</th><th>الورقة</th><th>القسم على الأستاذ</th><th>ربحك في القسم</th><th>نسبة الربح</th><th>ربح 1000 ورقة</th><th>المعتمد الآن</th></tr></thead><tbody>'
+    return '<tr><td><b>'+MODES[i][0]+'</b>'+(i===0?' <span class="pill ok">الافتراضي</span>':'')+'</td><td class="num">×'+k.mult[m]+'</td><td class="num">'+r+' CC</td><td class="num"><b>'+fmt(pp,2)+' DH</b></td><td class="num" style="color:'+(net<0?'var(--bad)':'var(--ok)')+'"><b>'+fmt(net,3)+' DH</b></td><td class="num">'+(pp>0?fmt(100*net/pp,0)+'%':'—')+'</td><td class="num">'+fmt(pp*CLASS,1)+' DH</td><td class="num"><b>'+fmt(net*1000)+' DH</b></td><td class="num" style="color:var(--mut)">'+(c?c+' CC':'—')+'</td></tr>'};
+  $('ccRes').innerHTML='<div class="card"><div class="ch"><b>الثمن والربح لكل وضع</b><small>بالقيم المقترحة · الدولار '+k.fx.toFixed(2)+' DH</small></div>'
+   +'<div class="tw"><table class="mtab"><thead><tr><th>الوضع</th><th>الهامش</th><th>1 $ =</th><th>الورقة على الأستاذ</th><th>ربحك في الورقة</th><th>نسبة الربح</th><th>القسم ('+CLASS+' ورقة)</th><th>ربح 1000 ورقة</th><th>المعتمد الآن</th></tr></thead><tbody>'
    +MK.map(row).join('')+'</tbody></table></div>'
    +'<p class="p1f">الربح هنا صافٍ من رسوم الدفع ('+fmt(k.gw,1)+'%)'+(k.vat?' والضريبة ('+k.vat+'%)':'')+' وكلفة Anthropic، وقبل المصاريف الثابتة والأوراق المجانية. «نسبة الربح» = الربح ÷ ما يدفعه الأستاذ.</p></div>'
    +'<div id="apBox"><button class="btn dark" type="button" id="ap" '+(same?'disabled':'')+'>'+(same?'هذه هي القيم المعتمدة':'اعتماد هذه القيم الثلاث')+'</button> <small style="color:var(--mut)">أرصدة الأساتذة لا تتغير؛ تتغير كلفة الأوراق القادمة فقط.</small></div>'
