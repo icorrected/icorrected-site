@@ -282,7 +282,7 @@ async function overview(){loading('نظرة عامة');var st;try{st=await rpc('
    +'<div class="grid2b"><div class="card"><div class="ch"><b>آخر الحركات</b><span class="sp"></span><button class="btn sm" type="button" data-go="ledger">كل الحركات</button></div><div class="feed" id="feed"><small style="color:var(--mut)">…</small></div></div>'
    +'<div class="card"><div class="ch"><b>الأكثر استهلاكًا</b><small>CC في '+S.period+' يومًا</small></div><div class="top5">'
    +((st.top||[]).length?st.top.map(function(t,i,a){return '<div><p>'+esc(t.email)+'</p><span class="bar"><i style="width:'+Math.round(100*t.cc/(a[0].cc||1))+'%"></i></span><b class="num">'+fmt(t.cc,1)+'</b></div>'}).join(''):'<small style="color:var(--mut)">لا استهلاك في الفترة.</small>')+'</div></div></div></div>';
-  $('main').innerHTML=h;drawChart(D);bindSeg(overview);bindCommon();
+  $('main').innerHTML=h;S.chartD=D;drawChart(D);bindSeg(overview);bindCommon();
   anLoad();
   try{var L=await rpc('admin_ledger',{p_limit:6});$('feed').innerHTML=L.length?feed(L):'<small style="color:var(--mut)">لا حركات بعد.</small>'}catch(e){$('feed').textContent=e.message}}
 async function anLoad(){var box=$('anBody'),row=$('anRow');if(!box)return;var a;
@@ -483,7 +483,7 @@ async function limitsPage(){loading('الإعدادات والحدود');try{var
   bindCommon()}
 /* ---------- تشغيل ---------- */
 function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(S.page==='overview'&&$('chart'))overview()},400)});
+var rt,rw=innerWidth;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth===rw)return;rw=innerWidth;if(S.page==='overview'&&$('chart')&&S.chartD)drawChart(S.chartD)},400)});
 async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جارٍ التحقق…');
   var s=(await sb.auth.getSession()).data.session;
   if(!s){gmsg('ادخل بحساب الإدارة.');$('gform').hidden=false;$('ge').focus();return}
