@@ -172,10 +172,9 @@ main.pane{animation:rise .45s var(--ease)}
 .chipbox button{border:1.5px solid var(--line);background:rgba(255,255,255,.9);border-radius:999px;padding:8px 15px;font:400 15px var(--f-body);color:var(--ink);cursor:pointer;min-height:42px;transition:background .2s,color .2s}
 .chipbox button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .subs{display:flex;flex-direction:column;gap:10px}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center}.srow select:only-child{grid-column:1/-1}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:8px;align-items:center}.srow select:only-child{grid-column:1/-1}
 .tn{position:relative;display:block}
-.srow .tn input[type=number]{padding-block:0;padding-inline:14px 62px;text-align:start;direction:ltr}
-html[dir=rtl] .srow .tn input[type=number]{text-align:right}
+.srow .tn input[type=number]{padding-block:0;padding-inline:14px 76px;text-align:start;direction:inherit}
 .tn em{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font:500 13px var(--f-body);font-style:normal;color:var(--mut);pointer-events:none}
 .cbw{position:relative}
 #pfSchoolList{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:30;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 18px 30px -14px rgba(40,28,18,.45);max-height:240px;overflow:auto;overscroll-behavior:contain}
