@@ -99,6 +99,13 @@ input[aria-invalid="true"]{border-color:var(--red)}
 .chipbox{display:flex;flex-wrap:wrap;gap:8px}
 .chipbox button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:400 15px var(--f-body);color:var(--ink);cursor:pointer;min-height:42px}
 .chipbox button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.subs{display:flex;flex-direction:column;gap:10px}
+.cbw{position:relative}
+#pfSchoolList{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:30;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 18px 30px -14px rgba(40,28,18,.45);max-height:240px;overflow:auto;overscroll-behavior:contain}
+#pfSchoolList li{padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15.5px;line-height:1.5}
+#pfSchoolList li small{display:block;color:var(--mut);font-size:12.5px;text-align:end}
+#pfSchoolList li:hover,#pfSchoolList li[aria-selected="true"]{background:#F3EFE8}
+#pfSchoolList li.note{cursor:default;color:var(--mut);font-size:14px}#pfSchoolList li.note:hover{background:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 select,input[type=number]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 16px var(--f-body);background:#fff;color:var(--ink)}
 select:disabled{background:#F3EFE8;color:var(--mut)}
@@ -188,8 +195,8 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
       <p class="lead" style="margin:0" id="pfLead">دقيقة واحدة تكفي. بها نقترح عليك الباقة المناسبة لأقسامك.</p>
       <div id="msgP" class="msg" role="status" aria-live="polite"></div>
       <form id="pfForm" novalidate>
-        <fieldset class="fs"><legend>ما المادة التي تدرّسها؟ <small>(يمكن أكثر من مادة)</small></legend><div class="chipbox" id="pfSubj"></div></fieldset>
-        <fieldset class="fs"><legend>في أي سلك؟ <small>(يمكن أكثر من سلك)</small></legend><div class="chipbox" id="pfLev"></div></fieldset>
+        <fieldset class="fs"><legend>في أي سلك تدرّس؟ <small>(الإعدادي والتأهيلي يمكن معًا)</small></legend><div class="chipbox" id="pfLev"></div></fieldset>
+        <fieldset class="fs"><legend id="pfSubjT">ما المادة التي تدرّسها؟</legend><div class="subs" id="pfSubj"></div></fieldset>
         <div class="two">
           <div class="field"><label for="pfSec">كم قسمًا تدرّس؟</label><input id="pfSec" type="number" inputmode="numeric" min="1" max="60" placeholder="مثال: 5" dir="ltr"></div>
           <div class="field"><label for="pfPup">متوسط التلاميذ في القسم</label><input id="pfPup" type="number" inputmode="numeric" min="5" max="80" value="40" dir="ltr"></div>
@@ -199,7 +206,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
         <div class="field"><label for="pfReg">الجهة</label><select id="pfReg"><option value="">اختر الجهة</option></select></div>
         <div class="field"><label for="pfProv">المديرية الإقليمية <small>(الإقليم أو العمالة)</small></label><select id="pfProv" disabled><option value="">اختر الجهة أولًا</option></select></div>
         <div class="field"><label for="pfCom">الجماعة أو المدينة <small>(اختياري)</small></label><select id="pfCom" disabled><option value="">اختر الإقليم أولًا</option></select></div>
-        <div class="field"><label for="pfSchool">اسم المؤسسة <small>(اختياري)</small></label><input id="pfSchool" type="text" list="pfSchoolList" autocomplete="off" maxlength="120" placeholder="اختر من القائمة أو اكتبه"><datalist id="pfSchoolList"></datalist>
+        <div class="field"><label for="pfSchool">اسم المؤسسة <small>(اختياري)</small></label><div class="cbw"><input id="pfSchool" type="text" role="combobox" aria-expanded="false" aria-controls="pfSchoolList" aria-autocomplete="list" autocomplete="off" maxlength="120" placeholder="اضغط لاختيار مؤسستك أو اكتب اسمها"><ul id="pfSchoolList" role="listbox" hidden></ul></div>
           <div class="hint">القائمة من اللوائح الرسمية لوزارة التربية الوطنية (2026). لا يراه أي أستاذ آخر، ونستعمله لتحسين الخدمة وعروض المؤسسات.</div></div>
         <button class="btn red" type="submit" id="btnPf">احفظ بطاقتي</button>
       </form>
@@ -413,16 +420,19 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
   /* ---------- بطاقة الأستاذ ----------
      المادة والسلك وعدد الأقسام ونوع المؤسسة والموقع (من اللوائح الرسمية) واسم المؤسسة. يحفظها الخادم بدالة profile_save، وبها تُقترح الباقة،
      ولا تُمنح هدية التسجيل في البرنامج قبل إكمالها. */
-  const SUBJ = [["math", "الرياضيات"], ["phys", "الفيزياء والكيمياء"], ["svt", "علوم الحياة والأرض"], ["ar", "اللغة العربية"], ["fr", "اللغة الفرنسية"], ["en", "اللغة الإنجليزية"],
-    ["es", "اللغة الإسبانية"], ["hg", "الاجتماعيات"], ["islam", "التربية الإسلامية"], ["phil", "الفلسفة"], ["info", "المعلوميات"], ["eco", "الاقتصاد والتدبير"],
-    ["tech", "التربية التكنولوجية"], ["art", "التربية الفنية"], ["all", "جميع المواد (الابتدائي)"], ["other", "مادة أخرى"]];
+  const SUBJ_P = [["ar", "اللغة العربية"], ["fr", "اللغة الفرنسية"], ["math", "الرياضيات"], ["sci", "النشاط العلمي"], ["hg", "الاجتماعيات"], ["islam", "التربية الإسلامية"],
+    ["art", "التربية الفنية"], ["amz", "اللغة الأمازيغية"], ["en", "اللغة الإنجليزية"]];
+  const SUBJ_S = [["math", "الرياضيات"], ["phys", "الفيزياء والكيمياء"], ["svt", "علوم الحياة والأرض"], ["ar", "اللغة العربية"], ["fr", "اللغة الفرنسية"], ["en", "اللغة الإنجليزية"],
+    ["es", "اللغة الإسبانية"], ["amz", "اللغة الأمازيغية"], ["hg", "الاجتماعيات"], ["islam", "التربية الإسلامية"], ["phil", "الفلسفة"], ["info", "المعلوميات"], ["eco", "الاقتصاد والتدبير"],
+    ["tech", "التربية التكنولوجية"], ["art", "التربية الفنية"], ["other", "مادة أخرى"]];
+  const SUBJ_ALL = [...SUBJ_S, ["sci", "النشاط العلمي"], ["all", "جميع المواد (الابتدائي)"]];
   const LEV = [["primary", "ابتدائي"], ["college", "إعدادي"], ["lycee", "تأهيلي"]];
   const SECT = [["public", "عمومية"], ["private", "خاصة"]];
   const YN = [["yes", "نعم"], ["no", "لا"]];
   const MODES_USD = { economy: 0.0063, balanced: 0.0209, precision: 0.0329 };     /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
   const MODE_AR = { economy: "توفير", balanced: "متوازن", precision: "دقة" };
   const TERM_TESTS = 2;                                                           /* فرضان في الدورة */
-  const pf = { subjects: new Set(), levels: new Set(), sector: "", ryada: "" };
+  const pf = { sub: [], levels: new Set(), sector: "", ryada: "" };
   let geo = null, profile = null, comList = [], schoolRows = [], grantPapers = 5, rates = null;
   const geoName = (kind, id) => { if (!geo || !id) return ""; for (const r of geo.regions) { if (kind === "r" && r.id === id) return r.ar; for (const p of r.provs) if (kind === "p" && p.id === id) return p.ar; } return ""; };
 
@@ -432,11 +442,41 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
       b.onclick = () => { set(k); box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(get(x.dataset.k)))); if (onChange) onChange(); }; box.append(b); });
   }
   function drawChips() {
-    chips($("pfSubj"), SUBJ, k => pf.subjects.has(k), k => { pf.subjects.has(k) ? pf.subjects.delete(k) : pf.subjects.add(k); }, true);
-    chips($("pfLev"), LEV, k => pf.levels.has(k), k => { pf.levels.has(k) ? pf.levels.delete(k) : pf.levels.add(k); }, true, fillSchools);
+    chips($("pfLev"), LEV, k => pf.levels.has(k), k => {
+      if (pf.levels.has(k)) pf.levels.delete(k);
+      else { if (k === "primary") pf.levels.clear(); else pf.levels.delete("primary"); pf.levels.add(k); }          /* الابتدائي وحده، والإعدادي والتأهيلي معًا */
+    }, true, () => { drawChips(); drawSubj(); fillSchools(); });
     chips($("pfSect"), SECT, k => pf.sector === k, k => { pf.sector = k; }, false, () => { $("pfRyWrap").hidden = pf.sector !== "public"; fillSchools(); });
     chips($("pfRy"), YN, k => pf.ryada === k, k => { pf.ryada = k; }, false);
     $("pfRyWrap").hidden = pf.sector !== "public";
+    drawSubj();
+  }
+  /* المواد قوائم منسدلة متسلسلة: كلما اختار مادة ظهرت تحتها قائمة جديدة (5 في الابتدائي، 3 في الإعدادي والتأهيلي).
+     «جميع المواد» (الابتدائي، في القائمة الأولى فقط) تنهي السلسلة. */
+  function subjList() {
+    const prim = pf.levels.has("primary"); let l = prim ? SUBJ_P : SUBJ_S;
+    if (!prim && !pf.levels.has("lycee")) l = l.filter(x => x[0] !== "phil" && x[0] !== "eco");
+    return l;
+  }
+  function drawSubj() {
+    const box = $("pfSubj"); box.innerHTML = "";
+    if (!pf.levels.size) { box.innerHTML = '<div class="hint" style="margin:0">اختر السلك أولًا لتظهر المواد.</div>'; return; }
+    const prim = pf.levels.has("primary"), max = prim ? 5 : 3, list = subjList();
+    pf.sub = pf.sub.filter(v => v === "all" ? prim : list.some(x => x[0] === v));
+    const rows = pf.sub.slice(); if (rows[0] !== "all" && rows.length < max) rows.push("");
+    rows.forEach((v, i) => {
+      const sel = document.createElement("select"); sel.id = "pfS" + i; sel.setAttribute("aria-label", i ? "مادة أخرى " + (i + 1) : "المادة");
+      const taken = new Set(rows.filter((x, j) => j !== i && x));
+      sel.innerHTML = `<option value="">${i ? "مادة أخرى (اختياري)" : "اختر المادة"}</option>` + (prim && i === 0 ? '<option value="all">جميع المواد</option>' : "")
+        + list.filter(x => !taken.has(x[0])).map(x => `<option value="${x[0]}">${x[1]}</option>`).join("");
+      sel.value = v;
+      sel.onchange = () => {
+        const val = sel.value;
+        if (!val) pf.sub.splice(i, 1); else if (val === "all") pf.sub = ["all"]; else pf.sub[i] = val;
+        drawSubj();
+      };
+      box.append(sel);
+    });
   }
   async function loadGeo() {
     if (geo) return geo;
@@ -458,12 +498,42 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
     if (keepCom) { const i = comList.indexOf(keepCom); if (i >= 0) $("pfCom").value = String(i); }
     fillSchools();
   }
-  function fillSchools() {
-    const ci = $("pfCom").value, types = pf.sector === "private" ? ["v"] : pf.sector === "public" ? [...new Set([...pf.levels].map(l => ({ primary: "p", college: "c", lycee: "q" })[l]))] : [];
+  /* اقتراح المؤسسات: قائمة تظهر تحت الخانة (لا في شريط لوحة المفاتيح)، تُصفّى بالجماعة ونوع المؤسسة والسلك وبما يكتبه الأستاذ */
+  const norm = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g, "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim();
+  let scAct = -1, scRows = [];
+  function schoolRowsNow() {
+    const ci = $("pfCom").value, q = norm($("pfSchool").value);
+    const types = pf.sector === "private" ? ["v"] : pf.sector === "public" ? [...new Set([...pf.levels].map(l => ({ primary: "p", college: "c", lycee: "q" })[l]))] : [];
     const want = types.length ? types : (pf.sector === "private" ? ["v"] : ["p", "c", "q"]);
-    const rows = schoolRows.filter(s => want.includes(s[3]) && (ci === "" || String(s[2]) === ci)).slice(0, 400);
-    $("pfSchoolList").innerHTML = rows.map(s => `<option value="${s[0].replace(/"/g, "&quot;")}">${s[1] ? s[1].replace(/[<&]/g, "") : ""}</option>`).join("");
+    return schoolRows.filter(r => want.includes(r[3]) && (ci === "" || String(r[2]) === ci) && (!q || norm(r[0]).includes(q) || norm(r[1]).includes(q)));
   }
+  function drawSchools() {
+    const ul = $("pfSchoolList"), inp = $("pfSchool"); if (document.activeElement !== inp) return;
+    const all = schoolRowsNow(); scRows = all.slice(0, 40); scAct = -1;
+    const note = !$("pfProv").value ? "اختر المديرية الإقليمية أولًا لتظهر مؤسساتها، أو اكتب الاسم." : !all.length ? (inp.value.trim() ? "لا نتيجة. اكتب اسم مؤسستك كما هو وسيُحفظ." : "لا مؤسسات في هذه الجماعة بهذا النوع. اكتب الاسم.") : "";
+    ul.innerHTML = (note ? `<li class="note" aria-disabled="true">${note}</li>` : "") + scRows.map((r, i) => `<li role="option" id="sc${i}" data-i="${i}"><b>${r[0].replace(/[<&]/g, "")}</b>${r[1] ? `<small dir="ltr">${r[1].replace(/[<&]/g, "")}</small>` : ""}</li>`).join("")
+      + (all.length > 40 ? `<li class="note" aria-disabled="true">و ${all.length - 40} أخرى. اكتب جزءًا من الاسم لتصفية القائمة.</li>` : "");
+    ul.hidden = false; inp.setAttribute("aria-expanded", "true");
+  }
+  function closeSchools() { $("pfSchoolList").hidden = true; $("pfSchool").setAttribute("aria-expanded", "false"); }
+  function pickSchool(i) { const r = scRows[i]; if (!r) return; $("pfSchool").value = r[0]; closeSchools(); }
+  function fillSchools() { if (!$("pfSchoolList").hidden) drawSchools(); }
+  (() => {
+    const inp = $("pfSchool"), ul = $("pfSchoolList");
+    inp.addEventListener("focus", () => { drawSchools(); setTimeout(() => { try { inp.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) {} }, 280); });   /* فوق لوحة المفاتيح */
+    inp.addEventListener("input", drawSchools);
+    inp.addEventListener("blur", () => setTimeout(closeSchools, 160));
+    inp.addEventListener("keydown", e => {
+      const n = scRows.length; if (ul.hidden && (e.key === "ArrowDown")) drawSchools();
+      if (e.key === "ArrowDown" && n) { e.preventDefault(); scAct = (scAct + 1) % n; }
+      else if (e.key === "ArrowUp" && n) { e.preventDefault(); scAct = (scAct - 1 + n) % n; }
+      else if (e.key === "Enter" && scAct >= 0) { e.preventDefault(); pickSchool(scAct); return; }
+      else if (e.key === "Escape") { closeSchools(); return; } else return;
+      ul.querySelectorAll("li[role=option]").forEach((li, i) => li.setAttribute("aria-selected", String(i === scAct)));
+      const a = $("sc" + scAct); if (a) { inp.setAttribute("aria-activedescendant", a.id); a.scrollIntoView({ block: "nearest" }); }
+    });
+    ul.addEventListener("pointerdown", e => { const li = e.target.closest("li[role=option]"); if (li) { e.preventDefault(); pickSchool(+li.dataset.i); } });
+  })();
   $("pfReg").onchange = () => onRegion(false); $("pfProv").onchange = () => onProv(); $("pfCom").onchange = fillSchools;
 
   function reco(p) {
@@ -479,7 +549,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
       ${fit ? `<p>لدورة كاملة في «توفير» تكفيك باقة <b>${fmtN(fit.mad)} درهم</b> (${fmtN(fit.cc)} CC).</p><button class="btn ghost" type="button" id="pfPick" data-cc="${fit.cc}">اختر هذه الباقة</button>` : ""}</div>`;
   }
   function summary(p) {
-    const sj = p.subjects.map(k => (SUBJ.find(x => x[0] === k) || [0, k])[1]).join("، "), lv = p.levels.map(k => (LEV.find(x => x[0] === k) || [0, k])[1]).join("، ");
+    const sj = p.subjects.map(k => (SUBJ_ALL.find(x => x[0] === k) || [0, k])[1]).join("، "), lv = p.levels.map(k => (LEV.find(x => x[0] === k) || [0, k])[1]).join("، ");
     const where = [geoName("r", p.region), geoName("p", p.province), p.commune].filter(Boolean).join(" · ");
     const kv = (a, b) => `<div class="kv"><span>${a}</span><b style="direction:rtl">${b}</b></div>`;
     return kv("المادة", sj) + kv("السلك", lv) + kv("الأقسام", `${p.sections} × ${p.pupils} تلميذًا`) + kv("المؤسسة", (p.sector === "public" ? "عمومية" + (p.ryada ? " · ريادة" : "") : "خاصة") + (p.school ? " · " + p.school.replace(/[<>&]/g, "") : "")) + (where ? kv("الموقع", where) : "");
@@ -493,7 +563,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
   async function editProfile() {
     $("pfDone").hidden = true; $("pfForm").hidden = false; await loadGeo().catch(() => {});
     const p = profile;
-    if (p) { pf.subjects = new Set(p.subjects); pf.levels = new Set(p.levels); pf.sector = p.sector; pf.ryada = p.sector === "public" ? (p.ryada ? "yes" : "no") : "";
+    if (p) { pf.sub = p.subjects.slice(); pf.levels = new Set(p.levels); pf.sector = p.sector; pf.ryada = p.sector === "public" ? (p.ryada ? "yes" : "no") : "";
       $("pfSec").value = p.sections; $("pfPup").value = p.pupils; $("pfSchool").value = p.school || ""; drawChips();
       if (p.region) { $("pfReg").value = p.region; onRegion(true); $("pfProv").value = p.province || ""; await onProv(p.commune); } }
     else drawChips();
@@ -507,10 +577,11 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
     $("pfT").textContent = "أكمل بطاقتك واحصل على أوراقك المجانية"; $("pfLead").textContent = "دقيقة واحدة. بعدها تُضاف إلى حسابك " + grantPapers + " أوراق مجانية تجرّب بها التصحيح، ونقترح عليك الباقة المناسبة لأقسامك.";
     $("pfForm").hidden = false; $("pfDone").hidden = true; drawChips();
   }
+  $("pfForm").addEventListener("change", () => hide($("msgP")));       /* الرسالة القديمة لا تبقى بعد أن يصحح الأستاذ */
   $("pfForm").addEventListener("submit", async e => {
     e.preventDefault(); hide($("msgP"));
     const sec = parseInt($("pfSec").value, 10), pup = parseInt($("pfPup").value, 10) || 40;
-    if (!pf.subjects.size) return show($("msgP"), "err", "اختر مادة واحدة على الأقل.");
+    if (!pf.sub.length) return show($("msgP"), "err", "اختر المادة التي تدرّسها.");
     if (!pf.levels.size) return show($("msgP"), "err", "اختر السلك الذي تدرّس فيه.");
     if (!(sec >= 1 && sec <= 60)) return show($("msgP"), "err", "اكتب عدد أقسامك (من 1 إلى 60).");
     if (!pf.sector) return show($("msgP"), "err", "اختر نوع المؤسسة: عمومية أو خاصة.");
@@ -518,7 +589,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
     if (!$("pfReg").value || !$("pfProv").value) return show($("msgP"), "err", "اختر الجهة والمديرية الإقليمية.");
     const com = $("pfCom").value === "" ? null : comList[+$("pfCom").value] || null;
     busy($("btnPf"), true, "احفظ بطاقتي");
-    const r = await sb.rpc("profile_save", { p_subjects: [...pf.subjects], p_levels: [...pf.levels], p_sections: sec, p_pupils: pup, p_sector: pf.sector,
+    const r = await sb.rpc("profile_save", { p_subjects: pf.sub.slice(), p_levels: [...pf.levels], p_sections: sec, p_pupils: pup, p_sector: pf.sector,
       p_ryada: pf.sector === "public" ? pf.ryada === "yes" : null, p_region: $("pfReg").value, p_province: $("pfProv").value, p_commune: com, p_school: $("pfSchool").value.trim() || null });
     busy($("btnPf"), false, "احفظ بطاقتي");
     if (r.error) return show($("msgP"), "err", /Could not find the function|does not exist/.test(r.error.message) ? "الخدمة قيد الإعداد. أعد المحاولة بعد قليل." : "تعذّر الحفظ. تحقق من البيانات وأعد المحاولة.");
