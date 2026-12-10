@@ -264,12 +264,14 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
         <div class="av" aria-hidden="true"><span id="hAvT">iC</span><i class="avck"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
         <h1 id="hGreet"></h1>
         <p class="lead" id="hSub" data-i="hi_sub">حسابك جاهز.</p>
+        <button type="button" class="linkbtn" id="nmEdit" hidden style="margin:-12px 0 12px" data-i="nm_edit">تعديل الاسم</button>
         <div id="msgH" class="msg" role="status" aria-live="polite"></div>
         <form class="nmbox" id="nmForm" novalidate hidden>
-          <h2 data-i="nm_t">أضف اسمك</h2><p data-i="nm_lead">يظهر اسمك ونسبك في الموقع وفي البرنامج.</p>
+          <h2 id="nmT" data-i="nm_t">أضف اسمك</h2><p data-i="nm_lead">يظهر اسمك ونسبك في الموقع وفي البرنامج.</p>
           <div class="fl"><input id="nmFn" type="text" autocomplete="given-name" maxlength="40" placeholder=" "><label for="nmFn" data-i="fn">الاسم</label></div>
           <div class="fl"><input id="nmLn" type="text" autocomplete="family-name" maxlength="40" placeholder=" "><label for="nmLn" data-i="ln">النسب</label></div>
           <button class="btn red" type="submit" id="btnNm"><span class="bt" data-i="nm_save">احفظ الاسم</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="linkbtn" id="nmCancel" hidden style="margin-top:8px" data-i="nm_cancel">إلغاء</button>
         </form>
         <div class="kv"><span data-i="k_email">البريد</span><b class="ltr" id="hEmail">—</b></div>
         <div class="kv"><span data-i="k_conf">حالة البريد</span><span id="hConf"></span></div>

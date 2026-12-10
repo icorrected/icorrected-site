@@ -153,8 +153,24 @@
     $("hEmail").textContent = u.email || "—";
     $("hSince").textContent = u.created_at ? new Date(u.created_at).toLocaleDateString(dateFmt[L] || dateFmt.ar, { year: "numeric", month: "long", day: "numeric" }) : "—";
     $("hConf").innerHTML = u.email_confirmed_at ? `<span class="badge ok">${esc(t("conf_y"))}</span>` : `<span class="badge warn">${esc(t("conf_n"))}</span>`;
-    const n = namesOf(u); $("nmForm").hidden = !!(n.fn && n.ln);
+    const n = namesOf(u), has = !!(n.fn && n.ln);
+    if (has && !nmEditing) { $("nmForm").hidden = true; }
+    else { nmFormOpen(n, has); }
+    $("nmEdit").hidden = !has || nmEditing;
+    $("nmT").textContent = t(has ? "nm_t_edit" : "nm_t");
   }
+  /* نموذج الاسم: يظهر لمن لا اسم له، ويُفتح بزر «تعديل الاسم» لمن له اسم (مملوءًا بما هو محفوظ) */
+  let nmEditing = false;
+  function nmFormOpen(n, has) {
+    const f = $("nmForm"), wasHidden = f.hidden; f.hidden = false; $("nmCancel").hidden = !has;
+    if (wasHidden) {
+      let fn = n.fn, ln = n.ln;
+      if (!fn && !ln && n.full) { const w = n.full.split(" "); fn = w[0] || ""; ln = w.slice(1).join(" "); }
+      $("nmFn").value = fn; $("nmLn").value = ln;
+    }
+  }
+  $("nmEdit").onclick = () => { nmEditing = true; hide($("msgH")); homeTexts(); $("nmFn").focus(); };
+  $("nmCancel").onclick = () => { nmEditing = false; homeTexts(); }
   async function render(note) {
     const { data } = await sb.auth.getSession(), s = data && data.session;
     if (!s) { view("guest"); tab(location.hash === "#signup" ? "up" : "in", false); return; }
@@ -190,7 +206,7 @@
     if (r.error) { busy($("btnNm"), false); return show($("msgH"), "err", t("nm_fail")); }
     await okBtn($("btnNm"), 500);
     if (r.data && r.data.user) curUser = r.data.user;
-    homeTexts(); show($("msgH"), "ok", t("nm_ok"));
+    nmEditing = false; homeTexts(); show($("msgH"), "ok", t("nm_ok"));
   });
 
   /* ---------- الرصيد والشحن ----------
