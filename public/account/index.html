@@ -9,78 +9,151 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <title>حسابي · iCorrected</title>
 <meta name="robots" content="noindex">
+<script src="/lang.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;700&display=swap">
 <style>
 :root{
   --paper:#F4F2EC; --sheet:#FFFEFB; --grid:rgba(24,20,16,.055); --ink:#16130F; --ink2:#3B352E; --mut:#6F675E; --line:#DDD6CB;
   --red:#D2261C; --red-soft:rgba(210,38,28,.09); --ok:#2F8A45; --ok-soft:#E5F3E9; --amb:#A86200; --amb-soft:#FBF0DA; --blu:#2348A8;
   --f-disp:"Reem Kufi","Readex Pro",Tahoma,sans-serif; --f-body:"Readex Pro","Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;
-  color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.75;min-height:100vh;
+  color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.75;min-height:100vh;overflow-x:hidden;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
-.wrap{max-width:520px;margin-inline:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
+.wrap{position:relative;z-index:1;max-width:520px;margin-inline:auto}
+.wrap.wide{max-width:1180px}
+
+/* ---------- كرات زجاجية تطفو خلف الصفحة ---------- */
+.orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;transition:opacity .8s}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#FFE3DE 16%,#F08C82 58%,#CB382D 100%);
+  box-shadow:inset -10px -16px 34px rgba(120,20,12,.28),0 34px 50px -26px rgba(210,38,28,.4);animation:flo 9s ease-in-out infinite alternate}
+.orb.a{width:150px;height:150px;top:16%;left:7%}
+.orb.b{width:230px;height:230px;bottom:6%;right:6%;animation-duration:12s;animation-delay:-4s}
+.orb.c{width:66px;height:66px;top:9%;right:24%;background:radial-gradient(circle at 32% 28%,#fff 0,#FFF0C9 18%,#F4B740 66%,#B97A0B 100%);box-shadow:inset -6px -9px 18px rgba(110,60,0,.25),0 20px 30px -18px rgba(180,110,0,.45);animation-duration:7s;animation-delay:-2s}
+@keyframes flo{from{transform:translate3d(0,0,0)}to{transform:translate3d(14px,-26px,0)}}
+body[data-v="home"] .orbs{opacity:.4}
+@media (max-width:640px){.orb.a{width:90px;height:90px;left:-20px}.orb.b{width:140px;height:140px;right:-40px}.orb.c{display:none}}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px;flex-wrap:wrap}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:700 20px var(--f-disp);direction:ltr}
 .logo i{width:36px;height:36px;border-radius:11px;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--f-disp);font-style:normal;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-header a.back{color:var(--mut);font-size:15px;text-decoration:none}
-header a.back:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.lang{display:inline-flex;gap:2px;padding:3px;background:rgba(239,234,226,.85);border:1px solid rgba(255,255,255,.7);border-radius:999px}
+.lang button{border:0;background:transparent;border-radius:999px;min-width:38px;min-height:32px;padding:0 10px;font:500 13.5px var(--f-body);color:var(--mut);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang button[data-l=ar]{font-size:17px;line-height:1}
+.tools a.back{color:var(--mut);font-size:15px;text-decoration:none}.tools a.back:hover{color:var(--ink)}
 h1{font:700 clamp(30px,6vw,40px)/1.2 var(--f-disp);margin:0 0 6px}
 .lead{color:var(--mut);margin:0 0 24px;font-weight:300}
-.card{background:var(--sheet);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,30px);box-shadow:0 30px 50px -40px rgba(40,28,18,.5)}
-.tabs{display:flex;gap:4px;padding:4px;background:#EFEAE2;border-radius:999px;margin-bottom:22px}
-.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 12px;font:500 15px var(--f-body);color:var(--mut);cursor:pointer}
+
+/* ---------- زجاج ---------- */
+.card,.glass{background:var(--sheet);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,30px);box-shadow:0 30px 50px -40px rgba(40,28,18,.5)}
+.glass{background:rgba(255,254,251,.7);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 34px 60px -34px rgba(40,28,18,.5),inset 0 1px 0 rgba(255,255,255,.95)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,254,251,.96)}}
+.tabs{display:flex;gap:4px;padding:4px;background:rgba(239,234,226,.9);border-radius:999px;margin-bottom:22px;position:relative}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 12px;font:500 15px var(--f-body);color:var(--mut);cursor:pointer;transition:background .25s,color .25s}
 .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
 label{display:block;font-size:14.5px;font-weight:500;margin:0 0 6px}
 .field{margin-bottom:16px}
-input[type=email],input[type=password],input[type=text]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:400 16px var(--f-body);background:#fff;color:var(--ink)}
-input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+input[type=email],input[type=password],input[type=text]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:400 16px var(--f-body);background:#fff;color:var(--ink);text-align:start}
+input::-ms-reveal,input::-ms-clear{display:none}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
 input[aria-invalid="true"]{border-color:var(--red)}
-.pw{position:relative}
-.pw button{position:absolute;inset-block:0;inset-inline-start:6px;border:0;background:none;color:var(--mut);font:500 13px var(--f-body);cursor:pointer;padding:0 10px}
-.pw input{padding-inline-start:64px}
 .hint{font-size:13px;color:var(--mut);margin-top:5px}
-.meter{height:5px;border-radius:3px;background:#EAE4DB;margin-top:8px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .25s,background .25s}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 18px;font-weight:300}
+
+/* ---------- عناوين الخانات تطفو ---------- */
+.fl{position:relative;margin-bottom:16px}
+.fl input{padding:21px 16px 6px;min-height:56px;background:rgba(255,255,255,.88);transition:border-color .2s,box-shadow .2s,background .2s}
+.fl input:focus{border-color:var(--red);box-shadow:0 0 0 4px var(--red-soft);background:#fff}
+.fl label{position:absolute;inset-inline-start:17px;top:28px;transform:translateY(-50%);margin:0;pointer-events:none;color:var(--mut);font-size:16px;font-weight:400;transition:top .18s var(--ease),font-size .18s var(--ease),color .18s;white-space:nowrap;max-width:calc(100% - 90px);overflow:hidden;text-overflow:ellipsis}
+.fl input:focus~label,.fl input:not(:placeholder-shown)~label{top:12px;font-size:12px;font-weight:500;color:var(--red)}
+.fl.pw input{padding-inline-end:70px}
+.fl.pw button.eye{position:absolute;inset-block:0;inset-inline-end:6px;border:0;background:none;color:var(--mut);font:500 13px var(--f-body);cursor:pointer;padding:0 10px}
+.fl.pw button.eye:hover{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .fl,.two .field{min-width:0}
+
+/* ---------- شريط قوة كلمة السر: أربع قطع تمتلئ ---------- */
+.meter4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:-4px}
+.meter4 i{height:5px;border-radius:3px;background:#E4DDD2;position:relative;overflow:hidden}
+.meter4 i::after{content:"";position:absolute;inset:0;background:var(--c,var(--red));transform:scaleX(0);transform-origin:var(--o,right);transition:transform .35s var(--ease),background .25s}
+html[dir=ltr] .meter4 i::after{--o:left}
+.meter4 i.on::after{transform:scaleX(1)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:14px 0 18px;font-weight:300}
 .chk input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border-radius:999px;border:1.5px solid transparent;font:500 16px var(--f-body);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.chk a{color:var(--blu)}
+
+/* ---------- الأزرار: تحميل ثم علامة صح ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border-radius:999px;border:1.5px solid transparent;font:500 16px var(--f-body);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .25s}
 .btn.red{background:var(--red);color:#fff;box-shadow:0 14px 26px -14px rgba(210,38,28,.9)}
 .btn.red:hover{transform:translateY(-1px)}
-.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
-.btn[disabled]{opacity:.55;cursor:wait;transform:none}
+.btn.ghost{background:rgba(255,255,255,.85);border-color:var(--line);color:var(--ink)}
+.btn[disabled]{cursor:wait;transform:none}
+.btn .bt{transition:opacity .2s}
+.btn .sp,.btn .ck{position:absolute;inset:0;margin:auto;opacity:0;transition:opacity .2s;pointer-events:none}
+.btn .sp{width:22px;height:22px;border:3px solid rgba(255,255,255,.38);border-top-color:#fff;border-radius:50%}
+.btn.ghost .sp{border-color:rgba(0,0,0,.15);border-top-color:var(--ink)}
+.btn .ck{width:26px;height:26px}.btn .ck path{stroke-dasharray:24;stroke-dashoffset:24}
+.btn.loading .bt,.btn.done .bt{opacity:0}
+.btn.loading .sp{opacity:1;animation:spin .7s linear infinite}
+.btn.done{background:var(--ok)!important;box-shadow:0 14px 26px -14px rgba(47,138,69,.9)}
+.btn.done .ck{opacity:1}.btn.done .ck path{animation:draw .4s .05s var(--ease) forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
 .linkbtn{background:none;border:0;color:var(--blu);font:400 15px var(--f-body);cursor:pointer;padding:6px 0;text-decoration:underline}
 .msg{border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:16px;display:none}
-.msg.on{display:block}
-.msg.err{background:var(--red-soft);color:#8E1510}
-.msg.ok{background:var(--ok-soft);color:#1F6B37}
-.msg.info{background:var(--amb-soft);color:#7A4600}
+.msg.on{display:block;animation:rise .3s var(--ease)}
+.msg.err{background:var(--red-soft);color:#8E1510}.msg.ok{background:var(--ok-soft);color:#1F6B37}.msg.info{background:var(--amb-soft);color:#7A4600}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .row{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px dashed var(--line);font-size:15.5px}
-.kv span{color:var(--mut)} .kv b{font-weight:500;text-align:end;overflow-wrap:anywhere;direction:ltr}
-.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:500}
-.badge.ok{background:var(--ok-soft);color:#1F6B37}.badge.warn{background:var(--amb-soft);color:#7A4600}
-.soon{display:grid;gap:10px;margin-top:20px}
-.soon div{border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:15px}
-.soon b{color:var(--ink);font-weight:500}
 .fine{margin-top:22px;font-size:13px;color:var(--mut);text-align:center}
 .fine a{color:inherit}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+main.pane{animation:rise .45s var(--ease)}
+
+/* ---------- بعد الدخول: بطاقة الحساب + بطاقة كبيرة ---------- */
+.dash{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);gap:24px;align-items:start}
+.acct{position:sticky;top:20px;z-index:2;text-align:start}
+.av{position:relative;width:76px;height:76px;border-radius:50%;margin:0 0 14px;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#FFE9E5,#EC7A70 70%,#D2261C);color:#fff;font:700 28px var(--f-disp);box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 18px 28px -16px rgba(210,38,28,.8)}
+.av .avck{position:absolute;inset-inline-end:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--ok);border:3px solid #fff;display:grid;place-items:center;animation:pop .5s .15s var(--ease) backwards}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.acct h1{font-size:clamp(24px,2.4vw,30px);overflow-wrap:anywhere}
+.acct .lead{margin-bottom:16px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px dashed var(--line);font-size:15px;align-items:center}
+.kv span{color:var(--mut)} .kv b{font-weight:500;text-align:end;overflow-wrap:anywhere}
+.kv b.ltr{direction:ltr}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:500}
+.badge.ok{background:var(--ok-soft);color:#1F6B37}.badge.warn{background:var(--amb-soft);color:#7A4600}.badge.bad{background:var(--red-soft);color:var(--red)}.badge.mut{background:#EFEAE2;color:var(--mut)}
+.bal{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--ink);color:#fff;margin:10px 0 4px}
+.bal .coin{width:46px;height:46px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#F7DC8A,#C99A2E 58%,#8C6410);color:#3B2A05;font:700 12px var(--f-body);display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.bal small{display:block;color:#C9C1BA;font-size:13px}.bal b{font:700 25px/1.2 var(--f-body);direction:ltr;display:inline-block;white-space:nowrap}
+.bal span.hint2{margin-inline-start:auto;font-size:12.5px;color:#C9C1BA;text-align:end;line-height:1.5}
+.soon{display:grid;gap:10px;margin-top:14px}
+.soon div{border:1.5px dashed var(--line);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:15px}
+.soon b{color:var(--ink);font-weight:500}
+.acts{display:grid;gap:10px;margin-top:20px}
+.nmbox{margin:6px 0 14px;padding:14px;border-radius:18px;background:var(--amb-soft)}
+.nmbox h2{font:700 18px var(--f-disp);margin:0 0 2px}.nmbox p{margin:0 0 12px;font-size:14px;color:#7A4600}
+.nmbox .fl input{background:#fff}
+
+.big{padding:0;overflow:hidden}
+.bigin{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.bsec{padding:clamp(20px,3vw,34px);min-width:0}
+.bsec+.bsec{border-inline-start:1px dashed var(--line)}
+.bsec h2{font:700 24px/1.3 var(--f-disp);margin:0 0 4px}
+@media (max-width:1100px){.bigin{grid-template-columns:minmax(0,1fr)}.bsec+.bsec{border-inline-start:0;border-top:1px dashed var(--line)}}
+@media (max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}.acct{position:static}}
 
 /* ---------- الرصيد والشحن ---------- */
-.bal{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--ink);color:#fff;margin:6px 0 4px}
-.bal .coin{width:46px;height:46px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#F7DC8A,#C99A2E 58%,#8C6410);color:#3B2A05;font:700 12px var(--f-body);display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-.bal small{display:block;color:#C9C1BA;font-size:13px}.bal b{font:700 26px/1.2 var(--f-body);direction:ltr;display:inline-block}
-.bal span.hint2{margin-inline-start:auto;font-size:13px;color:#C9C1BA;text-align:end}
-#topCard{margin-top:18px}
-#topCard h2{font:700 24px/1.3 var(--f-disp);margin:0 0 4px}
 .pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:16px 0}
-.pks button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 8px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
-.pks button b{font:700 22px var(--f-body);direction:ltr}.pks button small{color:var(--mut);font-size:13px}
+.pks button{border:1.5px solid var(--line);background:rgba(255,255,255,.9);border-radius:16px;padding:12px 8px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,border-color .2s}
+.pks button:hover{transform:translateY(-2px)}
+.pks button b{font:700 22px var(--f-body);direction:ltr}.pks button small{color:var(--mut);font-size:13px;text-align:center}
 .pks button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .howto{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
@@ -92,548 +165,172 @@ input[aria-invalid="true"]{border-color:var(--red)}
 .mine{display:flex;flex-direction:column;margin-top:8px}
 .mine div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .mine div:last-child{border:0}.mine small{display:block;color:var(--mut);font-size:13px}
-.badge.bad{background:var(--red-soft);color:var(--red)}.badge.mut{background:#EFEAE2;color:var(--mut)}
+
 /* ---------- بطاقة الأستاذ ---------- */
-#profCard{margin-top:18px}#profCard h2{font:700 24px/1.3 var(--f-disp);margin:0 0 4px}
 .fs{border:0;padding:0;margin:0 0 18px;min-width:0}.fs legend{font-size:14.5px;font-weight:500;margin:0 0 8px;padding:0}.fs legend small,label small{color:var(--mut);font-weight:300;font-size:13px}
 .chipbox{display:flex;flex-wrap:wrap;gap:8px}
-.chipbox button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:400 15px var(--f-body);color:var(--ink);cursor:pointer;min-height:42px}
+.chipbox button{border:1.5px solid var(--line);background:rgba(255,255,255,.9);border-radius:999px;padding:8px 15px;font:400 15px var(--f-body);color:var(--ink);cursor:pointer;min-height:42px;transition:background .2s,color .2s}
 .chipbox button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .subs{display:flex;flex-direction:column;gap:10px}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:center}.srow select:only-child{grid-column:1/-1}
-.tn{position:relative;display:block}.srow .tn input[type=number]{padding:0 14px 0 58px;text-align:right}
-.tn em{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:500 13px var(--f-body);font-style:normal;color:var(--mut);pointer-events:none}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center}.srow select:only-child{grid-column:1/-1}
+.tn{position:relative;display:block}
+.srow .tn input[type=number]{padding-block:0;padding-inline:14px 62px;text-align:start;direction:ltr}
+html[dir=rtl] .srow .tn input[type=number]{text-align:right}
+.tn em{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font:500 13px var(--f-body);font-style:normal;color:var(--mut);pointer-events:none}
 .cbw{position:relative}
 #pfSchoolList{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:30;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 18px 30px -14px rgba(40,28,18,.45);max-height:240px;overflow:auto;overscroll-behavior:contain}
 #pfSchoolList li{padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15.5px;line-height:1.5}
 #pfSchoolList li small{display:block;color:var(--mut);font-size:12.5px;text-align:end}
 #pfSchoolList li:hover,#pfSchoolList li[aria-selected="true"]{background:#F3EFE8}
 #pfSchoolList li.note{cursor:default;color:var(--mut);font-size:14px}#pfSchoolList li.note:hover{background:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-select,input[type=number]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 16px var(--f-body);background:#fff;color:var(--ink)}
+select,input[type=number]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 16px var(--f-body);background:rgba(255,255,255,.92);color:var(--ink)}
 select:disabled{background:#F3EFE8;color:var(--mut)}
 input[type=number]{direction:ltr;text-align:start}
+html[dir=rtl] input[type=number]{text-align:right}
+#pfSchool{background:rgba(255,255,255,.92)}
 .reco{margin-top:16px;padding:16px;border-radius:18px;background:#F6F2EB}.reco p{margin:8px 0}
 .rr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.rr span{background:#fff;border-radius:12px;padding:8px 10px;font-size:14px;color:var(--mut);display:flex;flex-direction:column}.rr b{color:var(--ink);font-size:15px}
 @media (max-width:420px){.two{grid-template-columns:1fr}.rr{grid-template-columns:1fr}}
 textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:400 15px var(--f-body);background:#fff;color:var(--ink);resize:vertical}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header><a class="logo" href="/" aria-label="iCorrected"><i>iC</i>iCorrected</a><a class="back" href="/">العودة إلى الموقع ←</a></header>
+<body data-v="boot">
+<div class="orbs" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+<div class="wrap" id="wrap">
+  <header class="top"><a class="logo" href="/" aria-label="iCorrected"><i>iC</i>iCorrected</a>
+    <div class="tools"><div class="lang" id="langBox" role="group" aria-label="Language"></div><a class="back" href="/" data-i="back">العودة إلى الموقع ←</a></div></header>
 
   <!-- ===== غير مسجّل ===== -->
-  <main id="guest" hidden>
-    <h1 id="gTitle">حسابي</h1>
-    <p class="lead" id="gLead">ادخل إلى حسابك، أو افتح حسابًا جديدًا لتجربة iCorrected.</p>
-    <div class="card">
-      <div class="tabs" role="tablist" aria-label="الدخول أو حساب جديد" id="tabs">
-        <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="formIn">دخول</button>
-        <button type="button" role="tab" id="tabUp" aria-selected="false" aria-controls="formUp">حساب جديد</button>
+  <main id="guest" class="pane" hidden>
+    <h1 id="gTitle" data-i="g_title">حسابي</h1>
+    <p class="lead" id="gLead" data-i="g_lead">ادخل إلى حسابك، أو افتح حسابًا جديدًا لتجربة iCorrected.</p>
+    <div class="card glass">
+      <div class="tabs" role="tablist" data-ia="aria-label:tabs_aria" id="tabs">
+        <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="formIn" data-i="tab_in">دخول</button>
+        <button type="button" role="tab" id="tabUp" aria-selected="false" aria-controls="formUp" data-i="tab_up">حساب جديد</button>
       </div>
       <div id="msg" class="msg" role="status" aria-live="polite"></div>
 
       <form id="formIn" novalidate>
-        <div class="field"><label for="inEmail">البريد الإلكتروني</label><input id="inEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" required></div>
-        <div class="field"><label for="inPass">كلمة السر</label><div class="pw"><input id="inPass" type="password" autocomplete="current-password" dir="ltr" required><button type="button" data-eye="inPass" aria-label="إظهار كلمة السر">إظهار</button></div></div>
-        <button class="btn red" type="submit" id="btnIn">دخول</button>
-        <div class="row" style="margin-top:12px"><button type="button" class="linkbtn" id="toForgot">نسيت كلمة السر؟</button></div>
+        <div class="fl"><input id="inEmail" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="inEmail" data-i="email">البريد الإلكتروني</label></div>
+        <div class="fl pw"><input id="inPass" type="password" autocomplete="current-password" placeholder=" " required><label for="inPass" data-i="pass">كلمة السر</label><button type="button" class="eye" data-eye="inPass" data-i="show" data-ia="aria-label:show_aria">إظهار</button></div>
+        <button class="btn red" type="submit" id="btnIn"><span class="bt" data-i="btn_in">دخول</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        <div class="row" style="margin-top:12px"><button type="button" class="linkbtn" id="toForgot" data-i="forgot_q">نسيت كلمة السر؟</button></div>
       </form>
 
       <form id="formUp" novalidate hidden>
-        <div class="field"><label for="upEmail">البريد الإلكتروني</label><input id="upEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" required><div class="hint">سنرسل إليه رسالة تأكيد.</div></div>
-        <div class="field"><label for="upPass">كلمة السر</label><div class="pw"><input id="upPass" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><button type="button" data-eye="upPass" aria-label="إظهار كلمة السر">إظهار</button></div><div class="meter"><i id="meter"></i></div><div class="hint" id="meterTxt">8 أحرف على الأقل، والأفضل أن تخلط حروفًا وأرقامًا.</div></div>
-        <div class="field"><label for="upPass2">أعد كتابة كلمة السر</label><input id="upPass2" type="password" autocomplete="new-password" dir="ltr" required></div>
-        <label class="chk"><input id="upAgree" type="checkbox"><span>قرأت <a href="/legal/terms/" target="_blank" rel="noopener">الشروط</a> و<a href="/legal/privacy/" target="_blank" rel="noopener">سياسة الخصوصية</a> وأوافق عليهما.</span></label>
-        <button class="btn red" type="submit" id="btnUp">افتح الحساب</button>
+        <div class="two">
+          <div class="fl"><input id="upFn" type="text" autocomplete="given-name" maxlength="40" placeholder=" " required><label for="upFn" data-i="fn">الاسم</label></div>
+          <div class="fl"><input id="upLn" type="text" autocomplete="family-name" maxlength="40" placeholder=" " required><label for="upLn" data-i="ln">النسب</label></div>
+        </div>
+        <div class="fl"><input id="upEmail" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="upEmail" data-i="email">البريد الإلكتروني</label></div>
+        <div class="fl pw"><input id="upPass" type="password" autocomplete="new-password" minlength="8" placeholder=" " required><label for="upPass" data-i="pass">كلمة السر</label><button type="button" class="eye" data-eye="upPass" data-i="show" data-ia="aria-label:show_aria">إظهار</button></div>
+        <div class="meter4" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="hint" id="meterTxt" style="margin:7px 0 16px" aria-live="polite"></div>
+        <div class="fl"><input id="upPass2" type="password" autocomplete="new-password" placeholder=" " required><label for="upPass2" data-i="pass2">أعد كتابة كلمة السر</label></div>
+        <label class="chk"><input id="upAgree" type="checkbox"><span data-ih="agree_h"></span></label>
+        <button class="btn red" type="submit" id="btnUp"><span class="bt" data-i="btn_up">افتح الحساب</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
       </form>
 
       <form id="formForgot" novalidate hidden>
-        <p style="margin:0 0 16px;color:var(--mut)">اكتب بريدك وسنرسل إليك رابطًا لاختيار كلمة سر جديدة.</p>
-        <div class="field"><label for="fgEmail">البريد الإلكتروني</label><input id="fgEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" required></div>
-        <button class="btn red" type="submit" id="btnFg">أرسل الرابط</button>
-        <div class="row" style="margin-top:12px"><button type="button" class="linkbtn" id="fgBack">العودة إلى الدخول</button></div>
+        <p style="margin:0 0 16px;color:var(--mut)" data-i="fg_lead">اكتب بريدك وسنرسل إليك رابطًا لاختيار كلمة سر جديدة.</p>
+        <div class="fl"><input id="fgEmail" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="fgEmail" data-i="email">البريد الإلكتروني</label></div>
+        <button class="btn red" type="submit" id="btnFg"><span class="bt" data-i="btn_fg">أرسل الرابط</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        <div class="row" style="margin-top:12px"><button type="button" class="linkbtn" id="fgBack" data-i="fg_back">العودة إلى الدخول</button></div>
       </form>
     </div>
-    <p class="fine">بياناتك محمية. أسماء التلاميذ ونتائجهم لا تغادر حاسوبك أبدًا.</p>
+    <p class="fine" data-i="fine">بياناتك محمية. أسماء التلاميذ ونتائجهم لا تغادر حاسوبك أبدًا.</p>
   </main>
 
   <!-- ===== كلمة سر جديدة ===== -->
-  <main id="reset" hidden>
-    <h1>كلمة سر جديدة</h1>
-    <p class="lead">اختر كلمة سر جديدة لحسابك.</p>
-    <div class="card">
+  <main id="reset" class="pane" hidden>
+    <h1 data-i="rs_title">كلمة سر جديدة</h1>
+    <p class="lead" data-i="rs_lead">اختر كلمة سر جديدة لحسابك.</p>
+    <div class="card glass">
       <div id="msgR" class="msg" role="status" aria-live="polite"></div>
       <form id="formReset" novalidate>
-        <div class="field"><label for="rsPass">كلمة السر الجديدة</label><div class="pw"><input id="rsPass" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><button type="button" data-eye="rsPass" aria-label="إظهار كلمة السر">إظهار</button></div><div class="hint">8 أحرف على الأقل.</div></div>
-        <div class="field"><label for="rsPass2">أعد كتابتها</label><input id="rsPass2" type="password" autocomplete="new-password" dir="ltr" required></div>
-        <button class="btn red" type="submit" id="btnRs">احفظ كلمة السر</button>
+        <div class="fl pw"><input id="rsPass" type="password" autocomplete="new-password" minlength="8" placeholder=" " required><label for="rsPass" data-i="rs_new">كلمة السر الجديدة</label><button type="button" class="eye" data-eye="rsPass" data-i="show" data-ia="aria-label:show_aria">إظهار</button></div>
+        <div class="hint" style="margin:-8px 0 16px" data-i="rs_hint">8 أحرف على الأقل.</div>
+        <div class="fl"><input id="rsPass2" type="password" autocomplete="new-password" placeholder=" " required><label for="rsPass2" data-i="rs_again">أعد كتابتها</label></div>
+        <button class="btn red" type="submit" id="btnRs"><span class="bt" data-i="btn_rs">احفظ كلمة السر</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
       </form>
     </div>
   </main>
 
   <!-- ===== مسجّل ===== -->
   <main id="home" hidden>
-    <h1>حسابي</h1>
-    <p class="lead" id="hLead">أهلًا بك في iCorrected.</p>
-    <div class="card">
-      <div id="msgH" class="msg" role="status" aria-live="polite"></div>
-      <div class="kv"><span>البريد</span><b id="hEmail">—</b></div>
-      <div class="kv"><span>حالة البريد</span><span id="hConf"></span></div>
-      <div class="kv"><span>تاريخ فتح الحساب</span><b id="hSince" style="direction:rtl">—</b></div>
-      <div class="bal" id="hBal"><span class="coin" aria-hidden="true">CC</span><div><small>رصيدك</small><b id="hBalV">—</b></div><span class="hint2"><bdi>1 CC = 1</bdi> درهم<br>الرصيد لا تنتهي صلاحيته</span></div>
-      <div class="soon" aria-label="ميزات قادمة">
-        <div><b>تحميل البرنامج</b><span>قريبًا</span></div>
-      </div>
-      <div style="display:grid;gap:10px;margin-top:22px">
-        <a class="btn red" id="btnAdmin" href="/admin/" hidden style="justify-content:center">فتح لوحة الإدارة</a>
-        <button class="btn ghost" type="button" id="btnChange">تغيير كلمة السر</button>
-        <button class="btn ghost" type="button" id="btnOut">خروج</button>
-      </div>
-    </div>
-
-    <section class="card" id="profCard" aria-labelledby="pfT">
-      <h2 id="pfT">بطاقتي كأستاذ</h2>
-      <p class="lead" style="margin:0" id="pfLead">دقيقة واحدة تكفي. بها نقترح عليك الباقة المناسبة لأقسامك.</p>
-      <div id="msgP" class="msg" role="status" aria-live="polite"></div>
-      <form id="pfForm" novalidate>
-        <fieldset class="fs"><legend>في أي سلك تدرّس؟ <small>(الإعدادي والتأهيلي يمكن معًا)</small></legend><div class="chipbox" id="pfLev"></div></fieldset>
-        <fieldset class="fs"><legend id="pfSubjT">ما المادة التي تدرّسها؟</legend><div class="subs" id="pfSubj"></div></fieldset>
-        <div class="two">
-          <div class="field"><label for="pfSec">كم قسمًا تدرّس؟</label><input id="pfSec" type="number" inputmode="numeric" min="1" max="60" placeholder="مثال: 5" dir="ltr"></div>
-          <div class="field"><label for="pfPup">متوسط التلاميذ في القسم</label><input id="pfPup" type="number" inputmode="numeric" min="5" max="80" value="40" dir="ltr"></div>
+    <div class="dash">
+      <aside class="acct glass" id="acctCard">
+        <div class="av" aria-hidden="true"><span id="hAvT">iC</span><i class="avck"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+        <h1 id="hGreet"></h1>
+        <p class="lead" id="hSub" data-i="hi_sub">حسابك جاهز.</p>
+        <div id="msgH" class="msg" role="status" aria-live="polite"></div>
+        <form class="nmbox" id="nmForm" novalidate hidden>
+          <h2 data-i="nm_t">أضف اسمك</h2><p data-i="nm_lead">يظهر اسمك ونسبك في الموقع وفي البرنامج.</p>
+          <div class="fl"><input id="nmFn" type="text" autocomplete="given-name" maxlength="40" placeholder=" "><label for="nmFn" data-i="fn">الاسم</label></div>
+          <div class="fl"><input id="nmLn" type="text" autocomplete="family-name" maxlength="40" placeholder=" "><label for="nmLn" data-i="ln">النسب</label></div>
+          <button class="btn red" type="submit" id="btnNm"><span class="bt" data-i="nm_save">احفظ الاسم</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </form>
+        <div class="kv"><span data-i="k_email">البريد</span><b class="ltr" id="hEmail">—</b></div>
+        <div class="kv"><span data-i="k_conf">حالة البريد</span><span id="hConf"></span></div>
+        <div class="kv"><span data-i="k_since">تاريخ فتح الحساب</span><b id="hSince">—</b></div>
+        <div class="bal" id="hBal"><span class="coin" aria-hidden="true">CC</span><div><small data-i="bal">رصيدك</small><b id="hBalV">—</b></div><span class="hint2" data-ih="bal_h"></span></div>
+        <div class="soon" data-ia="aria-label:soon_aria"><div><b data-i="dl">تحميل البرنامج</b><span data-i="soon">قريبًا</span></div></div>
+        <div class="acts">
+          <a class="btn red" id="btnAdmin" href="/admin/" hidden><span class="bt" data-i="admin">فتح لوحة الإدارة</span></a>
+          <button class="btn ghost" type="button" id="btnChange"><span class="bt" data-i="chpw">تغيير كلمة السر</span></button>
+          <button class="btn ghost" type="button" id="btnOut"><span class="bt" data-i="out">خروج</span></button>
         </div>
-        <fieldset class="fs"><legend>نوع المؤسسة</legend><div class="chipbox" id="pfSect"></div></fieldset>
-        <fieldset class="fs" id="pfRyWrap" hidden><legend>هل هي «مؤسسة الريادة»؟</legend><div class="chipbox" id="pfRy"></div></fieldset>
-        <div class="field"><label for="pfReg">الجهة</label><select id="pfReg"><option value="">اختر الجهة</option></select></div>
-        <div class="field"><label for="pfProv">المديرية الإقليمية <small>(الإقليم أو العمالة)</small></label><select id="pfProv" disabled><option value="">اختر الجهة أولًا</option></select></div>
-        <div class="field"><label for="pfCom">الجماعة أو المدينة <small>(اختياري)</small></label><select id="pfCom" disabled><option value="">اختر الإقليم أولًا</option></select></div>
-        <div class="field"><label for="pfSchool">اسم المؤسسة <small>(اختياري)</small></label><div class="cbw"><input id="pfSchool" type="text" role="combobox" aria-expanded="false" aria-controls="pfSchoolList" aria-autocomplete="list" autocomplete="off" maxlength="120" placeholder="اضغط لاختيار مؤسستك أو اكتب اسمها"><ul id="pfSchoolList" role="listbox" hidden></ul></div>
-          <div class="hint">القائمة من اللوائح الرسمية لوزارة التربية الوطنية (2026). لا يراه أي أستاذ آخر، ونستعمله لتحسين الخدمة وعروض المؤسسات.</div></div>
-        <button class="btn red" type="submit" id="btnPf">احفظ بطاقتي</button>
-      </form>
-      <div id="pfDone" hidden></div>
-    </section>
+      </aside>
 
-    <section class="card" id="topCard" aria-labelledby="topT">
-      <h2 id="topT">شحن الرصيد</h2>
-      <p class="lead" style="margin:0" id="topLead">اختر باقة، ثم حوّل المبلغ إلى حسابنا البنكي. يُضاف الرصيد بعد التحقق من التحويل.</p>
-      <div id="msgT" class="msg" role="status" aria-live="polite"></div>
-      <div class="pks" id="pks" role="group" aria-label="الباقات"></div>
-      <button class="btn red" type="button" id="btnTop" disabled>اطلب الشحن</button>
-      <div id="howto" hidden></div>
-      <h3 style="margin:26px 0 4px;font-size:17px">طلباتي</h3>
-      <div class="mine" id="mine"><small style="color:var(--mut)">لا طلبات بعد.</small></div>
-    </section>
+      <section class="big glass" id="bigCard">
+        <div class="bigin">
+          <div class="bsec" id="profCard" aria-labelledby="pfT">
+            <h2 id="pfT">بطاقتي كأستاذ</h2>
+            <p class="lead" style="margin:0 0 18px" id="pfLead"></p>
+            <div id="msgP" class="msg" role="status" aria-live="polite"></div>
+            <form id="pfForm" novalidate>
+              <fieldset class="fs"><legend><span data-i="lev_q">في أي سلك تدرّس؟</span> <small data-i="lev_s"></small></legend><div class="chipbox" id="pfLev"></div></fieldset>
+              <fieldset class="fs"><legend id="pfSubjT" data-i="subj_q">ما المادة التي تدرّسها؟</legend><div class="subs" id="pfSubj"></div></fieldset>
+              <div class="two">
+                <div class="field"><label for="pfSec" data-i="sec_q">كم قسمًا تدرّس؟</label><input id="pfSec" type="number" inputmode="numeric" min="1" max="60" data-ia="placeholder:sec_ph"></div>
+                <div class="field"><label for="pfPup" data-i="pup_q">متوسط التلاميذ في القسم</label><input id="pfPup" type="number" inputmode="numeric" min="5" max="80" value="40"></div>
+              </div>
+              <fieldset class="fs"><legend data-i="sect_q">نوع المؤسسة</legend><div class="chipbox" id="pfSect"></div></fieldset>
+              <fieldset class="fs" id="pfRyWrap" hidden><legend data-i="ry_q">هل هي «مؤسسة الريادة»؟</legend><div class="chipbox" id="pfRy"></div></fieldset>
+              <div class="field"><label for="pfReg" data-i="reg">الجهة</label><select id="pfReg"></select></div>
+              <div class="field"><label for="pfProv"><span data-i="prov">المديرية الإقليمية</span> <small data-i="prov_s"></small></label><select id="pfProv" disabled></select></div>
+              <div class="field"><label for="pfCom"><span data-i="com">الجماعة أو المدينة</span> <small data-i="opt"></small></label><select id="pfCom" disabled></select></div>
+              <div class="field"><label for="pfSchool"><span data-i="sch">اسم المؤسسة</span> <small data-i="opt"></small></label><div class="cbw"><input id="pfSchool" type="text" role="combobox" aria-expanded="false" aria-controls="pfSchoolList" aria-autocomplete="list" autocomplete="off" maxlength="120" data-ia="placeholder:sch_ph"><ul id="pfSchoolList" role="listbox" hidden></ul></div>
+                <div class="hint" data-i="sch_hint"></div></div>
+              <button class="btn red" type="submit" id="btnPf"><span class="bt" data-i="pf_save">احفظ بطاقتي</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            </form>
+            <div id="pfDone" hidden></div>
+          </div>
+
+          <div class="bsec" id="topCard" aria-labelledby="topT">
+            <h2 id="topT" data-i="top_t">شحن الرصيد</h2>
+            <p class="lead" style="margin:0 0 6px" id="topLead"></p>
+            <div id="msgT" class="msg" role="status" aria-live="polite"></div>
+            <div class="pks" id="pks" role="group" data-ia="aria-label:pk_aria"></div>
+            <button class="btn red" type="button" id="btnTop" disabled><span class="bt" data-i="btn_top">اطلب الشحن</span><i class="sp"></i></button>
+            <div id="howto" hidden></div>
+            <h3 style="margin:26px 0 4px;font-size:17px" data-i="mine_t">طلباتي</h3>
+            <div class="mine" id="mine"></div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <p id="boot" class="lead" style="text-align:center">جارٍ التحميل…</p>
-  <noscript><p class="lead" style="text-align:center">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript>
+  <p id="boot" class="lead" style="text-align:center" data-i="boot">جارٍ التحميل…</p>
+  <noscript><p class="lead" style="text-align:center">تحتاج هذه الصفحة إلى تفعيل JavaScript. · Cette page nécessite JavaScript. · This page needs JavaScript.</p></noscript>
 </div>
 
 <script src="/config.js"></script>
 <script src="/vendor/supabase.js"></script>
-<script>
-(() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const cfg = window.IC || {};
-  if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_KEY) { $("boot").textContent = "تعذّر تحميل الصفحة. أعد المحاولة لاحقًا."; return; }
-  const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  const ORIGIN = location.origin + "/account/";
-  let justSignedIn = false;   /* صحيح فقط بعد دخول بنموذج الدخول، فيُفتح المدير على لوحته مرة واحدة */
-  const EMAIL_RE =/^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/;
-
-  /* ---------- رسائل الأخطاء للأستاذ ---------- */
-  function human(err) {
-    const m = String((err && (err.message || err.error_description)) || "").toLowerCase(), c = String((err && err.code) || "").toLowerCase(), st = err && err.status;
-    if (!navigator.onLine || m.includes("failed to fetch") || m.includes("network")) return "تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.";
-    if (m.includes("invalid login") || c === "invalid_credentials") return "البريد أو كلمة السر غير صحيحة.";
-    if (m.includes("email not confirmed") || c === "email_not_confirmed") return "لم تؤكد بريدك بعد. افتح رسالة التأكيد التي وصلتك ثم ادخل.";
-    if (st === 429 || m.includes("rate limit") || c.includes("rate_limit")) return "محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.";
-    if (m.includes("weak") || c === "weak_password") return "كلمة السر ضعيفة. استعمل 8 أحرف على الأقل مع حروف وأرقام.";
-    if (m.includes("same password") || c === "same_password") return "اختر كلمة سر مختلفة عن الحالية.";
-    if (m.includes("session") && m.includes("missing")) return "انتهت الجلسة. ادخل من جديد.";
-    return "حدث خطأ. أعد المحاولة بعد قليل.";
-  }
-  function show(el, kind, text) { el.className = "msg on " + kind; el.textContent = text; }
-  function hide(el) { el.className = "msg"; el.textContent = ""; }
-  function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = on ? "لحظة…" : label; }
-  const view = name => { ["guest", "reset", "home"].forEach(k => { $(k).hidden = k !== name; }); $("boot").hidden = true; };
-
-  /* ---------- التبويبات ---------- */
-  function tab(which) {
-    const up = which === "up", fg = which === "fg";
-    $("formIn").hidden = up || fg; $("formUp").hidden = !up; $("formForgot").hidden = !fg;
-    $("tabs").hidden = fg;
-    $("tabIn").setAttribute("aria-selected", String(!up && !fg)); $("tabUp").setAttribute("aria-selected", String(up));
-    $("gTitle").textContent = fg ? "نسيت كلمة السر" : "حسابي";
-    hide($("msg"));
-    ($(up ? "upEmail" : fg ? "fgEmail" : "inEmail")).focus();
-  }
-  $("tabIn").onclick = () => tab("in"); $("tabUp").onclick = () => tab("up");
-  $("toForgot").onclick = () => { $("fgEmail").value = $("inEmail").value; tab("fg"); };
-  $("fgBack").onclick = () => tab("in");
-  document.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const i = $(b.dataset.eye); const t = i.type === "password"; i.type = t ? "text" : "password"; b.textContent = t ? "إخفاء" : "إظهار"; });
-
-  /* ---------- قوة كلمة السر ---------- */
-  $("upPass").addEventListener("input", () => {
-    const v = $("upPass").value; let s = 0;
-    if (v.length >= 8) s++; if (v.length >= 12) s++; if (/[a-z]/.test(v) && /[A-Z\d]/.test(v)) s++; if (/\d/.test(v) && /[^\w\s]|[A-Za-z]/.test(v)) s++;
-    const lv = [["0%", "var(--red)", "8 أحرف على الأقل، والأفضل أن تخلط حروفًا وأرقامًا."], ["25%", "var(--red)", "ضعيفة."], ["50%", "var(--amb)", "مقبولة."], ["75%", "var(--ok)", "جيدة."], ["100%", "var(--ok)", "قوية."]][v ? s : 0];
-    $("meter").style.width = lv[0]; $("meter").style.background = lv[1]; $("meterTxt").textContent = lv[2];
-  });
-
-  /* ---------- دخول ---------- */
-  $("formIn").addEventListener("submit", async e => {
-    e.preventDefault(); hide($("msg"));
-    const email = $("inEmail").value.trim().toLowerCase(), password = $("inPass").value;
-    if (!email || !password) return show($("msg"), "err", "اكتب البريد وكلمة السر.");
-    if (!EMAIL_RE.test(email)) return show($("msg"), "err", "عنوان البريد غير صالح.");
-    busy($("btnIn"), true, "دخول");
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    busy($("btnIn"), false, "دخول");
-    if (error) return show($("msg"), "err", human(error));
-    $("inPass").value = ""; justSignedIn = true;          /* الجلسة تُعرض عبر onAuthStateChange */
-  });
-
-  /* ---------- حساب جديد ---------- */
-  $("formUp").addEventListener("submit", async e => {
-    e.preventDefault(); hide($("msg"));
-    const email = $("upEmail").value.trim().toLowerCase(), p1 = $("upPass").value, p2 = $("upPass2").value;
-    if (!EMAIL_RE.test(email)) return show($("msg"), "err", "عنوان البريد غير صالح.");
-    if (p1.length < 8) return show($("msg"), "err", "كلمة السر قصيرة: 8 أحرف على الأقل.");
-    if (p1 !== p2) return show($("msg"), "err", "كلمتا السر غير متطابقتين.");
-    if (!$("upAgree").checked) return show($("msg"), "err", "وافق على الشروط وسياسة الخصوصية أولًا.");
-    busy($("btnUp"), true, "افتح الحساب");
-    const { error } = await sb.auth.signUp({ email, password: p1, options: { emailRedirectTo: ORIGIN } });
-    busy($("btnUp"), false, "افتح الحساب");
-    if (error) return show($("msg"), "err", human(error));
-    /* رسالة واحدة في كل الحالات، حتى لا يُعرف من الصفحة هل البريد مسجّل من قبل */
-    $("formUp").reset(); $("meter").style.width = "0%";
-    show($("msg"), "ok", "إن كان البريد " + email + " جديدًا فستصلك رسالة تأكيد خلال دقائق، فافتح الرابط فيها. وإن كان مسجّلًا من قبل فادخل أو اطلب استعادة كلمة السر. تفقّد مجلد الرسائل غير المرغوبة أيضًا.");
-  });
-
-  /* ---------- استعادة كلمة السر ---------- */
-  $("formForgot").addEventListener("submit", async e => {
-    e.preventDefault(); hide($("msg"));
-    const email = $("fgEmail").value.trim().toLowerCase();
-    if (!EMAIL_RE.test(email)) return show($("msg"), "err", "عنوان البريد غير صالح.");
-    busy($("btnFg"), true, "أرسل الرابط");
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: ORIGIN });
-    busy($("btnFg"), false, "أرسل الرابط");
-    if (error && (error.status === 429 || !navigator.onLine)) return show($("msg"), "err", human(error));
-    show($("msg"), "ok", "إن كان للبريد حساب فسيصله رابط لاختيار كلمة سر جديدة خلال دقائق.");
-  });
-
-  /* ---------- كلمة سر جديدة ---------- */
-  $("formReset").addEventListener("submit", async e => {
-    e.preventDefault(); hide($("msgR"));
-    const p1 = $("rsPass").value, p2 = $("rsPass2").value;
-    if (p1.length < 8) return show($("msgR"), "err", "كلمة السر قصيرة: 8 أحرف على الأقل.");
-    if (p1 !== p2) return show($("msgR"), "err", "كلمتا السر غير متطابقتين.");
-    busy($("btnRs"), true, "احفظ كلمة السر");
-    const { error } = await sb.auth.updateUser({ password: p1 });
-    busy($("btnRs"), false, "احفظ كلمة السر");
-    if (error) return show($("msgR"), "err", human(error));
-    $("formReset").reset(); await render("تم حفظ كلمة السر الجديدة.");
-  });
-
-  /* ---------- حسابي ---------- */
-  async function render(note) {
-    const { data } = await sb.auth.getSession(), s = data && data.session;
-    if (!s) { view("guest"); tab(location.hash === "#signup" ? "up" : "in"); return; }
-    const u = s.user;
-    $("hEmail").textContent = u.email || "—";
-    $("hSince").textContent = u.created_at ? new Date(u.created_at).toLocaleDateString("ar-MA-u-nu-latn", { year: "numeric", month: "long", day: "numeric" }) : "—";
-    $("hConf").innerHTML = u.email_confirmed_at ? '<span class="badge ok">مؤكَّد</span>' : '<span class="badge warn">غير مؤكَّد</span>';
-    hide($("msgH")); if (note) show($("msgH"), "ok", note);
-    view("home");
-    loadTopup().then(() => { if (location.hash === "#topup") $("topCard").scrollIntoView({ block: "start" }); }).catch(() => {});
-    loadProfile().catch(() => {});
-    /* مدير؟ الجواب من الخادم (دالة is_admin)، وأي فشل يعني «ليس مديرًا» فلا يظهر شيء */
-    $("btnAdmin").hidden = true;
-    try {
-      const r = await sb.rpc("is_admin");
-      if (r.data === true) { $("btnAdmin").hidden = false; if (justSignedIn) { justSignedIn = false; location.replace("/admin/"); } }
-    } catch (_) {}
-    justSignedIn = false;
-  }
-
-  /* ---------- الرصيد والشحن ----------
-     الأستاذ يختار باقة → رمز فريد (IC-XXXXXX) يكتبه في سبب التحويل → يرسل الوصل عبر واتساب → المدير يعتمد في لوحته.
-     الرصيد يُضاف على الخادم وحده (دالة admin_topup_decide)، والصفحة لا تضيف شيئًا. وسيط دفع لاحقًا يستعمل الطلب نفسه. */
-  let pkSel = null, bank = {}, pkList = [];
-  const fmtN = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
-  const ST = { pending: ["warn", "ينتظر التحقق"], approved: ["ok", "أُضيف الرصيد"], rejected: ["bad", "مرفوض"], cancelled: ["mut", "ملغى"] };
-  function copyBtn(txt) { const b = document.createElement("button"); b.type = "button"; b.textContent = "نسخ";
-    b.onclick = async () => { try { await navigator.clipboard.writeText(txt); b.textContent = "نُسخ ✓"; } catch (_) { b.textContent = "انسخه يدويًا"; } setTimeout(() => b.textContent = "نسخ", 1800); }; return b; }
-  function cpRow(label, val) { const d = document.createElement("div"); d.innerHTML = `<small>${label}</small>`; const c = document.createElement("div"); c.className = "cp";
-    const k = document.createElement("code"); k.textContent = val; c.append(k, copyBtn(val)); d.append(c); return d; }
-  async function loadTopup() {
-    const [w, st, mine] = await Promise.all([
-      sb.from("wallets").select("balance").maybeSingle(),
-      sb.from("settings").select("key,value").in("key", ["packages", "bank"]),
-      sb.from("topups").select("id,code,cc,mad,status,payer_note,admin_note,created_at").order("created_at", { ascending: false }).limit(20)]);
-    $("hBalV").textContent = w.data ? fmtN(w.data.balance) + " CC" : "0 CC";
-    (st.data || []).forEach(r => { if (r.key === "bank") bank = r.value || {}; if (r.key === "packages") pkList = (r.value && r.value.list) || []; });
-    const open = !!(bank.rib && bank.holder);
-    $("pks").innerHTML = pkList.map(p => `<button type="button" data-cc="${p.cc}" aria-pressed="${pkSel === p.cc}"><b>${fmtN(p.cc)}</b><small>CC · ${fmtN(p.mad)} درهم</small></button>`).join("");
-    document.querySelectorAll("#pks button").forEach(b => b.onclick = () => { pkSel = +b.dataset.cc; document.querySelectorAll("#pks button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("btnTop").disabled = !open; });
-    if (!open) { $("btnTop").disabled = true; $("topLead").textContent = "الشحن بالتحويل البنكي يُفتح قريبًا. سنخبرك حين يصير متاحًا."; }
-    const rows = mine.data || [];
-    $("mine").innerHTML = rows.length ? "" : '<small style="color:var(--mut)">لا طلبات بعد.</small>';
-    rows.forEach(t => { const d = document.createElement("div"), s2 = ST[t.status] || ST.pending;
-      d.innerHTML = `<span><b>${fmtN(t.cc)} CC</b> · ${fmtN(t.mad)} درهم <small><bdi dir="ltr">${t.code}</bdi> · ${new Date(t.created_at).toLocaleDateString("ar-MA-u-nu-latn")}</small>${t.admin_note && t.status === "rejected" ? `<small>${t.admin_note.replace(/[<>&]/g, "")}</small>` : ""}</span>`;
-      const right = document.createElement("span"); right.style.cssText = "display:flex;gap:6px;align-items:center";
-      right.innerHTML = `<span class="badge ${s2[0]}">${s2[1]}</span>`;
-      if (t.status === "pending") { const v = document.createElement("button"); v.type = "button"; v.className = "linkbtn"; v.textContent = "طريقة الدفع"; v.onclick = () => howto(t); right.prepend(v); }
-      d.append(right); $("mine").append(d); });
-  }
-  function howto(t) {
-    const h = $("howto"); h.hidden = false; h.innerHTML = "";
-    const box = document.createElement("div"); box.className = "howto";
-    box.innerHTML = `<div class="step"><i>1</i><div>حوّل <b>${fmtN(t.mad)} درهم</b> إلى الحساب التالي:</div></div>`;
-    const s1 = box.firstChild.lastChild;
-    s1.append(cpRow("صاحب الحساب", bank.holder), cpRow("رقم الحساب (RIB)", bank.rib));
-    if (bank.bank) s1.append(cpRow("البنك", bank.bank));
-    const s2 = document.createElement("div"); s2.className = "step"; s2.innerHTML = `<i>2</i><div>اكتب هذا الرمز في «سبب التحويل»، ليعرف أنه تحويلك:<div class="code">${t.code}</div></div>`; box.append(s2);
-    const s3 = document.createElement("div"); s3.className = "step"; s3.innerHTML = `<i>3</i><div>أرسل صورة وصل التحويل مع الرمز${bank.whatsapp ? " عبر واتساب إلى:" : "."}</div>`; box.append(s3);
-    if (bank.whatsapp) s3.lastChild.append(cpRow("واتساب", bank.whatsapp));
-    const s4 = document.createElement("div"); s4.className = "step"; s4.innerHTML = `<i>4</i><div><label for="tNote" style="margin:0 0 6px">معلومات التحويل (اختياري)</label><textarea id="tNote" placeholder="مثال: باسم أحمد، يوم 9 دجنبر، من بنك …">${(t.payer_note || "").replace(/[<>&]/g, "")}</textarea>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost" type="button" id="tSave" style="width:auto">حفظ المعلومات</button><button class="linkbtn" type="button" id="tCancel">إلغاء الطلب</button></div>
-      <p class="hint" style="margin:8px 0 0">يُضاف الرصيد عادةً خلال يوم عمل بعد وصول التحويل، ويظهر في البرنامج وحده.</p></div>`; box.append(s4);
-    h.append(box);
-    $("tSave").onclick = async () => { const r = await sb.rpc("topup_note", { p_id: t.id, p_note: $("tNote").value.trim() }); r.error ? show($("msgT"), "err", "تعذّر الحفظ. أعد المحاولة.") : show($("msgT"), "ok", "حُفظت معلومات التحويل."); };
-    $("tCancel").onclick = async () => { const r = await sb.rpc("topup_note", { p_id: t.id, p_note: "", p_cancel: true }); if (r.error) return show($("msgT"), "err", "تعذّر الإلغاء. أعد المحاولة."); h.hidden = true; show($("msgT"), "ok", "أُلغي الطلب."); loadTopup(); };
-    h.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  $("btnTop").onclick = async () => {
-    if (!pkSel) return show($("msgT"), "err", "اختر باقة أولًا.");
-    busy($("btnTop"), true, "اطلب الشحن");
-    const r = await sb.rpc("topup_request", { p_cc: pkSel, p_note: null });
-    busy($("btnTop"), false, "اطلب الشحن");
-    if (r.error) return show($("msgT"), "err", /too many/.test(r.error.message) ? "لديك 3 طلبات تنتظر التحقق. انتظر اعتمادها أو ألغِ أحدها." : /bad package/.test(r.error.message) ? "هذه الباقة لم تعد متاحة. حدّث الصفحة." : "تعذّر إنشاء الطلب. أعد المحاولة.");
-    hide($("msgT")); await loadTopup(); howto(r.data);
-  };
-  $("btnChange").onclick = () => { hide($("msgR")); view("reset"); $("rsPass").focus(); };
-  $("btnOut").onclick = async () => { await sb.auth.signOut(); view("guest"); tab("in"); show($("msg"), "ok", "تم الخروج."); };
-
-  /* ---------- بطاقة الأستاذ ----------
-     المادة والسلك وعدد الأقسام ونوع المؤسسة والموقع (من اللوائح الرسمية) واسم المؤسسة. يحفظها الخادم بدالة profile_save، وبها تُقترح الباقة،
-     ولا تُمنح هدية التسجيل في البرنامج قبل إكمالها. */
-  const SUBJ_P = [["ar", "اللغة العربية"], ["fr", "اللغة الفرنسية"], ["math", "الرياضيات"], ["sci", "النشاط العلمي"], ["hg", "الاجتماعيات"], ["islam", "التربية الإسلامية"],
-    ["art", "التربية الفنية"], ["amz", "اللغة الأمازيغية"], ["en", "اللغة الإنجليزية"]];
-  const SUBJ_S = [["math", "الرياضيات"], ["phys", "الفيزياء والكيمياء"], ["svt", "علوم الحياة والأرض"], ["ar", "اللغة العربية"], ["fr", "اللغة الفرنسية"], ["en", "اللغة الإنجليزية"],
-    ["es", "اللغة الإسبانية"], ["amz", "اللغة الأمازيغية"], ["hg", "الاجتماعيات"], ["islam", "التربية الإسلامية"], ["phil", "الفلسفة"], ["info", "المعلوميات"], ["eco", "الاقتصاد والتدبير"],
-    ["tech", "التربية التكنولوجية"], ["art", "التربية الفنية"], ["other", "مادة أخرى"]];
-  const SUBJ_ALL = [...SUBJ_S, ["sci", "النشاط العلمي"], ["all", "جميع المواد (الابتدائي)"]];
-  const LEV = [["primary", "ابتدائي"], ["college", "إعدادي"], ["lycee", "تأهيلي"]];
-  const SECT = [["public", "عمومية"], ["private", "خاصة"]];
-  const YN = [["yes", "نعم"], ["no", "لا"]];
-  const MODES_USD = { economy: 0.0063, balanced: 0.0209, precision: 0.0329 };     /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
-  const MODE_AR = { economy: "توفير", balanced: "متوازن", precision: "دقة" };
-  const pf = { sub: [], tests: {}, levels: new Set(), sector: "", ryada: "" };
-  const defTests = k => k === "all" ? 6 : 2;                                          /* فروض الدورة الافتراضية لكل مادة */
-  const nFr = n => n === 1 ? "فرض واحد" : n === 2 ? "فرضان" : n + " فروض";                 /* الإعراب الصحيح للعدد */
-  const subjName = k => (SUBJ_ALL.find(x => x[0] === k) || [0, k])[1];
-  const testsOf = p => Object.fromEntries(p.subjects.map(k => { const n = parseInt((p.tests || {})[k], 10); return [k, n >= 1 && n <= 10 ? n : defTests(k)]; }));
-  let geo = null, profile = null, comList = [], schoolRows = [], grantPapers = 5, rates = null;
-  const geoName = (kind, id) => { if (!geo || !id) return ""; for (const r of geo.regions) { if (kind === "r" && r.id === id) return r.ar; for (const p of r.provs) if (kind === "p" && p.id === id) return p.ar; } return ""; };
-
-  function chips(box, list, get, set, multi, onChange) {
-    box.innerHTML = "";
-    list.forEach(([k, t]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = t; b.setAttribute("aria-pressed", String(get(k)));
-      b.onclick = () => { set(k); box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(get(x.dataset.k)))); if (onChange) onChange(); }; box.append(b); });
-  }
-  function drawChips() {
-    chips($("pfLev"), LEV, k => pf.levels.has(k), k => {
-      if (pf.levels.has(k)) pf.levels.delete(k);
-      else { if (k === "primary") pf.levels.clear(); else pf.levels.delete("primary"); pf.levels.add(k); }          /* الابتدائي وحده، والإعدادي والتأهيلي معًا */
-    }, true, () => { drawChips(); drawSubj(); fillSchools(); });
-    chips($("pfSect"), SECT, k => pf.sector === k, k => { pf.sector = k; }, false, () => { $("pfRyWrap").hidden = pf.sector !== "public"; fillSchools(); });
-    chips($("pfRy"), YN, k => pf.ryada === k, k => { pf.ryada = k; }, false);
-    $("pfRyWrap").hidden = pf.sector !== "public";
-    drawSubj();
-  }
-  /* المواد قوائم منسدلة متسلسلة: كلما اختار مادة ظهرت تحتها قائمة جديدة (5 في الابتدائي، 3 في الإعدادي والتأهيلي).
-     «جميع المواد» (الابتدائي، في القائمة الأولى فقط) تنهي السلسلة. */
-  function subjList() {
-    const prim = pf.levels.has("primary"); let l = prim ? SUBJ_P : SUBJ_S;
-    if (!prim && !pf.levels.has("lycee")) l = l.filter(x => x[0] !== "phil" && x[0] !== "eco");
-    return l;
-  }
-  function drawSubj() {
-    const box = $("pfSubj"); box.innerHTML = "";
-    if (!pf.levels.size) { box.innerHTML = '<div class="hint" style="margin:0">اختر السلك أولًا لتظهر المواد.</div>'; return; }
-    const prim = pf.levels.has("primary"), max = prim ? 5 : 3, list = subjList();
-    pf.sub = pf.sub.filter(v => v === "all" ? prim : list.some(x => x[0] === v));
-    const rows = pf.sub.slice(); if (rows[0] !== "all" && rows.length < max) rows.push("");
-    rows.forEach((v, i) => {
-      const row = document.createElement("div"); row.className = "srow";
-      const sel = document.createElement("select"); sel.id = "pfS" + i; sel.setAttribute("aria-label", i ? "مادة أخرى " + (i + 1) : "المادة");
-      const taken = new Set(rows.filter((x, j) => j !== i && x));
-      sel.innerHTML = `<option value="">${i ? "مادة أخرى (اختياري)" : "اختر المادة"}</option>` + (prim && i === 0 ? '<option value="all">جميع المواد</option>' : "")
-        + list.filter(x => !taken.has(x[0])).map(x => `<option value="${x[0]}">${x[1]}</option>`).join("");
-      sel.value = v;
-      sel.onchange = () => {
-        const val = sel.value;
-        if (!val) pf.sub.splice(i, 1); else if (val === "all") pf.sub = ["all"]; else pf.sub[i] = val;
-        drawSubj();
-      };
-      row.append(sel);
-      if (v) {                                                    /* عدد فروض هذه المادة في الدورة */
-        const n = pf.tests[v] >= 1 ? pf.tests[v] : defTests(v); pf.tests[v] = n;
-        const w = document.createElement("span"); w.className = "tn";
-        w.innerHTML = `<input id="pfT${i}" type="number" inputmode="numeric" min="1" max="10" value="${n}" dir="ltr" aria-label="عدد فروض ${subjName(v)} في الدورة"><em>${n === 1 ? "فرض" : "فروض"}</em>`;
-        const inp = w.firstChild; inp.oninput = () => { const x = parseInt(inp.value, 10); if (x >= 1 && x <= 10) pf.tests[v] = x; w.lastChild.textContent = pf.tests[v] === 1 ? "فرض" : "فروض"; };
-        inp.onblur = () => { inp.value = pf.tests[v]; };
-        row.append(w);
-      }
-      box.append(row);
-    });
-    const h = document.createElement("div"); h.className = "hint"; h.style.margin = "0";
-    h.textContent = pf.sub[0] === "all" ? "اكتب مجموع فروض الدورة في كل المواد معًا." : "اكتب بجانب كل مادة عدد فروضها في الدورة الواحدة.";
-    box.append(h);
-  }
-  async function loadGeo() {
-    if (geo) return geo;
-    const r = await fetch("/data/geo.json"); geo = await r.json();
-    $("pfReg").innerHTML = '<option value="">اختر الجهة</option>' + geo.regions.map(g => `<option value="${g.id}">${g.ar}</option>`).join("");
-    return geo;
-  }
-  function onRegion(keep) {
-    const g = geo && geo.regions.find(x => x.id === $("pfReg").value);
-    $("pfProv").disabled = !g; $("pfProv").innerHTML = g ? '<option value="">اختر المديرية الإقليمية</option>' + g.provs.map(p => `<option value="${p.id}">${p.ar} · ${p.fr}</option>`).join("") : '<option value="">اختر الجهة أولًا</option>';
-    if (!keep) onProv();
-  }
-  async function onProv(keepCom) {
-    const id = $("pfProv").value; comList = []; schoolRows = [];
-    $("pfCom").disabled = !id; $("pfCom").innerHTML = id ? '<option value="">جارٍ التحميل…</option>' : '<option value="">اختر الإقليم أولًا</option>'; $("pfSchoolList").innerHTML = "";
-    if (!id) return;
-    try { const j = await (await fetch("/data/s/" + id + ".json")).json(); if ($("pfProv").value !== id) return; comList = j.c; schoolRows = j.s; } catch (_) { comList = []; schoolRows = []; }
-    $("pfCom").innerHTML = '<option value="">كل الجماعات</option>' + comList.map((c, i) => `<option value="${i}">${c}</option>`).join("");
-    if (keepCom) { const i = comList.indexOf(keepCom); if (i >= 0) $("pfCom").value = String(i); }
-    fillSchools();
-  }
-  /* اقتراح المؤسسات: قائمة تظهر تحت الخانة (لا في شريط لوحة المفاتيح)، تُصفّى بالجماعة ونوع المؤسسة والسلك وبما يكتبه الأستاذ */
-  const norm = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g, "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim();
-  let scAct = -1, scRows = [];
-  function schoolRowsNow() {
-    const ci = $("pfCom").value, q = norm($("pfSchool").value);
-    const types = pf.sector === "private" ? ["v"] : pf.sector === "public" ? [...new Set([...pf.levels].map(l => ({ primary: "p", college: "c", lycee: "q" })[l]))] : [];
-    const want = types.length ? types : (pf.sector === "private" ? ["v"] : ["p", "c", "q"]);
-    return schoolRows.filter(r => want.includes(r[3]) && (ci === "" || String(r[2]) === ci) && (!q || norm(r[0]).includes(q) || norm(r[1]).includes(q)));
-  }
-  function drawSchools() {
-    const ul = $("pfSchoolList"), inp = $("pfSchool"); if (document.activeElement !== inp) return;
-    const all = schoolRowsNow(); scRows = all.slice(0, 40); scAct = -1;
-    const note = !$("pfProv").value ? "اختر المديرية الإقليمية أولًا لتظهر مؤسساتها، أو اكتب الاسم." : !all.length ? (inp.value.trim() ? "لا نتيجة. اكتب اسم مؤسستك كما هو وسيُحفظ." : "لا مؤسسات في هذه الجماعة بهذا النوع. اكتب الاسم.") : "";
-    ul.innerHTML = (note ? `<li class="note" aria-disabled="true">${note}</li>` : "") + scRows.map((r, i) => `<li role="option" id="sc${i}" data-i="${i}"><b>${r[0].replace(/[<&]/g, "")}</b>${r[1] ? `<small dir="ltr">${r[1].replace(/[<&]/g, "")}</small>` : ""}</li>`).join("")
-      + (all.length > 40 ? `<li class="note" aria-disabled="true">و ${all.length - 40} أخرى. اكتب جزءًا من الاسم لتصفية القائمة.</li>` : "");
-    ul.hidden = false; inp.setAttribute("aria-expanded", "true");
-  }
-  function closeSchools() { $("pfSchoolList").hidden = true; $("pfSchool").setAttribute("aria-expanded", "false"); }
-  function pickSchool(i) { const r = scRows[i]; if (!r) return; $("pfSchool").value = r[0]; closeSchools(); }
-  function fillSchools() { if (!$("pfSchoolList").hidden) drawSchools(); }
-  (() => {
-    const inp = $("pfSchool"), ul = $("pfSchoolList");
-    inp.addEventListener("focus", () => { drawSchools(); setTimeout(() => { try { inp.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) {} }, 280); });   /* فوق لوحة المفاتيح */
-    inp.addEventListener("input", drawSchools);
-    inp.addEventListener("blur", () => setTimeout(closeSchools, 160));
-    inp.addEventListener("keydown", e => {
-      const n = scRows.length; if (ul.hidden && (e.key === "ArrowDown")) drawSchools();
-      if (e.key === "ArrowDown" && n) { e.preventDefault(); scAct = (scAct + 1) % n; }
-      else if (e.key === "ArrowUp" && n) { e.preventDefault(); scAct = (scAct - 1 + n) % n; }
-      else if (e.key === "Enter" && scAct >= 0) { e.preventDefault(); pickSchool(scAct); return; }
-      else if (e.key === "Escape") { closeSchools(); return; } else return;
-      ul.querySelectorAll("li[role=option]").forEach((li, i) => li.setAttribute("aria-selected", String(i === scAct)));
-      const a = $("sc" + scAct); if (a) { inp.setAttribute("aria-activedescendant", a.id); a.scrollIntoView({ block: "nearest" }); }
-    });
-    ul.addEventListener("pointerdown", e => { const li = e.target.closest("li[role=option]"); if (li) { e.preventDefault(); pickSchool(+li.dataset.i); } });
-  })();
-  $("pfReg").onchange = () => onRegion(false); $("pfProv").onchange = () => onProv(); $("pfCom").onchange = fillSchools;
-
-  function reco(p) {
-    if (!rates) return "";
-    const tests = testsOf(p), T = Object.values(tests).reduce((a, b) => a + b, 0), papers = p.sections * p.pupils * T;
-    const det = p.subjects.length > 1 ? " (" + p.subjects.map(k => subjName(k) + " " + tests[k]).join(" + ") + ")" : "";
-    const price = m => MODES_USD[m] * rates[m];
-    const tot = m => Math.round(papers * price(m));
-    const eco = papers * price("economy");
-    const pk = (pkList.length ? pkList.slice().sort((a, b) => a.cc - b.cc) : []);
-    const fit = pk.find(x => x.cc >= eco) || pk[pk.length - 1];
-    return `<div class="reco"><b>الباقة المناسبة لك</b><p>${p.sections} ${p.sections === 1 ? "قسم" : "أقسام"} × ${p.pupils} تلميذًا × ${nFr(T)}${det} في الدورة = <b>${fmtN(papers)} ورقة</b> تقريبًا.</p>
-      <div class="rr"><span>توفير<b>≈ ${fmtN(tot("economy"))} درهم</b></span><span>متوازن<b>≈ ${fmtN(tot("balanced"))} درهم</b></span><span>دقة<b>≈ ${fmtN(tot("precision"))} درهم</b></span></div>
-      ${fit ? `<p>لدورة كاملة في «توفير» تكفيك باقة <b>${fmtN(fit.mad)} درهم</b> (${fmtN(fit.cc)} CC).</p><button class="btn ghost" type="button" id="pfPick" data-cc="${fit.cc}">اختر هذه الباقة</button>` : ""}</div>`;
-  }
-  function summary(p) {
-    const tt = testsOf(p), sj = p.subjects.map(k => subjName(k) + " (" + nFr(tt[k]) + ")").join("، "), lv = p.levels.map(k => (LEV.find(x => x[0] === k) || [0, k])[1]).join("، ");
-    const where = [geoName("r", p.region), geoName("p", p.province), p.commune].filter(Boolean).join(" · ");
-    const kv = (a, b) => `<div class="kv"><span>${a}</span><b style="direction:rtl">${b}</b></div>`;
-    return kv("المادة", sj) + kv("السلك", lv) + kv("الأقسام", `${p.sections} × ${p.pupils} تلميذًا`) + kv("المؤسسة", (p.sector === "public" ? "عمومية" + (p.ryada ? " · ريادة" : "") : "خاصة") + (p.school ? " · " + p.school.replace(/[<>&]/g, "") : "")) + (where ? kv("الموقع", where) : "");
-  }
-  function showDone() {
-    $("pfForm").hidden = true; $("pfDone").hidden = false; $("pfT").textContent = "بطاقتي كأستاذ"; $("pfLead").textContent = "شكرًا. هذه بطاقتك، ويمكنك تعديلها متى شئت.";
-    $("pfDone").innerHTML = summary(profile) + reco(profile) + '<div style="margin-top:14px"><button class="btn ghost" type="button" id="pfEdit">عدّل بطاقتي</button></div>';
-    if ($("pfPick")) $("pfPick").onclick = () => { pkSel = +$("pfPick").dataset.cc; loadTopup().then(() => { $("topCard").scrollIntoView({ behavior: "smooth", block: "start" }); $("btnTop").disabled = !(bank.rib && bank.holder); }).catch(() => {}); };
-    $("pfEdit").onclick = () => editProfile();
-  }
-  async function editProfile() {
-    $("pfDone").hidden = true; $("pfForm").hidden = false; await loadGeo().catch(() => {});
-    const p = profile;
-    if (p) { pf.sub = p.subjects.slice(); pf.tests = Object.assign({}, testsOf(p)); pf.levels = new Set(p.levels); pf.sector = p.sector; pf.ryada = p.sector === "public" ? (p.ryada ? "yes" : "no") : "";
-      $("pfSec").value = p.sections; $("pfPup").value = p.pupils; $("pfSchool").value = p.school || ""; drawChips();
-      if (p.region) { $("pfReg").value = p.region; onRegion(true); $("pfProv").value = p.province || ""; await onProv(p.commune); } }
-    else drawChips();
-  }
-  async function loadProfile() {
-    const [pr, st, pub] = await Promise.all([sb.rpc("profile_get"), sb.from("settings").select("key,value").in("key", ["cc", "packages"]), sb.rpc("public_pricing")]);
-    profile = pr.data || null; grantPapers = (pub.data && +pub.data.grant_papers) || 5;
-    (st.data || []).forEach(r => { if (r.key === "packages") pkList = (r.value && r.value.list) || pkList; if (r.key === "cc") { const c = r.value || {}, b = +c.cc_per_usd || 0, m = c.modes || {}; rates = b ? { economy: +m.economy || b, balanced: +m.balanced || b, precision: +m.precision || b } : null; } });
-    await loadGeo().catch(() => {});
-    if (profile) return showDone();
-    $("pfT").textContent = "أكمل بطاقتك واحصل على أوراقك المجانية"; $("pfLead").textContent = "دقيقة واحدة. بعدها تُضاف إلى حسابك " + grantPapers + " أوراق مجانية تجرّب بها التصحيح، ونقترح عليك الباقة المناسبة لأقسامك.";
-    $("pfForm").hidden = false; $("pfDone").hidden = true; drawChips();
-  }
-  $("pfForm").addEventListener("change", () => hide($("msgP")));       /* الرسالة القديمة لا تبقى بعد أن يصحح الأستاذ */
-  $("pfForm").addEventListener("submit", async e => {
-    e.preventDefault(); hide($("msgP"));
-    const sec = parseInt($("pfSec").value, 10), pup = parseInt($("pfPup").value, 10) || 40;
-    if (!pf.sub.length) return show($("msgP"), "err", "اختر المادة التي تدرّسها.");
-    if (!pf.levels.size) return show($("msgP"), "err", "اختر السلك الذي تدرّس فيه.");
-    if (!(sec >= 1 && sec <= 60)) return show($("msgP"), "err", "اكتب عدد أقسامك (من 1 إلى 60).");
-    if (!pf.sector) return show($("msgP"), "err", "اختر نوع المؤسسة: عمومية أو خاصة.");
-    if (pf.sector === "public" && !pf.ryada) return show($("msgP"), "err", "أجب عن سؤال «مؤسسة الريادة».");
-    if (!$("pfReg").value || !$("pfProv").value) return show($("msgP"), "err", "اختر الجهة والمديرية الإقليمية.");
-    const com = $("pfCom").value === "" ? null : comList[+$("pfCom").value] || null;
-    busy($("btnPf"), true, "احفظ بطاقتي");
-    const r = await sb.rpc("profile_save", { p_subjects: pf.sub.slice(), p_tests: Object.fromEntries(pf.sub.map(k => [k, pf.tests[k] >= 1 ? pf.tests[k] : defTests(k)])), p_levels: [...pf.levels], p_sections: sec, p_pupils: pup, p_sector: pf.sector,
-      p_ryada: pf.sector === "public" ? pf.ryada === "yes" : null, p_region: $("pfReg").value, p_province: $("pfProv").value, p_commune: com, p_school: $("pfSchool").value.trim() || null });
-    busy($("btnPf"), false, "احفظ بطاقتي");
-    if (r.error) return show($("msgP"), "err", /Could not find the function|does not exist/.test(r.error.message) ? "الخدمة قيد الإعداد. أعد المحاولة بعد قليل." : "تعذّر الحفظ. تحقق من البيانات وأعد المحاولة.");
-    profile = r.data; showDone(); show($("msgP"), "ok", "حُفظت بطاقتك. إن كنت ستفتح البرنامج، فستصلك أوراقك المجانية عند أول دخول.");
-    $("profCard").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-
-  /* ---------- حالة الجلسة ---------- */
-  let recovering = false;
-  sb.auth.onAuthStateChange((event, session) => {
-    if (event === "PASSWORD_RECOVERY") { recovering = true; view("reset"); $("rsPass").focus(); return; }
-    if (event === "SIGNED_IN" && session && !recovering) {
-      const fresh = /type=(signup|email|invite)/.test(location.hash);   /* الدخول عبر رابط التأكيد */
-      setTimeout(() => render(fresh ? "تم تأكيد بريدك. أهلًا بك!" : ""), 0);
-      if (location.hash) history.replaceState(null, "", location.pathname);
-    }
-    if (event === "SIGNED_OUT") { recovering = false; }
-  });
-  /* خطأ في رابط التأكيد أو الاستعادة (انتهت صلاحيته) */
-  const hp = new URLSearchParams(location.hash.slice(1));
-  if (hp.get("error_description")) { history.replaceState(null, "", location.pathname); view("guest"); tab("in"); show($("msg"), "err", "الرابط غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا."); }
-  else if (!/access_token|type=/.test(location.hash)) render("");
-  setTimeout(() => { if (!$("boot").hidden) render(""); }, 4000);      /* احتياط: إن لم تصل حالة الجلسة نعرض الصفحة */
-})();
-</script>
+<script src="/account/lang.js"></script>
+<script src="/account/app.js"></script>
 </body>
 </html>
