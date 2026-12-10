@@ -424,7 +424,7 @@ function profCard(){var P=S.pstat;if(!P)return '';
   return '<div class="card"><div class="ch"><b>من هم أساتذتك؟</b><small>من بطاقات الأساتذة، أرقام مجمّعة بلا بريد</small></div>'
    +'<div class="k4"><div class="k"><small>بطاقات مكتملة</small><span class="v num">'+fmt(P.total)+'</span><span class="d">'+fmt(P.without)+' مؤكَّدون بلا بطاقة</span></div>'
    +'<div class="k"><small>مجموع الأقسام</small><span class="v num">'+fmt(P.sections)+'</span></div>'
-   +'<div class="k"><small>أوراق الدورة المتوقعة</small><span class="v num">'+fmt(P.papers_term)+'</span><span class="d">أقسام × تلاميذ × فرضان</span></div>'
+   +'<div class="k"><small>أوراق الدورة المتوقعة</small><span class="v num">'+fmt(P.papers_term)+'</span><span class="d">أقسام × تلاميذ × فروض المواد</span></div>'
    +'<div class="k"><small>عمومية / خاصة</small><span class="v num">'+fmt(sec.public||0)+' / '+fmt(sec.private||0)+'</span><span class="d">'+fmt(P.ryada)+' منها مؤسسة ريادة من '+fmt(P.public)+'</span></div></div>'
    +'<div class="pgrid">'+bars('المواد',P.subjects||{},function(k){return SUBJL[k]||k})+bars('الأسلاك',P.levels||{},function(k){return LEVL[k]||k})+bars('الجهات',reg,function(k){return k})+'</div></div>'}
 function drawTeachers(){var F=S.tf,q=S.q.trim().toLowerCase(),now=Date.now(),T=S.teachers.map(function(t){var u=S.usage[(t.email||'').toLowerCase()]||{};return {email:t.email,joined:t.created_at,last:t.last_sign_in_at,conf:t.confirmed,bal:+t.balance,cc:+u.cc||0,calls:+u.calls||0,free:+u.free||0}});
@@ -463,7 +463,7 @@ async function openT(email){
      +'<div style="margin-top:12px"><b>الصرف اليومي</b> <small style="color:var(--mut)">CC، آخر 30 يومًا</small><div class="spark"><svg viewBox="0 0 400 70" preserveAspectRatio="none" role="img" aria-label="الصرف اليومي آخر 30 يومًا"><path d="M'+path+' L400 70 L0 70Z" fill="color-mix(in srgb,var(--s2) 14%,transparent)"/><path d="M'+path+'" fill="none" stroke="var(--s2)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></div>'
      +'<div style="margin-top:12px"><b>حركاته</b><div class="feed">'+(L.length?feed(L):'<small style="color:var(--mut)">لا حركات.</small>')+'</div></div>';
     rpc('admin_teacher_profile',{p_email:t.email}).then(async function(pr){await geoLoad();var h=pr?'<div style="margin-top:12px"><b>بطاقته</b><div class="hl" style="margin-top:6px">'
-        +'<div><span>المادة</span><b style="font-family:var(--body)">'+esc((pr.subjects||[]).map(function(k){return SUBJL[k]||k}).join('، '))+'</b></div>'
+        +'<div><span>المادة</span><b style="font-family:var(--body)">'+esc((pr.subjects||[]).map(function(k){var n=pr.tests&&pr.tests[k];return (SUBJL[k]||k)+(n?' ('+(n===1?'فرض واحد':n===2?'فرضان':n+' فروض')+')':'')}).join('، '))+'</b></div>'
         +'<div><span>السلك</span><b style="font-family:var(--body)">'+esc((pr.levels||[]).map(function(k){return LEVL[k]||k}).join('، '))+'</b></div>'
         +'<div><span>الأقسام</span><b>'+fmt(pr.sections)+' × '+fmt(pr.pupils)+'</b></div>'
         +'<div><span>المؤسسة</span><b style="font-family:var(--body)">'+(pr.sector==='public'?'عمومية'+(pr.ryada?' · ريادة':''):'خاصة')+(pr.school?' · '+esc(pr.school):'')+'</b></div>'

@@ -100,6 +100,9 @@ input[aria-invalid="true"]{border-color:var(--red)}
 .chipbox button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:400 15px var(--f-body);color:var(--ink);cursor:pointer;min-height:42px}
 .chipbox button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .subs{display:flex;flex-direction:column;gap:10px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:center}.srow select:only-child{grid-column:1/-1}
+.tn{position:relative;display:block}.srow .tn input[type=number]{padding:0 14px 0 58px;text-align:right}
+.tn em{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:500 13px var(--f-body);font-style:normal;color:var(--mut);pointer-events:none}
 .cbw{position:relative}
 #pfSchoolList{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:30;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 18px 30px -14px rgba(40,28,18,.45);max-height:240px;overflow:auto;overscroll-behavior:contain}
 #pfSchoolList li{padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15.5px;line-height:1.5}
@@ -431,8 +434,11 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
   const YN = [["yes", "نعم"], ["no", "لا"]];
   const MODES_USD = { economy: 0.0063, balanced: 0.0209, precision: 0.0329 };     /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
   const MODE_AR = { economy: "توفير", balanced: "متوازن", precision: "دقة" };
-  const TERM_TESTS = 2;                                                           /* فرضان في الدورة */
-  const pf = { sub: [], levels: new Set(), sector: "", ryada: "" };
+  const pf = { sub: [], tests: {}, levels: new Set(), sector: "", ryada: "" };
+  const defTests = k => k === "all" ? 6 : 2;                                          /* فروض الدورة الافتراضية لكل مادة */
+  const nFr = n => n === 1 ? "فرض واحد" : n === 2 ? "فرضان" : n + " فروض";                 /* الإعراب الصحيح للعدد */
+  const subjName = k => (SUBJ_ALL.find(x => x[0] === k) || [0, k])[1];
+  const testsOf = p => Object.fromEntries(p.subjects.map(k => { const n = parseInt((p.tests || {})[k], 10); return [k, n >= 1 && n <= 10 ? n : defTests(k)]; }));
   let geo = null, profile = null, comList = [], schoolRows = [], grantPapers = 5, rates = null;
   const geoName = (kind, id) => { if (!geo || !id) return ""; for (const r of geo.regions) { if (kind === "r" && r.id === id) return r.ar; for (const p of r.provs) if (kind === "p" && p.id === id) return p.ar; } return ""; };
 
@@ -465,6 +471,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
     pf.sub = pf.sub.filter(v => v === "all" ? prim : list.some(x => x[0] === v));
     const rows = pf.sub.slice(); if (rows[0] !== "all" && rows.length < max) rows.push("");
     rows.forEach((v, i) => {
+      const row = document.createElement("div"); row.className = "srow";
       const sel = document.createElement("select"); sel.id = "pfS" + i; sel.setAttribute("aria-label", i ? "مادة أخرى " + (i + 1) : "المادة");
       const taken = new Set(rows.filter((x, j) => j !== i && x));
       sel.innerHTML = `<option value="">${i ? "مادة أخرى (اختياري)" : "اختر المادة"}</option>` + (prim && i === 0 ? '<option value="all">جميع المواد</option>' : "")
@@ -475,8 +482,20 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
         if (!val) pf.sub.splice(i, 1); else if (val === "all") pf.sub = ["all"]; else pf.sub[i] = val;
         drawSubj();
       };
-      box.append(sel);
+      row.append(sel);
+      if (v) {                                                    /* عدد فروض هذه المادة في الدورة */
+        const n = pf.tests[v] >= 1 ? pf.tests[v] : defTests(v); pf.tests[v] = n;
+        const w = document.createElement("span"); w.className = "tn";
+        w.innerHTML = `<input id="pfT${i}" type="number" inputmode="numeric" min="1" max="10" value="${n}" dir="ltr" aria-label="عدد فروض ${subjName(v)} في الدورة"><em>${n === 1 ? "فرض" : "فروض"}</em>`;
+        const inp = w.firstChild; inp.oninput = () => { const x = parseInt(inp.value, 10); if (x >= 1 && x <= 10) pf.tests[v] = x; w.lastChild.textContent = pf.tests[v] === 1 ? "فرض" : "فروض"; };
+        inp.onblur = () => { inp.value = pf.tests[v]; };
+        row.append(w);
+      }
+      box.append(row);
     });
+    const h = document.createElement("div"); h.className = "hint"; h.style.margin = "0";
+    h.textContent = pf.sub[0] === "all" ? "اكتب مجموع فروض الدورة في كل المواد معًا." : "اكتب بجانب كل مادة عدد فروضها في الدورة الواحدة.";
+    box.append(h);
   }
   async function loadGeo() {
     if (geo) return geo;
@@ -538,18 +557,19 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
 
   function reco(p) {
     if (!rates) return "";
-    const papers = p.sections * p.pupils * TERM_TESTS;
+    const tests = testsOf(p), T = Object.values(tests).reduce((a, b) => a + b, 0), papers = p.sections * p.pupils * T;
+    const det = p.subjects.length > 1 ? " (" + p.subjects.map(k => subjName(k) + " " + tests[k]).join(" + ") + ")" : "";
     const price = m => MODES_USD[m] * rates[m];
     const tot = m => Math.round(papers * price(m));
     const eco = papers * price("economy");
     const pk = (pkList.length ? pkList.slice().sort((a, b) => a.cc - b.cc) : []);
     const fit = pk.find(x => x.cc >= eco) || pk[pk.length - 1];
-    return `<div class="reco"><b>الباقة المناسبة لك</b><p>${p.sections} ${p.sections === 1 ? "قسم" : "أقسام"} × ${p.pupils} تلميذًا × فرضان في الدورة = <b>${fmtN(papers)} ورقة</b> تقريبًا.</p>
+    return `<div class="reco"><b>الباقة المناسبة لك</b><p>${p.sections} ${p.sections === 1 ? "قسم" : "أقسام"} × ${p.pupils} تلميذًا × ${nFr(T)}${det} في الدورة = <b>${fmtN(papers)} ورقة</b> تقريبًا.</p>
       <div class="rr"><span>توفير<b>≈ ${fmtN(tot("economy"))} درهم</b></span><span>متوازن<b>≈ ${fmtN(tot("balanced"))} درهم</b></span><span>دقة<b>≈ ${fmtN(tot("precision"))} درهم</b></span></div>
       ${fit ? `<p>لدورة كاملة في «توفير» تكفيك باقة <b>${fmtN(fit.mad)} درهم</b> (${fmtN(fit.cc)} CC).</p><button class="btn ghost" type="button" id="pfPick" data-cc="${fit.cc}">اختر هذه الباقة</button>` : ""}</div>`;
   }
   function summary(p) {
-    const sj = p.subjects.map(k => (SUBJ_ALL.find(x => x[0] === k) || [0, k])[1]).join("، "), lv = p.levels.map(k => (LEV.find(x => x[0] === k) || [0, k])[1]).join("، ");
+    const tt = testsOf(p), sj = p.subjects.map(k => subjName(k) + " (" + nFr(tt[k]) + ")").join("، "), lv = p.levels.map(k => (LEV.find(x => x[0] === k) || [0, k])[1]).join("، ");
     const where = [geoName("r", p.region), geoName("p", p.province), p.commune].filter(Boolean).join(" · ");
     const kv = (a, b) => `<div class="kv"><span>${a}</span><b style="direction:rtl">${b}</b></div>`;
     return kv("المادة", sj) + kv("السلك", lv) + kv("الأقسام", `${p.sections} × ${p.pupils} تلميذًا`) + kv("المؤسسة", (p.sector === "public" ? "عمومية" + (p.ryada ? " · ريادة" : "") : "خاصة") + (p.school ? " · " + p.school.replace(/[<>&]/g, "") : "")) + (where ? kv("الموقع", where) : "");
@@ -563,7 +583,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
   async function editProfile() {
     $("pfDone").hidden = true; $("pfForm").hidden = false; await loadGeo().catch(() => {});
     const p = profile;
-    if (p) { pf.sub = p.subjects.slice(); pf.levels = new Set(p.levels); pf.sector = p.sector; pf.ryada = p.sector === "public" ? (p.ryada ? "yes" : "no") : "";
+    if (p) { pf.sub = p.subjects.slice(); pf.tests = Object.assign({}, testsOf(p)); pf.levels = new Set(p.levels); pf.sector = p.sector; pf.ryada = p.sector === "public" ? (p.ryada ? "yes" : "no") : "";
       $("pfSec").value = p.sections; $("pfPup").value = p.pupils; $("pfSchool").value = p.school || ""; drawChips();
       if (p.region) { $("pfReg").value = p.region; onRegion(true); $("pfProv").value = p.province || ""; await onProv(p.commune); } }
     else drawChips();
@@ -589,7 +609,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
     if (!$("pfReg").value || !$("pfProv").value) return show($("msgP"), "err", "اختر الجهة والمديرية الإقليمية.");
     const com = $("pfCom").value === "" ? null : comList[+$("pfCom").value] || null;
     busy($("btnPf"), true, "احفظ بطاقتي");
-    const r = await sb.rpc("profile_save", { p_subjects: pf.sub.slice(), p_levels: [...pf.levels], p_sections: sec, p_pupils: pup, p_sector: pf.sector,
+    const r = await sb.rpc("profile_save", { p_subjects: pf.sub.slice(), p_tests: Object.fromEntries(pf.sub.map(k => [k, pf.tests[k] >= 1 ? pf.tests[k] : defTests(k)])), p_levels: [...pf.levels], p_sections: sec, p_pupils: pup, p_sector: pf.sector,
       p_ryada: pf.sector === "public" ? pf.ryada === "yes" : null, p_region: $("pfReg").value, p_province: $("pfProv").value, p_commune: com, p_school: $("pfSchool").value.trim() || null });
     busy($("btnPf"), false, "احفظ بطاقتي");
     if (r.error) return show($("msgP"), "err", /Could not find the function|does not exist/.test(r.error.message) ? "الخدمة قيد الإعداد. أعد المحاولة بعد قليل." : "تعذّر الحفظ. تحقق من البيانات وأعد المحاولة.");
