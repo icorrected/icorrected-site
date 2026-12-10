@@ -154,6 +154,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 @media (max-width:700px){.wf .r{grid-template-columns:minmax(0,1fr) 90px}.wf .tr{grid-column:1/-1;order:3}}
 
 /* profit per 1000 papers */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}.pgrid>div>b{display:block;margin-bottom:4px}.pgrid .top5 div{grid-template-columns:minmax(0,1fr) 70px 36px}
 .mtab{min-width:640px}.mtab td,.mtab th{text-align:start}
 .p1k{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.p1v{display:flex;flex-direction:column;gap:2px}.p1v .v{font:700 34px/1.2 var(--num)}.p1v .v span{font-size:15px;color:var(--mut);font-weight:500}.p1v small{color:var(--mut);font-size:12.5px}
 .p1m{display:flex;gap:10px;margin-inline-start:auto;flex-wrap:wrap}.p1m span{display:flex;flex-direction:column;background:var(--card2);border-radius:14px;padding:8px 14px;min-width:96px}.p1m small{color:var(--mut);font-size:12px}.p1m b{font-size:15px}
@@ -410,13 +411,27 @@ async function topupsPage(){loading('طلبات الشحن');var L;try{L=await r
   document.querySelectorAll('[data-no]').forEach(function(b){b.onclick=function(){decide(+b.dataset.no,false)}});
   bindCommon()}
 /* ---------- الأساتذة ---------- */
-async function teachersPage(){loading('الأساتذة');try{var r=await Promise.all([rpc('admin_teachers'),rpc('admin_teachers_usage',{p_days:30})]);S.teachers=r[0];S.usage={};r[1].forEach(function(u){S.usage[(u.email||'').toLowerCase()]=u})}catch(e){return fail('الأساتذة',e)}
+async function teachersPage(){loading('الأساتذة');try{var r=await Promise.all([rpc('admin_teachers'),rpc('admin_teachers_usage',{p_days:30}),rpc('admin_profile_stats').catch(function(e){return {missing:/009_profile|Could not find|PGRST202/.test(e.message)||/sql\/003/.test(e.message)}}),geoLoad()]);S.teachers=r[0];S.usage={};r[1].forEach(function(u){S.usage[(u.email||'').toLowerCase()]=u});S.pstat=r[2]}catch(e){return fail('الأساتذة',e)}
   drawTeachers()}
+var SUBJL={math:'الرياضيات',phys:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',ar:'اللغة العربية',fr:'اللغة الفرنسية',en:'اللغة الإنجليزية',es:'الإسبانية',hg:'الاجتماعيات',islam:'التربية الإسلامية',phil:'الفلسفة',info:'المعلوميات',eco:'الاقتصاد والتدبير',tech:'التربية التكنولوجية',art:'التربية الفنية',all:'جميع المواد (ابتدائي)',other:'مادة أخرى'},LEVL={primary:'ابتدائي',college:'إعدادي',lycee:'تأهيلي'};
+async function geoLoad(){if(S.geo)return S.geo;try{S.geo=await (await fetch('/data/geo.json')).json()}catch(e){S.geo={regions:[]}}return S.geo}
+function geoAr(kind,id){var g=S.geo||{regions:[]};for(var i=0;i<g.regions.length;i++){var r=g.regions[i];if(kind==='r'&&r.id===id)return r.ar;for(var j=0;j<r.provs.length;j++)if(kind==='p'&&r.provs[j].id===id)return r.provs[j].ar}return id||''}
+function bars(title,obj,lab,total){var a=Object.keys(obj).map(function(k){return [lab(k),+obj[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,8),mx=a.length?a[0][1]:1;
+  return '<div><b>'+title+'</b><div class="top5">'+(a.length?a.map(function(x){return '<div><p style="direction:rtl;text-align:start">'+esc(x[0])+'</p><span class="bar"><i style="width:'+Math.round(100*x[1]/mx)+'%"></i></span><b class="num">'+fmt(x[1])+'</b></div>'}).join(''):'<small style="color:var(--mut)">لا بيانات بعد.</small>')+'</div></div>'}
+function profCard(){var P=S.pstat;if(!P)return '';
+  if(P.missing)return '<div class="demo"><i></i>شغّل ملف sql/009_profile.sql في Supabase لتظهر هنا بطاقات الأساتذة.</div>';
+  var sec=P.sector||{},reg={};(P.regions||[]).forEach(function(x){reg[geoAr('r',x.r)]=x.c});
+  return '<div class="card"><div class="ch"><b>من هم أساتذتك؟</b><small>من بطاقات الأساتذة، أرقام مجمّعة بلا بريد</small></div>'
+   +'<div class="k4"><div class="k"><small>بطاقات مكتملة</small><span class="v num">'+fmt(P.total)+'</span><span class="d">'+fmt(P.without)+' مؤكَّدون بلا بطاقة</span></div>'
+   +'<div class="k"><small>مجموع الأقسام</small><span class="v num">'+fmt(P.sections)+'</span></div>'
+   +'<div class="k"><small>أوراق الدورة المتوقعة</small><span class="v num">'+fmt(P.papers_term)+'</span><span class="d">أقسام × تلاميذ × فرضان</span></div>'
+   +'<div class="k"><small>عمومية / خاصة</small><span class="v num">'+fmt(sec.public||0)+' / '+fmt(sec.private||0)+'</span><span class="d">'+fmt(P.ryada)+' منها مؤسسة ريادة من '+fmt(P.public)+'</span></div></div>'
+   +'<div class="pgrid">'+bars('المواد',P.subjects||{},function(k){return SUBJL[k]||k})+bars('الأسلاك',P.levels||{},function(k){return LEVL[k]||k})+bars('الجهات',reg,function(k){return k})+'</div></div>'}
 function drawTeachers(){var F=S.tf,q=S.q.trim().toLowerCase(),now=Date.now(),T=S.teachers.map(function(t){var u=S.usage[(t.email||'').toLowerCase()]||{};return {email:t.email,joined:t.created_at,last:t.last_sign_in_at,conf:t.confirmed,bal:+t.balance,cc:+u.cc||0,calls:+u.calls||0,free:+u.free||0}});
   var act=function(t){return t.last&&(now-new Date(t.last))/864e5<3};
   var L=T.filter(function(t){return (!q||(t.email||'').toLowerCase().indexOf(q)>=0)&&(F==='all'||(F==='low'&&t.bal<5)||(F==='unc'&&!t.conf)||(F==='act'&&act(t)))});
   var chips=[['all','الكل',T.length],['act','نشطون',T.filter(act).length],['low','رصيد منخفض',T.filter(function(t){return t.bal<5}).length],['unc','بريد غير مؤكد',T.filter(function(t){return !t.conf}).length]];
-  $('main').innerHTML='<div class="page">'+top('الأساتذة','كل حساب، رصيده واستهلاكه. اضغط صفًّا لتفاصيله ومنح الرصيد.',GRANT)
+  $('main').innerHTML='<div class="page">'+top('الأساتذة','كل حساب، رصيده واستهلاكه. اضغط صفًّا لتفاصيله ومنح الرصيد.',GRANT)+profCard()
    +'<div class="card"><div class="tools"><input id="q" type="search" placeholder="ابحث بالبريد" value="'+esc(S.q)+'" aria-label="ابحث بالبريد"><div class="chips">'+chips.map(function(c){return '<button type="button" class="'+(F===c[0]?'on':'')+'" data-f="'+c[0]+'">'+c[1]+' · <b class="num">'+c[2]+'</b></button>'}).join('')+'</div></div>'
    +'<div class="tw"><table><thead><tr><th>الأستاذ</th><th>الحالة</th><th>التسجيل</th><th>آخر دخول</th><th>الرصيد</th><th>منه مجاني</th><th>صرف 30 يومًا</th><th>طلبات</th></tr></thead><tbody>'
    +L.map(function(t){var st=!t.conf?'<span class="pill mut">لم يؤكد</span>':t.bal<1?'<span class="pill bad">نفد الرصيد</span>':t.bal<5?'<span class="pill warn">رصيد منخفض</span>':'<span class="pill ok">نشط</span>';
@@ -446,7 +461,15 @@ async function openT(email){
     var mx=Math.max.apply(null,arr)||1,W=400,H=70,pts=arr.map(function(v,k){return [k*(W/29),H-6-(H-14)*v/mx]}),path=pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L');
     $('drB').innerHTML='<div class="dk"><div><small>الرصيد</small><b>'+fmt(t.balance,2)+'</b></div><div><small>منه مجاني</small><b>'+fmt(u.free,2)+'</b></div><div><small>صرف 30 يومًا</small><b>'+fmt(u.cc,2)+'</b></div></div>'
      +'<div style="margin-top:12px"><b>الصرف اليومي</b> <small style="color:var(--mut)">CC، آخر 30 يومًا</small><div class="spark"><svg viewBox="0 0 400 70" preserveAspectRatio="none" role="img" aria-label="الصرف اليومي آخر 30 يومًا"><path d="M'+path+' L400 70 L0 70Z" fill="color-mix(in srgb,var(--s2) 14%,transparent)"/><path d="M'+path+'" fill="none" stroke="var(--s2)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></div>'
-     +'<div style="margin-top:12px"><b>حركاته</b><div class="feed">'+(L.length?feed(L):'<small style="color:var(--mut)">لا حركات.</small>')+'</div></div>'}catch(e){$('drB').textContent=e.message}}
+     +'<div style="margin-top:12px"><b>حركاته</b><div class="feed">'+(L.length?feed(L):'<small style="color:var(--mut)">لا حركات.</small>')+'</div></div>';
+    rpc('admin_teacher_profile',{p_email:t.email}).then(async function(pr){await geoLoad();var h=pr?'<div style="margin-top:12px"><b>بطاقته</b><div class="hl" style="margin-top:6px">'
+        +'<div><span>المادة</span><b style="font-family:var(--body)">'+esc((pr.subjects||[]).map(function(k){return SUBJL[k]||k}).join('، '))+'</b></div>'
+        +'<div><span>السلك</span><b style="font-family:var(--body)">'+esc((pr.levels||[]).map(function(k){return LEVL[k]||k}).join('، '))+'</b></div>'
+        +'<div><span>الأقسام</span><b>'+fmt(pr.sections)+' × '+fmt(pr.pupils)+'</b></div>'
+        +'<div><span>المؤسسة</span><b style="font-family:var(--body)">'+(pr.sector==='public'?'عمومية'+(pr.ryada?' · ريادة':''):'خاصة')+(pr.school?' · '+esc(pr.school):'')+'</b></div>'
+        +'<div><span>الموقع</span><b style="font-family:var(--body)">'+esc([geoAr('r',pr.region),geoAr('p',pr.province),pr.commune].filter(Boolean).join(' · '))+'</b></div></div></div>'
+        :'<div style="margin-top:12px"><small style="color:var(--mut)">لم يملأ بطاقته بعد.</small></div>';
+      var el=$('drB');if(el)el.insertAdjacentHTML('beforeend',h)},function(){})}catch(e){$('drB').textContent=e.message}}
 $('dr').onclick=function(e){if(e.target===$('dr'))$('dr').hidden=true};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('dr').hidden=true});
 /* ---------- قيمة العملة ---------- */

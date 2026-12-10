@@ -93,6 +93,19 @@ input[aria-invalid="true"]{border-color:var(--red)}
 .mine div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .mine div:last-child{border:0}.mine small{display:block;color:var(--mut);font-size:13px}
 .badge.bad{background:var(--red-soft);color:var(--red)}.badge.mut{background:#EFEAE2;color:var(--mut)}
+/* ---------- بطاقة الأستاذ ---------- */
+#profCard{margin-top:18px}#profCard h2{font:700 24px/1.3 var(--f-disp);margin:0 0 4px}
+.fs{border:0;padding:0;margin:0 0 18px;min-width:0}.fs legend{font-size:14.5px;font-weight:500;margin:0 0 8px;padding:0}.fs legend small,label small{color:var(--mut);font-weight:300;font-size:13px}
+.chipbox{display:flex;flex-wrap:wrap;gap:8px}
+.chipbox button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:400 15px var(--f-body);color:var(--ink);cursor:pointer;min-height:42px}
+.chipbox button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select,input[type=number]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 16px var(--f-body);background:#fff;color:var(--ink)}
+select:disabled{background:#F3EFE8;color:var(--mut)}
+input[type=number]{direction:ltr;text-align:start}
+.reco{margin-top:16px;padding:16px;border-radius:18px;background:#F6F2EB}.reco p{margin:8px 0}
+.rr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.rr span{background:#fff;border-radius:12px;padding:8px 10px;font-size:14px;color:var(--mut);display:flex;flex-direction:column}.rr b{color:var(--ink);font-size:15px}
+@media (max-width:420px){.two{grid-template-columns:1fr}.rr{grid-template-columns:1fr}}
 textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:400 15px var(--f-body);background:#fff;color:var(--ink);resize:vertical}
 </style>
 </head>
@@ -169,6 +182,29 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
         <button class="btn ghost" type="button" id="btnOut">خروج</button>
       </div>
     </div>
+
+    <section class="card" id="profCard" aria-labelledby="pfT">
+      <h2 id="pfT">بطاقتي كأستاذ</h2>
+      <p class="lead" style="margin:0" id="pfLead">دقيقة واحدة تكفي. بها نقترح عليك الباقة المناسبة لأقسامك.</p>
+      <div id="msgP" class="msg" role="status" aria-live="polite"></div>
+      <form id="pfForm" novalidate>
+        <fieldset class="fs"><legend>ما المادة التي تدرّسها؟ <small>(يمكن أكثر من مادة)</small></legend><div class="chipbox" id="pfSubj"></div></fieldset>
+        <fieldset class="fs"><legend>في أي سلك؟ <small>(يمكن أكثر من سلك)</small></legend><div class="chipbox" id="pfLev"></div></fieldset>
+        <div class="two">
+          <div class="field"><label for="pfSec">كم قسمًا تدرّس؟</label><input id="pfSec" type="number" inputmode="numeric" min="1" max="60" placeholder="مثال: 5" dir="ltr"></div>
+          <div class="field"><label for="pfPup">متوسط التلاميذ في القسم</label><input id="pfPup" type="number" inputmode="numeric" min="5" max="80" value="40" dir="ltr"></div>
+        </div>
+        <fieldset class="fs"><legend>نوع المؤسسة</legend><div class="chipbox" id="pfSect"></div></fieldset>
+        <fieldset class="fs" id="pfRyWrap" hidden><legend>هل هي «مؤسسة الريادة»؟</legend><div class="chipbox" id="pfRy"></div></fieldset>
+        <div class="field"><label for="pfReg">الجهة</label><select id="pfReg"><option value="">اختر الجهة</option></select></div>
+        <div class="field"><label for="pfProv">المديرية الإقليمية <small>(الإقليم أو العمالة)</small></label><select id="pfProv" disabled><option value="">اختر الجهة أولًا</option></select></div>
+        <div class="field"><label for="pfCom">الجماعة أو المدينة <small>(اختياري)</small></label><select id="pfCom" disabled><option value="">اختر الإقليم أولًا</option></select></div>
+        <div class="field"><label for="pfSchool">اسم المؤسسة <small>(اختياري)</small></label><input id="pfSchool" type="text" list="pfSchoolList" autocomplete="off" maxlength="120" placeholder="اختر من القائمة أو اكتبه"><datalist id="pfSchoolList"></datalist>
+          <div class="hint">القائمة من اللوائح الرسمية لوزارة التربية الوطنية (2026). لا يراه أي أستاذ آخر، ونستعمله لتحسين الخدمة وعروض المؤسسات.</div></div>
+        <button class="btn red" type="submit" id="btnPf">احفظ بطاقتي</button>
+      </form>
+      <div id="pfDone" hidden></div>
+    </section>
 
     <section class="card" id="topCard" aria-labelledby="topT">
       <h2 id="topT">شحن الرصيد</h2>
@@ -305,6 +341,7 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
     hide($("msgH")); if (note) show($("msgH"), "ok", note);
     view("home");
     loadTopup().then(() => { if (location.hash === "#topup") $("topCard").scrollIntoView({ block: "start" }); }).catch(() => {});
+    loadProfile().catch(() => {});
     /* مدير؟ الجواب من الخادم (دالة is_admin)، وأي فشل يعني «ليس مديرًا» فلا يظهر شيء */
     $("btnAdmin").hidden = true;
     try {
@@ -372,6 +409,122 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
   };
   $("btnChange").onclick = () => { hide($("msgR")); view("reset"); $("rsPass").focus(); };
   $("btnOut").onclick = async () => { await sb.auth.signOut(); view("guest"); tab("in"); show($("msg"), "ok", "تم الخروج."); };
+
+  /* ---------- بطاقة الأستاذ ----------
+     المادة والسلك وعدد الأقسام ونوع المؤسسة والموقع (من اللوائح الرسمية) واسم المؤسسة. يحفظها الخادم بدالة profile_save، وبها تُقترح الباقة،
+     ولا تُمنح هدية التسجيل في البرنامج قبل إكمالها. */
+  const SUBJ = [["math", "الرياضيات"], ["phys", "الفيزياء والكيمياء"], ["svt", "علوم الحياة والأرض"], ["ar", "اللغة العربية"], ["fr", "اللغة الفرنسية"], ["en", "اللغة الإنجليزية"],
+    ["es", "اللغة الإسبانية"], ["hg", "الاجتماعيات"], ["islam", "التربية الإسلامية"], ["phil", "الفلسفة"], ["info", "المعلوميات"], ["eco", "الاقتصاد والتدبير"],
+    ["tech", "التربية التكنولوجية"], ["art", "التربية الفنية"], ["all", "جميع المواد (الابتدائي)"], ["other", "مادة أخرى"]];
+  const LEV = [["primary", "ابتدائي"], ["college", "إعدادي"], ["lycee", "تأهيلي"]];
+  const SECT = [["public", "عمومية"], ["private", "خاصة"]];
+  const YN = [["yes", "نعم"], ["no", "لا"]];
+  const MODES_USD = { economy: 0.0063, balanced: 0.0209, precision: 0.0329 };     /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
+  const MODE_AR = { economy: "توفير", balanced: "متوازن", precision: "دقة" };
+  const TERM_TESTS = 2;                                                           /* فرضان في الدورة */
+  const pf = { subjects: new Set(), levels: new Set(), sector: "", ryada: "" };
+  let geo = null, profile = null, comList = [], schoolRows = [], grantPapers = 5, rates = null;
+  const geoName = (kind, id) => { if (!geo || !id) return ""; for (const r of geo.regions) { if (kind === "r" && r.id === id) return r.ar; for (const p of r.provs) if (kind === "p" && p.id === id) return p.ar; } return ""; };
+
+  function chips(box, list, get, set, multi, onChange) {
+    box.innerHTML = "";
+    list.forEach(([k, t]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = t; b.setAttribute("aria-pressed", String(get(k)));
+      b.onclick = () => { set(k); box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(get(x.dataset.k)))); if (onChange) onChange(); }; box.append(b); });
+  }
+  function drawChips() {
+    chips($("pfSubj"), SUBJ, k => pf.subjects.has(k), k => { pf.subjects.has(k) ? pf.subjects.delete(k) : pf.subjects.add(k); }, true);
+    chips($("pfLev"), LEV, k => pf.levels.has(k), k => { pf.levels.has(k) ? pf.levels.delete(k) : pf.levels.add(k); }, true, fillSchools);
+    chips($("pfSect"), SECT, k => pf.sector === k, k => { pf.sector = k; }, false, () => { $("pfRyWrap").hidden = pf.sector !== "public"; fillSchools(); });
+    chips($("pfRy"), YN, k => pf.ryada === k, k => { pf.ryada = k; }, false);
+    $("pfRyWrap").hidden = pf.sector !== "public";
+  }
+  async function loadGeo() {
+    if (geo) return geo;
+    const r = await fetch("/data/geo.json"); geo = await r.json();
+    $("pfReg").innerHTML = '<option value="">اختر الجهة</option>' + geo.regions.map(g => `<option value="${g.id}">${g.ar}</option>`).join("");
+    return geo;
+  }
+  function onRegion(keep) {
+    const g = geo && geo.regions.find(x => x.id === $("pfReg").value);
+    $("pfProv").disabled = !g; $("pfProv").innerHTML = g ? '<option value="">اختر المديرية الإقليمية</option>' + g.provs.map(p => `<option value="${p.id}">${p.ar} · ${p.fr}</option>`).join("") : '<option value="">اختر الجهة أولًا</option>';
+    if (!keep) onProv();
+  }
+  async function onProv(keepCom) {
+    const id = $("pfProv").value; comList = []; schoolRows = [];
+    $("pfCom").disabled = !id; $("pfCom").innerHTML = id ? '<option value="">جارٍ التحميل…</option>' : '<option value="">اختر الإقليم أولًا</option>'; $("pfSchoolList").innerHTML = "";
+    if (!id) return;
+    try { const j = await (await fetch("/data/s/" + id + ".json")).json(); if ($("pfProv").value !== id) return; comList = j.c; schoolRows = j.s; } catch (_) { comList = []; schoolRows = []; }
+    $("pfCom").innerHTML = '<option value="">كل الجماعات</option>' + comList.map((c, i) => `<option value="${i}">${c}</option>`).join("");
+    if (keepCom) { const i = comList.indexOf(keepCom); if (i >= 0) $("pfCom").value = String(i); }
+    fillSchools();
+  }
+  function fillSchools() {
+    const ci = $("pfCom").value, types = pf.sector === "private" ? ["v"] : pf.sector === "public" ? [...new Set([...pf.levels].map(l => ({ primary: "p", college: "c", lycee: "q" })[l]))] : [];
+    const want = types.length ? types : (pf.sector === "private" ? ["v"] : ["p", "c", "q"]);
+    const rows = schoolRows.filter(s => want.includes(s[3]) && (ci === "" || String(s[2]) === ci)).slice(0, 400);
+    $("pfSchoolList").innerHTML = rows.map(s => `<option value="${s[0].replace(/"/g, "&quot;")}">${s[1] ? s[1].replace(/[<&]/g, "") : ""}</option>`).join("");
+  }
+  $("pfReg").onchange = () => onRegion(false); $("pfProv").onchange = () => onProv(); $("pfCom").onchange = fillSchools;
+
+  function reco(p) {
+    if (!rates) return "";
+    const papers = p.sections * p.pupils * TERM_TESTS;
+    const price = m => MODES_USD[m] * rates[m];
+    const tot = m => Math.round(papers * price(m));
+    const eco = papers * price("economy");
+    const pk = (pkList.length ? pkList.slice().sort((a, b) => a.cc - b.cc) : []);
+    const fit = pk.find(x => x.cc >= eco) || pk[pk.length - 1];
+    return `<div class="reco"><b>الباقة المناسبة لك</b><p>${p.sections} ${p.sections === 1 ? "قسم" : "أقسام"} × ${p.pupils} تلميذًا × فرضان في الدورة = <b>${fmtN(papers)} ورقة</b> تقريبًا.</p>
+      <div class="rr"><span>توفير<b>≈ ${fmtN(tot("economy"))} درهم</b></span><span>متوازن<b>≈ ${fmtN(tot("balanced"))} درهم</b></span><span>دقة<b>≈ ${fmtN(tot("precision"))} درهم</b></span></div>
+      ${fit ? `<p>لدورة كاملة في «توفير» تكفيك باقة <b>${fmtN(fit.mad)} درهم</b> (${fmtN(fit.cc)} CC).</p><button class="btn ghost" type="button" id="pfPick" data-cc="${fit.cc}">اختر هذه الباقة</button>` : ""}</div>`;
+  }
+  function summary(p) {
+    const sj = p.subjects.map(k => (SUBJ.find(x => x[0] === k) || [0, k])[1]).join("، "), lv = p.levels.map(k => (LEV.find(x => x[0] === k) || [0, k])[1]).join("، ");
+    const where = [geoName("r", p.region), geoName("p", p.province), p.commune].filter(Boolean).join(" · ");
+    const kv = (a, b) => `<div class="kv"><span>${a}</span><b style="direction:rtl">${b}</b></div>`;
+    return kv("المادة", sj) + kv("السلك", lv) + kv("الأقسام", `${p.sections} × ${p.pupils} تلميذًا`) + kv("المؤسسة", (p.sector === "public" ? "عمومية" + (p.ryada ? " · ريادة" : "") : "خاصة") + (p.school ? " · " + p.school.replace(/[<>&]/g, "") : "")) + (where ? kv("الموقع", where) : "");
+  }
+  function showDone() {
+    $("pfForm").hidden = true; $("pfDone").hidden = false; $("pfT").textContent = "بطاقتي كأستاذ"; $("pfLead").textContent = "شكرًا. هذه بطاقتك، ويمكنك تعديلها متى شئت.";
+    $("pfDone").innerHTML = summary(profile) + reco(profile) + '<div style="margin-top:14px"><button class="btn ghost" type="button" id="pfEdit">عدّل بطاقتي</button></div>';
+    if ($("pfPick")) $("pfPick").onclick = () => { pkSel = +$("pfPick").dataset.cc; loadTopup().then(() => { $("topCard").scrollIntoView({ behavior: "smooth", block: "start" }); $("btnTop").disabled = !(bank.rib && bank.holder); }).catch(() => {}); };
+    $("pfEdit").onclick = () => editProfile();
+  }
+  async function editProfile() {
+    $("pfDone").hidden = true; $("pfForm").hidden = false; await loadGeo().catch(() => {});
+    const p = profile;
+    if (p) { pf.subjects = new Set(p.subjects); pf.levels = new Set(p.levels); pf.sector = p.sector; pf.ryada = p.sector === "public" ? (p.ryada ? "yes" : "no") : "";
+      $("pfSec").value = p.sections; $("pfPup").value = p.pupils; $("pfSchool").value = p.school || ""; drawChips();
+      if (p.region) { $("pfReg").value = p.region; onRegion(true); $("pfProv").value = p.province || ""; await onProv(p.commune); } }
+    else drawChips();
+  }
+  async function loadProfile() {
+    const [pr, st, pub] = await Promise.all([sb.rpc("profile_get"), sb.from("settings").select("key,value").in("key", ["cc", "packages"]), sb.rpc("public_pricing")]);
+    profile = pr.data || null; grantPapers = (pub.data && +pub.data.grant_papers) || 5;
+    (st.data || []).forEach(r => { if (r.key === "packages") pkList = (r.value && r.value.list) || pkList; if (r.key === "cc") { const c = r.value || {}, b = +c.cc_per_usd || 0, m = c.modes || {}; rates = b ? { economy: +m.economy || b, balanced: +m.balanced || b, precision: +m.precision || b } : null; } });
+    await loadGeo().catch(() => {});
+    if (profile) return showDone();
+    $("pfT").textContent = "أكمل بطاقتك واحصل على أوراقك المجانية"; $("pfLead").textContent = "دقيقة واحدة. بعدها تُضاف إلى حسابك " + grantPapers + " أوراق مجانية تجرّب بها التصحيح، ونقترح عليك الباقة المناسبة لأقسامك.";
+    $("pfForm").hidden = false; $("pfDone").hidden = true; drawChips();
+  }
+  $("pfForm").addEventListener("submit", async e => {
+    e.preventDefault(); hide($("msgP"));
+    const sec = parseInt($("pfSec").value, 10), pup = parseInt($("pfPup").value, 10) || 40;
+    if (!pf.subjects.size) return show($("msgP"), "err", "اختر مادة واحدة على الأقل.");
+    if (!pf.levels.size) return show($("msgP"), "err", "اختر السلك الذي تدرّس فيه.");
+    if (!(sec >= 1 && sec <= 60)) return show($("msgP"), "err", "اكتب عدد أقسامك (من 1 إلى 60).");
+    if (!pf.sector) return show($("msgP"), "err", "اختر نوع المؤسسة: عمومية أو خاصة.");
+    if (pf.sector === "public" && !pf.ryada) return show($("msgP"), "err", "أجب عن سؤال «مؤسسة الريادة».");
+    if (!$("pfReg").value || !$("pfProv").value) return show($("msgP"), "err", "اختر الجهة والمديرية الإقليمية.");
+    const com = $("pfCom").value === "" ? null : comList[+$("pfCom").value] || null;
+    busy($("btnPf"), true, "احفظ بطاقتي");
+    const r = await sb.rpc("profile_save", { p_subjects: [...pf.subjects], p_levels: [...pf.levels], p_sections: sec, p_pupils: pup, p_sector: pf.sector,
+      p_ryada: pf.sector === "public" ? pf.ryada === "yes" : null, p_region: $("pfReg").value, p_province: $("pfProv").value, p_commune: com, p_school: $("pfSchool").value.trim() || null });
+    busy($("btnPf"), false, "احفظ بطاقتي");
+    if (r.error) return show($("msgP"), "err", /Could not find the function|does not exist/.test(r.error.message) ? "الخدمة قيد الإعداد. أعد المحاولة بعد قليل." : "تعذّر الحفظ. تحقق من البيانات وأعد المحاولة.");
+    profile = r.data; showDone(); show($("msgP"), "ok", "حُفظت بطاقتك. إن كنت ستفتح البرنامج، فستصلك أوراقك المجانية عند أول دخول.");
+    $("profCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   /* ---------- حالة الجلسة ---------- */
   let recovering = false;
