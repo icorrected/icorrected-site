@@ -238,12 +238,13 @@
     if (!open) $("btnTop").disabled = true;
     const rows = topData.rows;
     $("mine").innerHTML = rows.length ? "" : `<small style="color:var(--mut)">${esc(t("mine_none"))}</small>`;
-    rows.forEach(r => { const d = document.createElement("div"), s2 = ST[r.status] || ST.pending;
-      d.innerHTML = `<span><b>${fmtN(r.cc)} CC</b> · ${fmtN(r.mad)} ${esc(t("mad"))} <small><bdi dir="ltr">${esc(r.code)}</bdi> · ${new Date(r.created_at).toLocaleDateString(dateFmt[L] || dateFmt.ar)}</small>${r.admin_note && r.status === "rejected" ? `<small>${esc(r.admin_note)}</small>` : ""}</span>`;
-      const right = document.createElement("span"); right.style.cssText = "display:flex;gap:6px;align-items:center";
-      right.innerHTML = `<span class="badge ${s2[0]}">${esc(t(s2[1]))}</span>`;
-      if (r.status === "pending") { const v = document.createElement("button"); v.type = "button"; v.className = "linkbtn"; v.textContent = t("how"); v.onclick = () => howto(r); right.prepend(v); }
-      d.append(right); $("mine").append(d); });
+    /* كل طلب في ثلاثة أسطر: المبلغ والحالة، ثم الرمز والتاريخ، ثم زر «طريقة الدفع» (لا يتفكك في العمود الضيق) */
+    rows.forEach(r => { const d = document.createElement("div"), s2 = ST[r.status] || ST.pending; d.className = "req";
+      const day = new Date(r.created_at).toLocaleDateString(dateFmt[L] || dateFmt.ar, { year: "numeric", month: "long", day: "numeric" });
+      d.innerHTML = `<div class="rq1"><b>${fmtN(r.cc)} CC</b><span class="mad">· ${esc(t("pk_mad", fmtN(r.mad)))}</span><span class="badge ${s2[0]}">${esc(t(s2[1]))}</span></div>
+        <div class="rq2"><bdi dir="ltr">${esc(r.code)}</bdi><span>·</span><span>${esc(day)}</span></div>${r.admin_note && r.status === "rejected" ? `<div class="rqn">${esc(r.admin_note)}</div>` : ""}`;
+      if (r.status === "pending") { const v = document.createElement("button"); v.type = "button"; v.className = "btn ghost"; v.innerHTML = `<span class="bt">${esc(t("how"))}</span>`; v.onclick = () => howto(r); d.append(v); }
+      $("mine").append(d); });
   }
   function howto(r) {
     const h = $("howto"); h.hidden = false; h.innerHTML = "";
@@ -255,10 +256,12 @@
     const s2 = document.createElement("div"); s2.className = "step"; s2.innerHTML = `<i>2</i><div>${esc(t("h2"))}<div class="code">${esc(r.code)}</div></div>`; box.append(s2);
     const s3 = document.createElement("div"); s3.className = "step"; s3.innerHTML = `<i>3</i><div>${esc(t(bank.whatsapp ? "h3_wa" : "h3"))}</div>`; box.append(s3);
     if (bank.whatsapp) s3.lastChild.append(cpRow(t("h_wa"), bank.whatsapp));
-    const s4 = document.createElement("div"); s4.className = "step"; s4.innerHTML = `<i>4</i><div><label for="tNote" style="margin:0 0 6px">${esc(t("h4"))}</label><textarea id="tNote" placeholder="${esc(t("h4_ph"))}">${esc(r.payer_note || "")}</textarea>
+    const s4 = document.createElement("div"); s4.className = "step"; s4.innerHTML = `<i>4</i><div><label for="tNote" style="margin:0 0 6px">${esc(t("h4"))}</label><textarea id="tNote" rows="4" maxlength="300" placeholder="${esc(t("h4_ph"))}">${esc(r.payer_note || "")}</textarea><span class="ncount" id="tCnt" aria-live="polite"></span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost" type="button" id="tSave" style="width:auto;padding:0 20px"><span class="bt">${esc(t("h_save"))}</span></button><button class="linkbtn" type="button" id="tCancel">${esc(t("h_cancel"))}</button></div>
       <p class="hint" style="margin:8px 0 0">${esc(t("h_note"))}</p></div>`; box.append(s4);
     h.append(box);
+    const ta = $("tNote"), fit = () => { ta.style.height = "auto"; ta.style.height = Math.max(110, ta.scrollHeight + 2) + "px"; $("tCnt").textContent = ta.value.length + " / 300"; };
+    ta.addEventListener("input", fit); fit();                     /* الخانة تتمدد مع النص، بلا شريط تمرير */
     $("tSave").onclick = async () => { const x = await sb.rpc("topup_note", { p_id: r.id, p_note: $("tNote").value.trim() }); x.error ? show($("msgT"), "err", t("t_savefail")) : show($("msgT"), "ok", t("t_saved")); };
     $("tCancel").onclick = async () => { const x = await sb.rpc("topup_note", { p_id: r.id, p_note: "", p_cancel: true }); if (x.error) return show($("msgT"), "err", t("t_cancelfail")); h.hidden = true; show($("msgT"), "ok", t("t_cancelled")); loadTopup(); };
     h.scrollIntoView({ behavior: "smooth", block: "start" });

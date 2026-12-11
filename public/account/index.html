@@ -163,8 +163,17 @@ main.pane{animation:rise .45s var(--ease)}
 .cp button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:500 13px var(--f-body);cursor:pointer;color:var(--ink)}
 .code{font:700 26px ui-monospace,Consolas,monospace;letter-spacing:.06em;color:var(--red);direction:ltr}
 .mine{display:flex;flex-direction:column;margin-top:8px}
-.mine div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.mine div:last-child{border:0}.mine small{display:block;color:var(--mut);font-size:13px}
+.req{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.req:last-child{border:0}
+.rq1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rq1 b{font-weight:700;white-space:nowrap;direction:ltr;unicode-bidi:isolate}.rq1 .mad{color:var(--mut);white-space:nowrap}
+.rq1 .badge{margin-inline-start:auto;white-space:nowrap}
+.rq2{color:var(--mut);font-size:13px;display:flex;gap:6px;flex-wrap:wrap}.rq2 bdi{white-space:nowrap}
+.rqn{color:var(--red);font-size:13px}
+.req .btn{width:auto;min-height:40px;padding:0 18px;align-self:flex-start;font-size:14px}
+.mhint{margin:0 0 6px;font-size:13px;color:var(--mut)}
+#tNote{min-height:110px;overflow:hidden;resize:vertical;line-height:1.6}
+.ncount{display:block;text-align:end;font-size:12px;color:var(--mut);margin-top:2px}
 
 /* ---------- بطاقة الأستاذ ---------- */
 .fs{border:0;padding:0;margin:0 0 18px;min-width:0}.fs legend{font-size:14.5px;font-weight:500;margin:0 0 8px;padding:0}.fs legend small,label small{color:var(--mut);font-weight:300;font-size:13px}
@@ -317,7 +326,8 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
             <div class="pks" id="pks" role="group" data-ia="aria-label:pk_aria"></div>
             <button class="btn red" type="button" id="btnTop" disabled><span class="bt" data-i="btn_top">اطلب الشحن</span><i class="sp"></i></button>
             <div id="howto" hidden></div>
-            <h3 style="margin:26px 0 4px;font-size:17px" data-i="mine_t">طلباتي</h3>
+            <h3 style="margin:26px 0 2px;font-size:17px" data-i="mine_t">طلباتي</h3>
+            <p class="mhint" data-ih="mine_hint"></p>
             <div class="mine" id="mine"></div>
           </div>
         </div>
