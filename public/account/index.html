@@ -126,7 +126,8 @@ main.pane{animation:rise .45s var(--ease)}
 .acct .lead{margin-bottom:16px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px dashed var(--line);font-size:15px;align-items:center}
 .kv span{color:var(--mut)} .kv b{font-weight:500;text-align:end;overflow-wrap:anywhere}
-.kv b.ltr{direction:ltr}
+.kv{flex-wrap:wrap}
+.kv b.ltr{direction:ltr;overflow-wrap:break-word;min-width:0;max-width:100%}   /* البريد الطويل ينزل كاملًا إلى سطر جديد بدل أن ينكسر حرف وحيد */
 .badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:500}
 .badge.ok{background:var(--ok-soft);color:#1F6B37}.badge.warn{background:var(--amb-soft);color:#7A4600}.badge.bad{background:var(--red-soft);color:var(--red)}.badge.mut{background:#EFEAE2;color:var(--mut)}
 .bal{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--ink);color:#fff;margin:10px 0 4px}
@@ -289,6 +290,8 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
         <form class="nmbox" id="emForm" novalidate hidden>
           <h2 data-i="em_t">بريد جديد</h2><p data-i="em_lead">اكتب بريدك الجديد.</p>
           <div class="fl"><input id="emNew" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder=" " dir="ltr"><label for="emNew" data-i="em_lbl">البريد الجديد</label></div>
+          <div class="fl pw"><input id="emPass" type="password" autocomplete="current-password" placeholder=" "><label for="emPass" data-i="em_pass">كلمة السر الحالية</label><button type="button" class="eye" data-eye="emPass" data-i="show" data-ia="aria-label:show_aria">إظهار</button></div>
+          <div class="hint" style="margin:-8px 0 14px" data-i="em_pass_h">نطلبها حمايةً لحسابك.</div>
           <button class="btn red" type="submit" id="btnEm"><span class="bt" data-i="em_save">أرسل رابط التأكيد</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
           <button type="button" class="linkbtn" id="emCancel" style="margin-top:8px" data-i="nm_cancel">إلغاء</button>
         </form>

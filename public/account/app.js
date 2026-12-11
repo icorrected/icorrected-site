@@ -216,14 +216,26 @@
   /* ---------- تغيير البريد ----------
      لا يتغير البريد إلا بعد ضغط رابط التأكيد (يُرسل إلى العنوان الجديد، وقد يُرسل أيضًا إلى القديم حسب إعداد Supabase).
      إن كان البريد الجديد مسجّلًا لدى غيرنا نعرض الرسالة نفسها، حتى لا يُعرف من الصفحة من هو مسجّل. */
-  $("emEdit").onclick = () => { hide($("msgE")); $("emForm").hidden = false; $("emEdit").hidden = true; $("emNew").value = ""; $("emNew").focus(); };
-  $("emCancel").onclick = () => { $("emForm").hidden = true; $("emEdit").hidden = false; hide($("msgE")); };
+  $("emEdit").onclick = () => { hide($("msgE")); $("emForm").hidden = false; $("emEdit").hidden = true; $("emNew").value = ""; $("emPass").value = ""; $("emNew").focus(); };
+  $("emCancel").onclick = () => { $("emForm").hidden = true; $("emEdit").hidden = false; $("emPass").value = ""; hide($("msgE")); };
   $("emForm").addEventListener("submit", async e => {
     e.preventDefault(); hide($("msgE"));
     const em = $("emNew").value.trim().toLowerCase();
     if (!EMAIL_RE.test(em)) return show($("msgE"), "err", t("v_mail"));
     if (curUser && em === String(curUser.email || "").toLowerCase()) return show($("msgE"), "err", t("em_same"));
+    const pw = $("emPass").value;
+    if (!pw) return show($("msgE"), "err", t("em_pass_need"));
     busy($("btnEm"), true);
+    /* حماية الحساب: لا يُرسل رابط التغيير إلا لمن يعرف كلمة السر الحالية (من فقد بريده القديم ما زال يعرفها).
+       signing=true حتى لا يعيد مستمع الدخول رسم الصفحة أثناء التحقق */
+    signing = true;
+    const v = await sb.auth.signInWithPassword({ email: curUser.email, password: pw });
+    signing = false; $("emPass").value = "";
+    if (v.error) {
+      busy($("btnEm"), false);
+      const vm = String(v.error.message || "").toLowerCase(), bad = String(v.error.code || "") === "invalid_credentials" || vm.includes("invalid login");
+      return show($("msgE"), "err", bad ? t("em_pass_bad") : human(v.error));
+    }
     const r = await sb.auth.updateUser({ email: em }, { emailRedirectTo: ORIGIN });
     const code = String((r.error && r.error.code) || "").toLowerCase(), msg = String((r.error && r.error.message) || "").toLowerCase();
     if (r.error && code !== "email_exists" && !/already.*regist/.test(msg)) {
