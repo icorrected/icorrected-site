@@ -1,0 +1,10 @@
+Supabase > Authentication > Emails: الصق كل ملف في Source وضع الـSubject المقابل.
+
+confirm_signup.html
+  Subject: مرحبًا بك في iCorrected · Bienvenue sur iCorrected
+
+reset_password.html
+  Subject: رمز إعادة تعيين كلمة السر · Réinitialisation du mot de passe
+
+change_email.html
+  Subject: أكّد بريدك الجديد · Confirmez votre nouvelle adresse
