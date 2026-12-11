@@ -283,6 +283,15 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
           <button type="button" class="linkbtn" id="nmCancel" hidden style="margin-top:8px" data-i="nm_cancel">إلغاء</button>
         </form>
         <div class="kv"><span data-i="k_email">البريد</span><b class="ltr" id="hEmail">—</b></div>
+        <div class="hint" id="emPend" hidden style="margin:-4px 0 6px"></div>
+        <button type="button" class="linkbtn" id="emEdit" style="margin:-6px 0 10px" data-i="em_edit">تغيير البريد</button>
+        <div id="msgE" class="msg" role="status" aria-live="polite"></div>
+        <form class="nmbox" id="emForm" novalidate hidden>
+          <h2 data-i="em_t">بريد جديد</h2><p data-i="em_lead">اكتب بريدك الجديد.</p>
+          <div class="fl"><input id="emNew" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder=" " dir="ltr"><label for="emNew" data-i="em_lbl">البريد الجديد</label></div>
+          <button class="btn red" type="submit" id="btnEm"><span class="bt" data-i="em_save">أرسل رابط التأكيد</span><i class="sp"></i><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="linkbtn" id="emCancel" style="margin-top:8px" data-i="nm_cancel">إلغاء</button>
+        </form>
         <div class="kv"><span data-i="k_conf">حالة البريد</span><span id="hConf"></span></div>
         <div class="kv"><span data-i="k_since">تاريخ فتح الحساب</span><b id="hSince">—</b></div>
         <div class="bal" id="hBal"><span class="coin" aria-hidden="true">CC</span><div><small data-i="bal">رصيدك</small><b id="hBalV">—</b></div><span class="hint2" data-ih="bal_h"></span></div>

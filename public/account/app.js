@@ -22,7 +22,8 @@
   const cfg = window.IC || {};
   if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_KEY) { $("boot").textContent = t("boot_fail"); return; }
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  const ORIGIN = location.origin + "/account/";
+  // عنوان العودة من رسائل التأكيد وإعادة كلمة السر: دائمًا النطاق الرئيسي (هو المسموح في Supabase)، حتى لو فُتحت الصفحة من www
+  const ORIGIN = (/(^|\.)icorrected\.ma$/.test(location.hostname) ? "https://icorrected.ma" : location.origin) + "/account/";
   let justSignedIn = false, signing = false, curUser = null;
   const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/;
   const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}' .-]{1,39}$/u;
@@ -151,6 +152,7 @@
     const ini = nm ? nm.split(" ").filter(Boolean).slice(0, 2).map(w => Array.from(w)[0]).join("").toUpperCase() : "iC";
     $("hAvT").textContent = ini;
     $("hEmail").textContent = u.email || "—";
+    $("emPend").hidden = !u.new_email; if (u.new_email) $("emPend").textContent = t("em_wait", u.new_email);
     $("hSince").textContent = u.created_at ? new Date(u.created_at).toLocaleDateString(dateFmt[L] || dateFmt.ar, { year: "numeric", month: "long", day: "numeric" }) : "—";
     $("hConf").innerHTML = u.email_confirmed_at ? `<span class="badge ok">${esc(t("conf_y"))}</span>` : `<span class="badge warn">${esc(t("conf_n"))}</span>`;
     const n = namesOf(u), has = !!(n.fn && n.ln);
@@ -207,6 +209,29 @@
     await okBtn($("btnNm"), 500);
     if (r.data && r.data.user) curUser = r.data.user;
     nmEditing = false; homeTexts(); show($("msgH"), "ok", t("nm_ok"));
+  });
+
+  /* ---------- تغيير البريد ----------
+     لا يتغير البريد إلا بعد ضغط رابط التأكيد (يُرسل إلى العنوان الجديد، وقد يُرسل أيضًا إلى القديم حسب إعداد Supabase).
+     إن كان البريد الجديد مسجّلًا لدى غيرنا نعرض الرسالة نفسها، حتى لا يُعرف من الصفحة من هو مسجّل. */
+  $("emEdit").onclick = () => { hide($("msgE")); $("emForm").hidden = false; $("emEdit").hidden = true; $("emNew").value = ""; $("emNew").focus(); };
+  $("emCancel").onclick = () => { $("emForm").hidden = true; $("emEdit").hidden = false; hide($("msgE")); };
+  $("emForm").addEventListener("submit", async e => {
+    e.preventDefault(); hide($("msgE"));
+    const em = $("emNew").value.trim().toLowerCase();
+    if (!EMAIL_RE.test(em)) return show($("msgE"), "err", t("v_mail"));
+    if (curUser && em === String(curUser.email || "").toLowerCase()) return show($("msgE"), "err", t("em_same"));
+    busy($("btnEm"), true);
+    const r = await sb.auth.updateUser({ email: em }, { emailRedirectTo: ORIGIN });
+    const code = String((r.error && r.error.code) || "").toLowerCase(), msg = String((r.error && r.error.message) || "").toLowerCase();
+    if (r.error && code !== "email_exists" && !/already.*regist/.test(msg)) {
+      busy($("btnEm"), false);
+      return show($("msgE"), "err", !navigator.onLine ? t("x_net") : (r.error.status === 429 ? t("x_rate") : t("em_fail")));
+    }
+    await okBtn($("btnEm"), 500);
+    if (r.data && r.data.user) curUser = r.data.user;
+    $("emForm").hidden = true; $("emEdit").hidden = false;
+    homeTexts(); show($("msgE"), "ok", t("em_ok", em));
   });
 
   /* ---------- الرصيد والشحن ----------
