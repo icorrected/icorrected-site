@@ -177,6 +177,8 @@
     const { data } = await sb.auth.getSession(), s = data && data.session;
     if (!s) { view("guest"); tab(location.hash === "#signup" ? "up" : "in", false); return; }
     const fresh = justSignedIn; curUser = s.user;
+    /* الجلسة المخزّنة لا تتحدّث بعد تأكيد تغيير البريد، فنسأل الخادم عن المستخدم الحالي (وإن فشل السؤال نبقى على المخزّن) */
+    try { const g = await sb.auth.getUser(); if (g && g.data && g.data.user) curUser = g.data.user; } catch (_) {}
     homeTexts(); hide($("msgH")); if (note) show($("msgH"), "ok", note);
     view("home"); enterAnim(fresh);
     loadTopup().then(() => { if (location.hash === "#topup") $("topCard").scrollIntoView({ block: "start" }); }).catch(() => {});
