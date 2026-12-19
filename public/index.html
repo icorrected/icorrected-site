@@ -52,6 +52,7 @@ button{font:inherit}
 .sec{padding-block:clamp(90px,11vw,160px);position:relative}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s}
 .btn:hover{transform:translateY(-2px)}
+.btn.stu{background:#16130F;color:#fff;display:inline-flex;align-items:center;gap:8px}.btn.stu:hover{background:#2a2520}
 .btn.red{background:var(--red);color:#fff;box-shadow:0 16px 30px -16px rgba(210,38,28,.85)}
 .btn.red:hover{background:#E12B20}
 .btn.ghost{border-color:rgba(22,19,15,.18);color:var(--ink);background:rgba(255,255,255,.5)}
@@ -430,6 +431,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <li><a href="#details">التفاصيل</a></li>
       <li><a href="#pricing">الأسعار</a></li>
     </ul>
+    <a class="btn stu" href="/student/" title="للتلاميذ: نتائجك وتمارينك"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>فضاء التلميذ</a>
     <a class="btn ghost" href="/account/" data-login>دخول / حساب جديد</a>
     <a class="btn red" href="/account/#signup" data-gp>أنشئ حسابك مجانًا</a>
   </div>

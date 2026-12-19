@@ -181,7 +181,7 @@
     try { const g = await sb.auth.getUser(); if (g && g.data && g.data.user) curUser = g.data.user; } catch (_) {}
     homeTexts(); hide($("msgH")); if (note) show($("msgH"), "ok", note);
     view("home"); enterAnim(fresh);
-    loadTopup().then(() => { if (location.hash === "#topup") $("topCard").scrollIntoView({ block: "start" }); }).catch(() => {});
+    loadTopup().then(() => { if (location.hash === "#topup") $("topCard").scrollIntoView({ block: "start" }); if (location.hash === "#subscribe" && $("subCard")) $("subCard").scrollIntoView({ block: "start" }); }).catch(() => {});
     loadProfile().catch(() => {});
     /* مدير؟ الجواب من الخادم (دالة is_admin)، وأي فشل يعني «ليس مديرًا» فلا يظهر شيء */
     $("btnAdmin").hidden = true;
@@ -251,7 +251,7 @@
   /* ---------- الرصيد والشحن ----------
      الأستاذ يختار باقة → رمز فريد (IC-XXXXXX) يكتبه في سبب التحويل → يرسل الوصل عبر واتساب → المدير يعتمد في لوحته.
      الرصيد يُضاف على الخادم وحده (دالة admin_topup_decide)، والصفحة لا تضيف شيئًا. */
-  let pkSel = null, bank = {}, pkList = [], topData = null;
+  let pkSel = null, bank = {}, pkList = [], topData = null, subCfg = null, subInfo = null, subRows = [], subSel = null;
   const fmtN = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
   const ST = { pending: ["warn", "st_pending"], approved: ["ok", "st_approved"], rejected: ["bad", "st_rejected"], cancelled: ["mut", "st_cancelled"] };
   function copyBtn(txt) { const b = document.createElement("button"); b.type = "button"; b.textContent = t("copy");
@@ -259,13 +259,38 @@
   function cpRow(label, val) { const d = document.createElement("div"); d.innerHTML = `<small>${esc(label)}</small>`; const c = document.createElement("div"); c.className = "cp";
     const k = document.createElement("code"); k.textContent = val; c.append(k, copyBtn(val)); d.append(c); return d; }
   async function loadTopup() {
-    const [w, st, mine] = await Promise.all([
+    const [w, st, mine, sbs] = await Promise.all([
       sb.from("wallets").select("balance").maybeSingle(),
-      sb.from("settings").select("key,value").in("key", ["packages", "bank"]),
-      sb.from("topups").select("id,code,cc,mad,status,payer_note,admin_note,created_at").order("created_at", { ascending: false }).limit(20)]);
-    (st.data || []).forEach(r => { if (r.key === "bank") bank = r.value || {}; if (r.key === "packages") pkList = (r.value && r.value.list) || []; });
-    topData = { bal: w.data ? w.data.balance : 0, rows: mine.data || [] };
-    drawTopup();
+      sb.from("settings").select("key,value").in("key", ["packages", "bank", "sub"]),
+      sb.from("topups").select("id,code,cc,mad,months,kind,status,payer_note,admin_note,created_at").order("created_at", { ascending: false }).limit(40),
+      sb.rpc("sub_status")]);
+    (st.data || []).forEach(r => { if (r.key === "bank") bank = r.value || {}; if (r.key === "packages") pkList = (r.value && r.value.list) || []; if (r.key === "sub") subCfg = r.value || null; });
+    const all = mine.data || [];
+    subInfo = sbs && sbs.data ? sbs.data : null; subRows = all.filter(r => r.kind === "sub");
+    topData = { bal: w.data ? w.data.balance : 0, rows: all.filter(r => r.kind !== "sub") };
+    drawTopup(); drawSub();
+  }
+  /* الاشتراك: يختار الأستاذ المدة، فيحصل على رمز IC- يكتبه في سبب التحويل؛ المدير يفعّل بعد التحقق (دالة admin_topup_decide) */
+  function drawSub() {
+    const open = !!(bank.rib && bank.holder), c = $("subCard"); if (!c) return;
+    const bundles = (subCfg && subCfg.bundles) || [], on = subCfg && subCfg.on !== false && bundles.length;
+    c.hidden = !subCfg;
+    const dFmt = d => new Date(d).toLocaleDateString(dateFmt[L] || dateFmt.ar, { year: "numeric", month: "long", day: "numeric" });
+    let s = t("sub_none"), col = "var(--mut)";
+    if (subInfo && subInfo.admin) { s = t("sub_admin"); col = "var(--ok, #1F9D5B)"; }
+    else if (subInfo && subInfo.active && subInfo.until) { s = t("sub_active", dFmt(subInfo.until)); col = "var(--ok, #1F9D5B)"; }
+    else if (subInfo && subInfo.until) { s = t("sub_expired", dFmt(subInfo.until)); col = "#B3241B"; }
+    $("subState").textContent = s; $("subState").style.color = col;
+    $("spk").innerHTML = on ? bundles.map(b => `<button type="button" data-mo="${esc(b.months)}" aria-pressed="${subSel === b.months}"><b>${esc(t("sub_mo", b.months))}</b><small>${esc(t("pk_mad", fmtN(b.mad)))}</small></button>`).join("") : "";
+    document.querySelectorAll("#spk button").forEach(b => b.onclick = () => { subSel = +b.dataset.mo; document.querySelectorAll("#spk button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("btnSub").disabled = !open; });
+    $("btnSub").disabled = !open || !on || !subSel; if (!open || !on) $("btnSub").disabled = true;
+    const rows = subRows; $("subMineW").hidden = !rows.length; $("subMine").innerHTML = "";
+    rows.forEach(r => { const d = document.createElement("div"), s2 = ST[r.status] || ST.pending; d.className = "req";
+      const day = new Date(r.created_at).toLocaleDateString(dateFmt[L] || dateFmt.ar, { year: "numeric", month: "long", day: "numeric" });
+      d.innerHTML = `<div class="rq1"><b>${esc(t("sub_mo", r.months))}</b><span class="mad">· ${esc(t("pk_mad", fmtN(r.mad)))}</span><span class="badge ${s2[0]}">${esc(t(r.status === "approved" ? "st_approved_s" : s2[1]))}</span></div>
+        <div class="rq2"><bdi dir="ltr">${esc(r.code)}</bdi><span>·</span><span>${esc(day)}</span></div>${r.admin_note && r.status === "rejected" ? `<div class="rqn">${esc(r.admin_note)}</div>` : ""}`;
+      if (r.status === "pending") { const v = document.createElement("button"); v.type = "button"; v.className = "btn ghost"; v.innerHTML = `<span class="bt">${esc(t("how"))}</span>`; v.onclick = () => howto(r, "howtoS", "msgS"); d.append(v); }
+      $("subMine").append(d); });
   }
   function drawTopup() {
     if (!topData) return;
@@ -285,8 +310,9 @@
       if (r.status === "pending") { const v = document.createElement("button"); v.type = "button"; v.className = "btn ghost"; v.innerHTML = `<span class="bt">${esc(t("how"))}</span>`; v.onclick = () => howto(r); d.append(v); }
       $("mine").append(d); });
   }
-  function howto(r) {
-    const h = $("howto"); h.hidden = false; h.innerHTML = "";
+  function howto(r, hid, mid) {
+    hid = hid || "howto"; mid = mid || "msgT";
+    const h = $(hid); h.hidden = false; h.innerHTML = "";
     const box = document.createElement("div"); box.className = "howto";
     box.innerHTML = '<div class="step"><i>1</i><div></div></div>';
     const s1 = box.firstChild.lastChild; s1.innerHTML = t("h1_h", fmtN(r.mad));
@@ -301,8 +327,8 @@
     h.append(box);
     const ta = $("tNote"), fit = () => { ta.style.height = "auto"; ta.style.height = Math.max(110, ta.scrollHeight + 2) + "px"; $("tCnt").textContent = ta.value.length + " / 300"; };
     ta.addEventListener("input", fit); fit();                     /* الخانة تتمدد مع النص، بلا شريط تمرير */
-    $("tSave").onclick = async () => { const x = await sb.rpc("topup_note", { p_id: r.id, p_note: $("tNote").value.trim() }); x.error ? show($("msgT"), "err", t("t_savefail")) : show($("msgT"), "ok", t("t_saved")); };
-    $("tCancel").onclick = async () => { const x = await sb.rpc("topup_note", { p_id: r.id, p_note: "", p_cancel: true }); if (x.error) return show($("msgT"), "err", t("t_cancelfail")); h.hidden = true; show($("msgT"), "ok", t("t_cancelled")); loadTopup(); };
+    $("tSave").onclick = async () => { const x = await sb.rpc("topup_note", { p_id: r.id, p_note: $("tNote").value.trim() }); x.error ? show($(mid), "err", t("t_savefail")) : show($(mid), "ok", t("t_saved")); };
+    $("tCancel").onclick = async () => { const x = await sb.rpc("topup_note", { p_id: r.id, p_note: "", p_cancel: true }); if (x.error) return show($(mid), "err", t("t_cancelfail")); h.hidden = true; show($(mid), "ok", t("t_cancelled")); loadTopup(); };
     h.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   $("btnTop").onclick = async () => {
@@ -312,6 +338,14 @@
     busy($("btnTop"), false);
     if (r.error) return show($("msgT"), "err", /too many/.test(r.error.message) ? t("t_many") : /bad package/.test(r.error.message) ? t("t_gone") : t("t_fail"));
     hide($("msgT")); await loadTopup(); howto(r.data);
+  };
+  $("btnSub").onclick = async () => {
+    if (!subSel) return show($("msgS"), "err", t("sub_pick"));
+    busy($("btnSub"), true);
+    const r = await sb.rpc("sub_request", { p_months: subSel });
+    busy($("btnSub"), false);
+    if (r.error) return show($("msgS"), "err", /too many/.test(r.error.message) ? t("sub_many") : /bad package/.test(r.error.message) ? t("sub_gone") : t("sub_fail"));
+    hide($("msgS")); await loadTopup(); howto(r.data, "howtoS", "msgS");
   };
   $("btnChange").onclick = () => { hide($("msgR")); view("reset"); $("rsPass").focus(); };
   $("btnOut").onclick = async () => { await sb.auth.signOut(); curUser = null; view("guest"); tab("in", false); show($("msg"), "ok", t("out_ok")); };
@@ -536,7 +570,7 @@
     applyStatic(); meterDraw();
     $("gTitle").textContent = t(tabNow === "fg" ? "fg_title" : "g_title");
     if (!$("home").hidden) {
-      homeTexts(); drawTopup(); fillRegions();
+      homeTexts(); drawTopup(); drawSub(); fillRegions();
       if (profile && !$("pfDone").hidden) showDone(); else { pfTitles(); drawChips(); }
     }
   });

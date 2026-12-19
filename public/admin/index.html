@@ -9,63 +9,66 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <title>إدارة iCorrected</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ic_admin_theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* لوحة إدارة iCorrected (8 دجنبر 2026). Layout: control room. Floating sidebar (right, RTL) + top bar + pages. Real-data pages first; future features grouped under «قريبًا». */
+/* لوحة إدارة iCorrected — تصميم «الليل» المعتمد (18 دجنبر 2026): داكنة افتراضيًا، مع زر للوضع الفاتح. نفس ألوان موقع icorrected.ma. */
 :root{
   --bg:#F4F0ED; --card:#FFFFFF; --card2:#F8F5F2; --fg:#1A1512; --mut:#6E655E; --line:#E8E1DB; --edge:rgba(255,255,255,.7);
   --brand:#C62828; --brand-ink:#FFFFFF; --ok:#2E7D4F; --okbg:#E7F2EB; --warn:#B4600A; --warnbg:#FCF0DF; --bad:#C62828; --badbg:#FBEAEA;
   --s1:#2a78d6; --s2:#eb6834; --gold1:#F7DC8A; --gold2:#C99A2E; --gold3:#8C6410;
-  --hero1:#221C19; --hero2:#120F0D; --hero-fg:#F5F1EE; --hero-mut:#B9AFA7;
-  --display:'Reem Kufi','IBM Plex Sans Arabic',Tahoma,sans-serif; --body:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif; --num:'IBM Plex Sans','Segoe UI',Arial,sans-serif;
+  --hero1:#221C19; --hero2:#120F0D; --hero-fg:#F5F1EE; --hero-mut:#B9AFA7; --navon:#1A1512; --navonfg:#FFFFFF; --glow:.08;
+  --display:'Reem Kufi','Readex Pro',Tahoma,sans-serif; --body:'Readex Pro',Tahoma,'Segoe UI',sans-serif; --num:'IBM Plex Sans','Segoe UI',Arial,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0B0A;--card:#191614;--card2:#211D1B;--fg:#F4EFEA;--mut:#A79E97;--line:#332D2A;--edge:rgba(255,255,255,.07);--brand:#E5484D;--brand-ink:#170F0E;--ok:#57C27E;--okbg:#14291D;--warn:#F0A04B;--warnbg:#2E2012;--bad:#FF6B63;--badbg:#2B1312;--s1:#3987e5;--s2:#d95926;--hero1:#2A221F;--hero2:#171210;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0D0B0A;--card:#191614;--card2:#211D1B;--fg:#F4EFEA;--mut:#A79E97;--line:#332D2A;--edge:rgba(255,255,255,.07);--brand:#E5484D;--brand-ink:#170F0E;--ok:#57C27E;--okbg:#14291D;--warn:#F0A04B;--warnbg:#2E2012;--bad:#FF6B63;--badbg:#2B1312;--s1:#3987e5;--s2:#d95926;--hero1:#2A221F;--hero2:#171210;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0C0B0E;--card:#141318;--card2:#1C1B21;--fg:#EFECF3;--mut:#9A96A3;--line:#2B2A31;--edge:rgba(255,255,255,.06);--brand:#E0352B;--brand-ink:#FFFFFF;--ok:#3FCB7B;--okbg:#12271B;--warn:#F4B740;--warnbg:#2B2210;--bad:#FF5B4F;--badbg:#2C1514;--s1:#6E98FF;--s2:#F08A4B;--hero1:#1E1D24;--hero2:#141318;--hero-fg:#EFECF3;--hero-mut:#9A96A3;--navon:#26252D;--navonfg:#FFFFFF;--glow:.16;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.6}
-body::after{content:"";position:fixed;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--brand),transparent 66%);opacity:.08;filter:blur(70px);top:-260px;left:-160px;pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--brand),transparent 66%);opacity:var(--glow);filter:blur(70px);top:-260px;left:-160px;pointer-events:none;z-index:0}
 .app{position:relative;z-index:1;display:grid;grid-template-columns:262px minmax(0,1fr);gap:18px;min-height:100vh;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .num,.tab{font-family:var(--num);font-variant-numeric:tabular-nums}
 /* sidebar */
-.side{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:4px;padding:18px 12px 14px;border-radius:26px;background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid var(--edge);box-shadow:0 30px 60px -44px rgba(60,20,20,.55);backdrop-filter:blur(18px);max-height:calc(100vh - 32px)}
+.side{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:3px;padding:18px 12px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -44px rgba(0,0,0,.5);max-height:calc(100vh - 32px);overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 16px}
-.brand i{font:700 15px var(--num);font-style:normal;width:40px;height:40px;border-radius:13px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center}
+.brand i{font:700 15px var(--num);font-style:normal;width:38px;height:38px;border-radius:11px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center}
 .brand b{display:block;font-size:16px}.brand small{color:var(--mut);font-size:12px}
-.nav{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 12px;border-radius:13px;border:0;background:none;color:var(--fg);font:500 14px var(--body);cursor:pointer;text-align:start;width:100%}
+.nav{display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:11px;border:0;background:none;color:var(--fg);font:500 14px var(--body);cursor:pointer;text-align:start;width:100%}
 .nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.75;flex:none}
 .nav:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
-.nav.on{background:var(--fg);color:var(--bg);font-weight:600}.nav.on svg{opacity:1}
-.nav .ct{margin-inline-start:auto;font:600 11.5px var(--num);background:var(--brand);color:var(--brand-ink);border-radius:9px;padding:1px 7px}
+.nav.on{background:var(--navon);color:var(--navonfg);font-weight:600}.nav.on svg{opacity:1}
+.nav .ct{margin-inline-start:auto;font:700 11px var(--num);background:var(--warn);color:#0C0B0E;border-radius:999px;padding:0 7px;line-height:18px}
 .grp{font-size:11.5px;color:var(--mut);padding:14px 12px 4px;letter-spacing:.02em}
 .nav.soon{color:var(--mut);cursor:default}.nav.soon:hover{background:none}
 .nav.soon em{margin-inline-start:auto;font-style:normal;font-size:10.5px;border:1px solid var(--line);border-radius:8px;padding:0 7px}
-.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px 0;border-top:1px solid var(--line)}
+.me{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 10px 0;border-top:1px solid var(--line)}
 .me span{width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:700;color:var(--brand)}
 .me div{flex:1;min-width:0}.me b{display:block;font-size:13px}.me small{color:var(--mut);font-size:11.5px;direction:ltr;display:block;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme="light"] .nav .ct{color:#fff}
+.themebtn{width:38px;min-height:32px;padding:0;justify-content:center}.themebtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav:focus-visible,.btn:focus-visible,.seg button:focus-visible,tr:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* main */
 .main{display:flex;flex-direction:column;gap:16px;min-width:0}
 .topbar{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:8px 4px 0}
-.topbar h1{margin:0;font:700 clamp(24px,2.6vw,32px)/1.2 var(--display)}
+.topbar h1{margin:0;font:700 clamp(26px,2.8vw,34px)/1.2 var(--display)}
 .topbar p{margin:2px 0 0;color:var(--mut)}
 .topbar .sp{flex:1}
-.seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line)}
+.seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .seg button{border:0;background:none;color:var(--mut);font:500 13px var(--body);padding:6px 13px;border-radius:9px;cursor:pointer}
-.seg button.on{background:var(--fg);color:var(--bg)}
-.btn{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 13.5px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button.on{background:var(--navon);color:var(--navonfg)}
+.btn{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:600 13.5px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.btn.dark{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.btn.dark{background:var(--navon);border-color:var(--navon);color:var(--navonfg)}
+.btn:hover{border-color:var(--mut)}.btn.pri:hover{filter:brightness(1.08);border-color:var(--brand)}
 .btn.sm{min-height:32px;padding:0 13px;font-size:12.5px}
 .demo{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;background:var(--warnbg);color:var(--warn);font-size:12.5px;font-weight:500}
 .demo i{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0}
 .ch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ch b{font-size:15.5px}.ch small{color:var(--mut);font-size:12.5px}.ch .sp{flex:1}
 /* KPI */
 .kpis{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:14px}
-.k{display:flex;flex-direction:column;gap:2px}.k small{color:var(--mut);font-size:12.5px}.k .v{font:600 28px/1.25 var(--num)}.k .v span{font-size:14px;color:var(--mut);font-weight:500}
+.k{display:flex;flex-direction:column;gap:2px}.k small{color:var(--mut);font-size:12.5px}.k .v{font:700 30px/1.2 var(--num)}.k .v span{font-size:14px;color:var(--mut);font-weight:500}
 .k .d{font-size:12px;color:var(--mut)}.k .d b{color:var(--ok);font-weight:600}.k .d b.dn{color:var(--bad)}
-.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--hero-fg);border:0;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#E5484D,transparent 66%);opacity:.35;filter:blur(40px);top:-120px;left:-60px}
+.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--hero-fg);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#E0352B,transparent 66%);opacity:.5;filter:blur(40px);top:-120px;left:-60px}
 .hero small,.hero .d{color:var(--hero-mut)}.hero .v{font-size:34px}
 .hero .split{display:flex;gap:16px;margin-top:8px;font-size:12.5px;color:var(--hero-mut)}.hero .split b{display:block;color:var(--hero-fg);font:600 15px var(--num)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
@@ -100,19 +103,19 @@ body::after{content:"";position:fixed;width:620px;height:620px;border-radius:50%
 .tools input{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;padding:0 14px;min-width:min(280px,100%)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 13px;font:500 12.5px var(--body);cursor:pointer}
-.chips button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips button.on{background:var(--navon);color:var(--navonfg);border-color:var(--navon)}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:720px}
 th{font-size:12px;color:var(--mut);font-weight:500;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}
 td.em{direction:ltr;text-align:right;font-weight:500}
 .coin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold1),var(--gold2) 58%,var(--gold3));color:#3B2A05;font:700 7.5px var(--num);vertical-align:middle;margin-inline-end:5px}
 .coin.big{width:54px;height:54px;font-size:14px;box-shadow:0 10px 22px -12px rgba(140,100,16,.7)}
 /* drawer */
-.dr{position:fixed;inset:0;z-index:20;background:rgba(10,8,7,.4);backdrop-filter:blur(4px);display:flex;justify-content:flex-start}
+.dr{position:fixed;inset:0;z-index:20;background:rgba(5,4,7,.55);backdrop-filter:blur(4px);display:flex;justify-content:flex-start}
 .dr[hidden]{display:none!important}
-.dp{width:min(460px,100%);height:100%;overflow:auto;background:var(--card);border-inline-end:1px solid var(--line);padding:20px 22px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;box-shadow:30px 0 60px -30px rgba(0,0,0,.5)}
+.dp{width:min(460px,100%);height:100%;overflow:auto;background:var(--bg);border-inline-end:1px solid var(--line);padding:20px 22px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;box-shadow:30px 0 60px -30px rgba(0,0,0,.5)}
 .dp h2{margin:0;font:600 17px var(--num);direction:ltr;text-align:right;word-break:break-all}
 .dk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dk div{background:var(--card2);border-radius:14px;padding:10px 12px}.dk small{color:var(--mut);font-size:11.5px}.dk b{display:block;font:600 18px var(--num)}
@@ -220,7 +223,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
 @media (max-width:700px){.gst{flex-wrap:wrap}.gst .day{margin-inline-start:0;width:100%;justify-content:space-around}}
 .page{display:flex;flex-direction:column;gap:14px}
 #gate{min-height:100vh;display:grid;place-items:center;padding:24px}
-.gbox{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -40px rgba(60,20,20,.5)}
+.gbox{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)}
 .gbox label{font-weight:500;font-size:13.5px}
 .gbox input{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;padding:0 14px}
 #gform{display:flex;flex-direction:column;gap:8px}
@@ -245,7 +248,7 @@ td.em{direction:ltr;text-align:right;font-weight:500}
     <div id="nav"></div>
     <div class="grp">قريبًا</div>
     <button class="nav soon" type="button" disabled><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>البريد وواتساب<em>قريبًا</em></button>
-    <div class="me"><span id="meI">?</span><div><b>المدير</b><small id="meE"></small></div><button class="btn sm" id="out" type="button">خروج</button></div>
+    <div class="me"><span id="meI">?</span><div><b>المدير</b><small id="meE"></small></div><button class="btn sm themebtn" id="theme" type="button" aria-label="تبديل الوضع الفاتح/الداكن" title="الوضع الفاتح / الداكن"><svg viewBox="0 0 24 24" id="themeI"></svg></button><button class="btn sm" id="out" type="button">خروج</button></div>
   </aside>
   <main class="main" id="main"></main>
 </div>
@@ -279,12 +282,12 @@ function netPer(usd,r,fx,gw,vat){return usd*r/(1+vat/100)*(1-gw/100)-usd*fx}   /
 var fx=function(){return +((S.cc&&S.cc.fx)||9.5)};
 var KIND={grant:['منح','g','+'],charge:['خصم','c','−'],purchase:['شراء','p','+'],refund:['استرجاع','g','↺'],adjust:['تصحيح يدوي','c','±']};
 var PAGES=[['overview','نظرة عامة','<path d="M3 12l9-8 9 8M5 10v10h14V10"/>'],['money','المال والمصاريف','<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>'],
-  ['topups','طلبات الشحن','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['teachers','الأساتذة','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.8.7 3 2.4 3.3 5"/>'],
+  ['topups','طلبات الشحن','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['subs','الاشتراكات','<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>'],['ss','فضاء التلاميذ','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>'],['teachers','الأساتذة','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.8.7 3 2.4 3.3 5"/>'],
   ['cc','قيمة العملة CC','<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a3.5 3.5 0 100 5.6"/>'],['ledger','دفتر الحركات','<path d="M5 4h11l3 3v13H5zM9 9h7M9 13h7M9 17h4"/>'],
   ['devices','الأجهزة والحسابات','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],['limits','الإعدادات والحدود','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'],
   ['guard','الحارس','<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>']];
-var pend=0,held=0,alerts=0;
-function nav(){$('nav').innerHTML=PAGES.map(function(p){return '<button class="nav '+(S.page===p[0]?'on':'')+'" type="button" data-p="'+p[0]+'"><svg viewBox="0 0 24 24">'+p[2]+'</svg>'+p[1]+(p[0]==='topups'&&pend?'<span class="ct">'+pend+'</span>':'')+(p[0]==='devices'&&held?'<span class="ct">'+held+'</span>':'')+(p[0]==='guard'&&alerts?'<span class="ct">'+alerts+'</span>':'')+'</button>'}).join('');
+var pend=0,held=0,alerts=0,spend=0;
+function nav(){$('nav').innerHTML=PAGES.map(function(p){return '<button class="nav '+(S.page===p[0]?'on':'')+'" type="button" data-p="'+p[0]+'"><svg viewBox="0 0 24 24">'+p[2]+'</svg>'+p[1]+(p[0]==='topups'&&pend?'<span class="ct">'+pend+'</span>':'')+(p[0]==='subs'&&spend?'<span class="ct">'+spend+'</span>':'')+(p[0]==='devices'&&held?'<span class="ct">'+held+'</span>':'')+(p[0]==='guard'&&alerts?'<span class="ct">'+alerts+'</span>':'')+'</button>'}).join('');
   document.querySelectorAll('#nav .nav').forEach(function(b){b.onclick=function(){go(b.dataset.p)}})}
 function go(p){S.page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}render()}
 window.addEventListener('hashchange',function(){var p=location.hash.slice(1);if(p&&p!==S.page){S.page=p;render()}});
@@ -304,10 +307,10 @@ function fillDays(st){var P=S.period,m={},out=[];(st.days||[]).forEach(function(
   for(var i=P-1;i>=0;i--){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);var k=d.toISOString().slice(0,10),x=m[k]||{};out.push({d:d,h:+x.haiku||0,s:+x.other||0})}return out}
 /* ---------- نظرة عامة ---------- */
 async function overview(){loading('نظرة عامة');var st;try{st=await rpc('admin_stats',{p_days:S.period})}catch(e){return fail('نظرة عامة',e)}
-  pend=+st.pending_topups||0;nav();
+  pend=+st.pending_topups||0;spend=+st.pending_subs||0;nav();
   var M=money(st), cost=+st.cost_usd||0, D=fillDays(st), son=D.reduce(function(a,x){return a+x.s},0), lim=S.limits||{};
   var h='<div class="page">'+top('نظرة عامة','حالة iCorrected الآن: الأساتذة، والاستهلاك، والمال.',seg()+GRANT)
-   +(pend?'<button type="button" class="demo" data-go="topups" style="border:0;cursor:pointer;width:100%;text-align:start"><i></i>'+pend+' طلب شحن ينتظر التحقق. اضغط لمراجعته.</button>':'')
+   +(pend?'<button type="button" class="demo" data-go="topups" style="border:0;cursor:pointer;width:100%;text-align:start"><i></i>'+pend+' طلب شحن ينتظر التحقق. اضغط لمراجعته.</button>':'')+(spend?'<button type="button" class="demo" data-go="subs" style="border:0;cursor:pointer;width:100%;text-align:start"><i></i>'+spend+' طلب اشتراك ينتظر التحقق. اضغط لمراجعته.</button>':'')
    +'<div class="kpis"><div class="card k hero" data-go="money" style="cursor:pointer"><small>صافي الفترة بعد كل المصاريف</small><span class="v num">'+fmt(M.net)+' <span style="color:var(--hero-mut)">درهم</span></span>'
    +'<div class="split"><span>الدخل<b>'+fmt(M.income)+' د</b></span><span>المصاريف والخسائر<b>'+fmt(M.out)+' د</b></span><span>الهامش<b>'+(M.income?fmt(100*M.net/M.income)+'%':'—')+'</b></span></div></div>'
    +'<div class="card k"><small>الأساتذة</small><span class="v num">'+fmt(st.teachers)+'</span><span class="d"><b>+'+fmt(st.new_week)+'</b> هذا الأسبوع · '+fmt(st.unconfirmed)+' لم يؤكدوا البريد</span></div>'
@@ -410,6 +413,72 @@ async function topupsPage(){loading('طلبات الشحن');var L;try{L=await r
   document.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){decide(+b.dataset.ok,true)}});
   document.querySelectorAll('[data-no]').forEach(function(b){b.onclick=function(){decide(+b.dataset.no,false)}});
   bindCommon()}
+/* ---------- الاشتراكات ---------- */
+var SUBDEF={on:true,gate:false,price:50,bundles:[{months:1,mad:50},{months:3,mad:150},{months:6,mad:300},{months:12,mad:600}],grace_days:3};
+async function subsPage(){loading('الاشتراكات');var r;try{r=await Promise.all([rpc('admin_sub_stats'),rpc('admin_subs'),rpc('admin_topups',{p_status:S.stf||'pending',p_kind:'sub'}),setting('sub')])}catch(e){return fail('الاشتراكات',/Could not find|does not exist|PGRST202/.test(e.message)||/sql\//.test(e.message)?{message:'شغّل ملف sql/012_subscriptions.sql في Supabase أولًا.'}:e)}
+  var K=r[0],T=r[1],R=r[2],C=r[3]||SUBDEF;S.sub=C;spend=+K.pending||0;nav();var bankOk=S.bank&&S.bank.rib&&S.bank.holder,now=Date.now();
+  var st=function(u){var d=(new Date(u)-now)/864e5;return d<=0?['bad','منتهٍ']:d<=7?['warn','ينتهي بعد '+Math.ceil(d)+' أيام']:['ok','نشط']};
+  var h='<div class="page">'+top('الاشتراكات','المقاعد، الغياب، دفتر النصوص (في البرنامج وتطبيق الهاتف). التصحيح بالذكاء الاصطناعي يبقى بالرصيد، خارج الاشتراك.','<button class="btn pri" type="button" id="subGrant">منح اشتراك يدويًا</button>')
+   +(bankOk?'':'<button type="button" class="demo" data-go="limits" style="border:0;cursor:pointer;width:100%;text-align:start"><i></i>معلومات الحساب البنكي فارغة، فلا يستطيع الأستاذ طلب اشتراك. اضغط لإضافتها.</button>')
+   +(C.gate?'<div class="demo" style="background:var(--okbg);color:var(--ok)"><i style="background:var(--ok)"></i>القفل مفعّل: من لا اشتراك له (بعد مدة السماح) لا يفتح المقاعد والغياب ودفتر النصوص.</div>':'<div class="demo"><i></i>القفل غير مفعّل بعد: الاشتراك يُطلب ويُفعَّل، لكن الميزات ما زالت مفتوحة للجميع. فعّله من «السعر والباقات» حين تعلن الاشتراك.</div>')
+   +'<div class="k4">'+[['مشتركون نشطون',fmt(K.active),'من '+fmt(K.teachers)+' أستاذًا مسجلًا',''],['مداخيل الاشتراكات (30 يومًا)',fmt(K.income_30)+' DH','تحويلات معتمدة، خارج شحن الرصيد','color:var(--ok)'],['طلبات تنتظر',fmt(K.pending),'تحقق من وصول التحويل',K.pending?'color:var(--warn)':''],['ينتهون خلال 7 أيام',fmt(K.expiring),'منتهون سابقًا: '+fmt(K.expired),K.expiring?'color:var(--bad)':'']].map(function(x){return '<div class="card k"><small>'+x[0]+'</small><span class="v num" style="'+x[3]+'">'+x[1]+'</span><span class="d">'+x[2]+'</span></div>'}).join('')+'</div>'
+   +'<div class="card"><div class="ch"><b>طلبات الاشتراك</b><span class="sp"></span><div class="chips">'+[['pending','تنتظر التحقق'],['approved','معتمدة'],['rejected','مرفوضة'],['all','الكل']].map(function(c){return '<button type="button" class="'+((S.stf||'pending')===c[0]?'on':'')+'" data-sf="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div></div>'
+   +(R.length?'<div class="held">'+R.map(function(t,i){var s2={pending:'<span class="pill warn">ينتظر</span>',approved:'<span class="pill ok">معتمد</span>',rejected:'<span class="pill bad">مرفوض</span>',cancelled:'<span class="pill mut">ألغاه الأستاذ</span>'}[t.status];
+     return '<div class="h" data-row="'+i+'"><p><span class="em">'+esc(t.email)+'</span><small><b class="num" style="color:var(--fg)">'+fmt(t.mad,2)+' درهم · '+fmt(t.months)+' شهر</b> · رمز التحويل <b class="num" dir="ltr">'+esc(t.code)+'</b> · '+dt(t.created_at)+'</small>'+(t.payer_note?'<small>معلومات الأستاذ: '+esc(t.payer_note)+'</small>':'')+(t.admin_note?'<small>ملاحظتك: '+esc(t.admin_note)+'</small>':'')+'</p>'
+      +'<div class="acts">'+(t.status==='pending'?'<button class="btn sm" type="button" data-no="'+i+'">ارفض</button><button class="btn pri sm" type="button" data-ok="'+i+'">تفعيل</button>':s2)+'</div></div>'}).join('')+'</div>':'<p style="color:var(--mut);margin:0">'+((S.stf||'pending')==='pending'?'لا طلبات تنتظر التحقق.':'لا طلبات.')+'</p>')+'</div>'
+   +'<div class="card"><div class="ch"><b>المشتركون</b><small>'+fmt(T.length)+' حسابًا لهم اشتراك، حاليًا أو منتهيًا</small></div>'
+   +(T.length?'<div class="tw"><table class="mtab"><thead><tr><th>الأستاذ</th><th>الحالة</th><th>ينتهي</th><th>دفع</th><th>آخر تغيير</th><th></th></tr></thead><tbody>'+T.map(function(u,i){var s=st(u.until);return '<tr data-su="'+i+'" style="cursor:default"><td class="em">'+esc(u.email)+'</td><td><span class="pill '+s[0]+'">'+s[1]+'</span></td><td class="num">'+dd(u.until)+'</td><td class="num">'+fmt(u.paid_mad)+' DH · '+fmt(u.paid_n)+'</td><td>'+dd(u.updated_at)+(u.note?' <small style="color:var(--mut)">· '+esc(u.note)+'</small>':'')+'</td><td><button class="btn sm" type="button" data-ext="'+i+'">تمديد شهر</button> <button class="btn sm" type="button" data-stop="'+i+'">إيقاف</button></td></tr>'}).join('')+'</tbody></table></div>':'<p style="color:var(--mut);margin:0">لا مشتركين بعد. أول طلب سيظهر هنا.</p>')+'</div>'
+   +'<div class="card" id="subSet"><div class="ch"><b>السعر والباقات</b><small>تظهر للأستاذ في «اشترك». غيّرها هنا ثم احفظ.</small></div>'
+   +'<div class="lim"><div><label>سعر الشهر (درهم)</label><input id="sPrice" type="number" min="1" step="1" value="'+(+C.price||50)+'"><small>أساس المقارنة فقط؛ كل باقة لها مبلغها أدناه.</small></div>'
+   +'<div><label>مدة السماح بعد الانتهاء (أيام)</label><input id="sGrace" type="number" min="0" max="30" step="1" value="'+(C.grace_days!=null?+C.grace_days:3)+'"><small>تبقى الميزات تعمل هذه المدة كي لا يتعطل أستاذ لتأخر تحويله.</small></div></div>'
+   +'<div class="exp" id="sBun">'+(C.bundles||[]).map(function(b,i){return '<div><span><b>'+b.months+' '+(b.months===1?'شهر':'أشهر')+'</b></span><input class="sbm" type="number" min="1" step="1" value="'+(+b.mad||0)+'" data-m="'+b.months+'" style="min-height:36px;width:110px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--fg);padding:0 10px;font:600 14px var(--num)"><small>درهم</small></div>'}).join('')+'</div>'
+   +'<div class="tools" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sOn" '+(C.on!==false?'checked':'')+'> قبول طلبات الاشتراك الجديدة</label><label style="display:flex;gap:8px;align-items:center;margin-inline-start:16px"><input type="checkbox" id="sGate" '+(C.gate?'checked':'')+'> <b>قفل الميزات عمن لا اشتراك له</b></label><span class="sp" style="flex:1"></span><button class="btn pri" type="button" id="sSave">حفظ الباقات</button></div></div></div>';
+  $('main').innerHTML=h;bindCommon();
+  document.querySelectorAll('[data-sf]').forEach(function(b){b.onclick=function(){S.stf=b.dataset.sf;subsPage()}});
+  var decide=function(i,ok){var t=R[i],row=document.querySelector('[data-row="'+i+'"] .acts');
+    row.innerHTML='<div class="confirm" style="width:100%"><span style="flex:1">'+(ok?'تفعيل <b class="num">'+fmt(t.months)+' شهر</b> لـ <b dir="ltr">'+esc(t.email)+'</b>؟ تأكد أن <b class="num">'+fmt(t.mad,2)+' درهم</b> بالرمز <b dir="ltr">'+esc(t.code)+'</b> وصلت حسابك.':'رفض طلب <b dir="ltr">'+esc(t.email)+'</b>؟')+'</span>'
+      +'<input id="sn'+i+'" placeholder="'+(ok?'ملاحظة (اختياري)':'السبب، يراه الأستاذ')+'" style="min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 10px;font:inherit"><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn '+(ok?'pri':'dark')+' sm" type="button" data-y>'+(ok?'تفعيل':'رفض')+'</button></div>';
+    row.querySelector('[data-x]').onclick=subsPage;
+    row.querySelector('[data-y]').onclick=async function(){this.disabled=true;try{await rpc('admin_topup_decide',{p_id:t.id,p_ok:ok,p_note:$('sn'+i).value.trim()||null});toast(ok?'فُعّل الاشتراك لـ '+t.email:'رُفض الطلب.');subsPage()}catch(e){toast(e.message);this.disabled=false}}};
+  document.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){decide(+b.dataset.ok,true)}});
+  document.querySelectorAll('[data-no]').forEach(function(b){b.onclick=function(){decide(+b.dataset.no,false)}});
+  document.querySelectorAll('[data-ext]').forEach(function(b){b.onclick=async function(){var u=T[+b.dataset.ext];b.disabled=true;try{await rpc('admin_sub_grant',{p_email:u.email,p_months:1,p_note:'تمديد يدوي'});toast('مُدّد اشتراك '+u.email+' شهرًا.');subsPage()}catch(e){toast(e.message);b.disabled=false}}});
+  document.querySelectorAll('[data-stop]').forEach(function(b){b.onclick=function(){var u=T[+b.dataset.stop],cell=b.parentNode;cell.innerHTML='<div class="confirm"><span>إيقاف اشتراك <b dir="ltr">'+esc(u.email)+'</b> الآن؟</span><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn dark sm" type="button" data-y>إيقاف</button></div>';
+    cell.querySelector('[data-x]').onclick=subsPage;cell.querySelector('[data-y]').onclick=async function(){this.disabled=true;try{await rpc('admin_sub_stop',{p_email:u.email});toast('أُوقف الاشتراك.');subsPage()}catch(e){toast(e.message);this.disabled=false}}}});
+  $('subGrant').onclick=function(){var m=document.createElement('div');m.className='card';m.style.cssText='position:fixed;z-index:25;top:80px;left:50%;transform:translateX(-50%);width:min(440px,92vw);box-shadow:0 30px 80px -20px rgba(0,0,0,.7)';
+    m.innerHTML='<div class="ch"><b>منح اشتراك يدويًا</b></div><div class="form"><label>البريد</label><input id="gEm" type="email" dir="ltr"><label>عدد الأشهر</label><input id="gMo" type="number" min="1" max="24" value="1"><label>ملاحظة</label><input id="gNt" placeholder="مثلًا: هدية"></div><div class="tools" style="margin:12px 0 0"><span style="flex:1"></span><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn pri sm" type="button" data-y>منح</button></div>';
+    document.body.appendChild(m);m.querySelector('[data-x]').onclick=function(){m.remove()};
+    m.querySelector('[data-y]').onclick=async function(){var em=$('gEm').value.trim(),mo=+$('gMo').value;if(!em||!(mo>=1)){toast('اكتب البريد وعدد الأشهر.');return}this.disabled=true;try{await rpc('admin_sub_grant',{p_email:em,p_months:mo,p_note:$('gNt').value.trim()||null});m.remove();toast('مُنح '+mo+' شهر لـ '+em);subsPage()}catch(e){toast(e.message);this.disabled=false}}};
+  $('sSave').onclick=async function(){var bs=[];document.querySelectorAll('.sbm').forEach(function(i){var v=+i.value;if(v>0)bs.push({months:+i.dataset.m,mad:v})});
+    var pr=+$('sPrice').value,gr=+$('sGrace').value;if(!bs.length||!(pr>0)){toast('أدخل سعرًا صحيحًا لكل باقة.');return}
+    this.disabled=true;try{await rpc('admin_set_setting',{p_key:'sub',p_value:{on:$('sOn').checked,gate:$('sGate').checked,price:pr,bundles:bs,grace_days:Math.max(0,Math.min(30,Math.round(gr||0)))}});toast('حُفظت الباقات.');subsPage()}catch(e){toast(e.message);this.disabled=false}}}
+/* ---------- فضاء التلاميذ ---------- */
+async function ssPage(){loading('فضاء التلاميذ');var r;try{r=await Promise.all([rpc('admin_ss_stats'),setting('ss')])}catch(e){return fail('فضاء التلاميذ',/Could not find|does not exist|PGRST202/.test(e.message)||/sql\//.test(e.message)?{message:'شغّل ملف sql/013_student_space.sql في Supabase أولًا.'}:e)}
+  var K=r[0],C=r[1]||{on:true,gen:true,gen_day:200,model:'gemini-2.5-flash'};
+  var kc=function(t,v,s,st){return '<div class="card k"><small>'+t+'</small><span class="v num" style="'+(st||'')+'">'+v+'</span><span class="d">'+s+'</span></div>'};
+  var h='<div class="page">'+top('فضاء التلاميذ','التلاميذ يرون نتائجهم المنشورة ويتدرّبون على أخطائهم. لا أسماء ولا صور على الخادم: بصمات رموز مسار، ونقط، ونص القراءة.','<a class="btn" href="/student/" target="_blank" rel="noopener" style="text-decoration:none">فتح فضاء التلميذ</a>')
+   +(C.on===false?'<div class="demo" style="background:var(--badbg);color:var(--bad)"><i style="background:var(--bad)"></i>فضاء التلاميذ متوقف: لا ربط ولا نشر جديد. فعّله من «التحكم» أدناه.</div>':'')
+   +'<div class="k4">'+kc('حسابات التلاميذ',fmt(K.students),'مربوطة بأقسام: '+fmt(K.linked)+' من '+fmt(K.coded)+' رمزًا مطبوعًا')+kc('فروض منشورة',fmt(K.exams),fmt(K.results)+' نتيجة · '+fmt(K.teachers)+' أستاذًا ينشر')
+   +kc('تمارين محلولة اليوم',fmt(K.practice_today),fmt(K.practice_users)+' تلميذًا تدرّب هذا الأسبوع','color:var(--ok)')+kc('محاولات ربط خاطئة (24 س)',fmt(K.fails_today),'5 خاطئة = انتظار 15 دقيقة',K.fails_today>20?'color:var(--bad)':'')+'</div>'
+   +'<div class="grid2b"><div class="card"><div class="ch"><b>قوالب التمارين</b><small>Gemini المجاني · قالب واحد لكل سؤال أخطأ فيه تلاميذ</small></div><div class="hl">'
+   +'<div><span>جاهزة</span><b class="num" style="color:var(--ok)">'+fmt(K.tpl_ok)+'</b></div><div><span>تنتظر التوليد</span><b class="num">'+fmt(K.tpl_need)+'</b></div><div><span>تعذّر توليدها (بعد 3 محاولات)</span><b class="num">'+fmt(K.tpl_fail)+'</b></div><div><span>وُلّدت آخر 24 ساعة / الحد اليومي</span><b class="num">'+fmt(K.tpl_today)+' / '+fmt(C.gen_day||200)+'</b></div></div>'
+   +'<div class="tools" style="margin:12px 0 0"><button class="btn pri sm" type="button" id="ssGen"'+(K.tpl_need?'':' disabled')+'>توليد 3 قوالب الآن</button><small style="color:var(--mut)">ما يُرسل: عنوان السؤال وجواب الأستاذ النموذجي فقط.</small></div></div>'
+   +'<div class="card"><div class="ch"><b>محاولات الربط الخاطئة</b><small>آخر 24 ساعة، حسب رمز مسار (بصمة مختصرة)</small></div>'
+   +((K.fails_top||[]).length?'<div class="hl">'+K.fails_top.map(function(x){return '<div><span class="num" dir="ltr">'+esc(x.mh)+'…</span><b class="num">'+fmt(x.n)+' · '+dt(x.last)+'</b></div>'}).join('')+'</div>':'<p style="color:var(--mut);margin:0">لا محاولات خاطئة.</p>')+'</div></div>'
+   +'<div class="card"><div class="ch"><b>التحكم</b></div><div class="lim">'
+   +'<div><label><input type="checkbox" style="width:auto;min-height:0;margin-inline-end:6px;vertical-align:-2px" id="ssOn" '+(C.on!==false?'checked':'')+'> فضاء التلاميذ مفتوح</label><small>إطفاؤه يوقف الربط والنشر الجديد، ويعرض للتلاميذ «متوقف مؤقتًا».</small></div>'
+   +'<div><label><input type="checkbox" style="width:auto;min-height:0;margin-inline-end:6px;vertical-align:-2px" id="ssG" '+(C.gen!==false?'checked':'')+'> توليد قوالب جديدة</label><small>القوالب الجاهزة تبقى تعمل حتى لو أطفأته.</small></div>'
+   +'<div><label>الحد اليومي للتوليد</label><input id="ssDay" type="number" min="0" max="5000" value="'+(+C.gen_day||200)+'"><small>طلبات Gemini في اليوم (الحد المجاني محدود).</small></div>'
+   +'<div><label>نموذج Gemini</label><input id="ssM" dir="ltr" value="'+esc(C.model||'gemini-2.5-flash')+'" style="font:500 14px var(--num)"><small>كما يسمّيه Google، مثلًا gemini-2.5-flash.</small></div></div>'
+   +'<div class="tools" style="margin:12px 0 0"><span style="flex:1"></span><button class="btn pri" type="button" id="ssSave">حفظ</button></div></div>'
+   +'<div class="card"><div class="ch"><b>الحذف السنوي</b><small>كل ما نُشر لسنة دراسية، وتلاميذها وروابطهم. لا رجوع فيه.</small></div><div class="tools">'
+   +'<select class="gsel" id="ssY">'+(K.old_years||[]).map(function(y){return '<option>'+esc(y)+'</option>'}).join('')+'</select><button class="btn sm" type="button" id="ssPurge"'+((K.old_years||[]).length?'':' disabled')+'>حذف هذه السنة</button></div></div></div>';
+  $('main').innerHTML=h;bindCommon();
+  $('ssSave').onclick=async function(){this.disabled=true;try{await rpc('admin_set_setting',{p_key:'ss',p_value:{on:$('ssOn').checked,gen:$('ssG').checked,gen_day:Math.max(0,Math.min(5000,+$('ssDay').value||0)),model:($('ssM').value||'gemini-2.5-flash').trim().slice(0,60)}});toast('حُفظ.');ssPage()}catch(e){toast(e.message);this.disabled=false}};
+  $('ssGen').onclick=async function(){this.disabled=true;try{var s=(await sb.auth.getSession()).data.session;var x=await fetch(cfg.SUPABASE_URL+'/functions/v1/ss-tpl',{method:'POST',headers:{authorization:'Bearer '+s.access_token,apikey:cfg.SUPABASE_KEY,'content-type':'application/json'},body:'{}'});
+    var j=await x.json().catch(function(){return {}});toast(x.ok?('وُلّد '+(j.made||0)+' قالب'+(j.failed?' · تعذّر '+j.failed:'')):(j.error||'دالة ss-tpl غير منشورة بعد، أو ينقصها مفتاح GEMINI_API_KEY.'));ssPage()}catch(e){toast('دالة ss-tpl غير منشورة بعد في Supabase.');this.disabled=false}};
+  $('ssPurge').onclick=function(){var y=$('ssY').value,b=this,cell=b.parentNode;cell.innerHTML='<div class="confirm" style="width:100%"><span style="flex:1">حذف كل ما نُشر لسنة <b dir="ltr">'+esc(y)+'</b> وروابط تلاميذها؟ لا رجوع.</span><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn stop sm" type="button" data-y>حذف</button></div>';
+    cell.querySelector('[data-x]').onclick=ssPage;cell.querySelector('[data-y]').onclick=async function(){this.disabled=true;try{var o=await rpc('admin_ss_purge',{p_year:y});toast('حُذف '+fmt(o.exams)+' فرضًا و'+fmt(o.students)+' تلميذًا.');ssPage()}catch(e){toast(e.message);this.disabled=false}}}}
 /* ---------- الأساتذة ---------- */
 async function teachersPage(){loading('الأساتذة');try{var r=await Promise.all([rpc('admin_teachers'),rpc('admin_teachers_usage',{p_days:30}),rpc('admin_profile_stats').catch(function(e){return {missing:/009_profile|Could not find|PGRST202/.test(e.message)||/sql\/003/.test(e.message)}}),geoLoad()]);S.teachers=r[0];S.usage={};r[1].forEach(function(u){S.usage[(u.email||'').toLowerCase()]=u});S.pstat=r[2]}catch(e){return fail('الأساتذة',e)}
   drawTeachers()}
@@ -656,7 +725,7 @@ function units(root){(root||document).querySelectorAll('input[data-u]').forEach(
   el.style.setProperty('padding-left',Math.round(22+el.dataset.u.length*7.5)+'px','important')})}
 new MutationObserver(function(){units($('main'));units($('dp'))}).observe(document.body,{childList:true,subtree:true});
 /* ---------- تشغيل ---------- */
-function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
+function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,subs:subsPage,ss:ssPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
 var rt,rw=innerWidth;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth===rw)return;rw=innerWidth;if(S.page==='overview'&&$('chart')&&S.chartD)drawChart(S.chartD)},400)});
 async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جارٍ التحقق…');
   var s=(await sb.auth.getSession()).data.session;
@@ -666,12 +735,16 @@ async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جار
   S.me=s.user.email;$('meE').textContent=S.me;$('meI').textContent=(S.me||'?').slice(0,1).toUpperCase();
   try{var r=await Promise.all([setting('cc'),setting('limits'),setting('bank'),setting('fixed')]);S.cc=r[0];S.limits=r[1]||{};S.bank=r[2]||{};S.fixed=r[3]||{list:[]}}catch(e){}
   $('gate').hidden=true;$('app').hidden=false;render();
+  rpc('admin_sub_stats').then(function(x){spend=+x.pending||0;nav()},function(){});
   if(S.page!=='guard')rpc('admin_guard').then(function(G){alerts=(G.open||[]).filter(function(a){return a.level!=='info'}).length;nav()},function(){})}
 $('gform').addEventListener('submit',async function(e){e.preventDefault();var b=$('gb');b.disabled=true;
   var r=await sb.auth.signInWithPassword({email:$('ge').value.trim().toLowerCase(),password:$('gp').value});b.disabled=false;$('gp').value='';
   if(r.error){gmsg(/not confirmed/i.test(r.error.message)?'أكّد بريدك أولًا.':'البريد أو كلمة السر غير صحيحة.',1);return}enter()});
 async function out(){await sb.auth.signOut();location.href='/'}
 $('gout').onclick=out;$('out').onclick=out;
+/* الوضع الفاتح/الداكن: يُحفظ في هذا المتصفح فقط */
+function themeIcon(){var d=document.documentElement.dataset.theme!=='light';$('themeI').innerHTML=d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>':'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';$('theme').title=d?'الوضع الفاتح':'الوضع الداكن'}
+$('theme').onclick=function(){var l=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=l?'light':'dark';try{localStorage.setItem('ic_admin_theme',l?'light':'dark')}catch(e){}themeIcon();if(S.chartD)try{drawChart(S.chartD)}catch(e){}};themeIcon();
 enter();
 })();
 

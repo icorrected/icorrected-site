@@ -17,3 +17,7 @@
 /account/*
   X-Robots-Tag: noindex
   Cache-Control: no-store
+
+/student/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
