@@ -9,7 +9,17 @@
   const dfmt = d => d ? new Date(d).toLocaleDateString("ar-MA-u-nu-latn", { day: "numeric", month: "long" }) : "";
   if (!window.supabase || !cfg.SUPABASE_URL) { app.innerHTML = '<div class="msg err">تعذّر تحميل الصفحة. أعد المحاولة بعد قليل.</div>'; return; }
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "ic-student-auth" } });   // جلسة منفصلة عن حساب الأستاذ في الموقع نفسه
-  const S = { user: null, me: null, prac: null, exams: {}, genTried: false };
+  const S = { user: null, me: null, prac: null, exams: {}, genTried: false, day: "" };
+  // تطبيق IC Student (أندرويد) يفتح هذه الصفحة ويضع الجسر window.ICApp: نخبره بحالة تمارين اليوم ليقرر التذكير اليومي
+  const APP = window.ICApp || null;
+  function appState() {
+    if (!APP) return;
+    try {
+      const pr = S.prac || {}, items = pr.items || [], tot = Math.min(5, items.length), done = pr.done_today || [];
+      const left = items.slice(0, 5).filter(x => !done.includes(x.qk)).length;
+      APP.state(JSON.stringify({ date: today(), total: tot, left, pending: pr.pending || 0, streak: (S.me && S.me.streak) || 0 }));
+    } catch (e) { /* الجسر غير متاح */ }
+  }
   const ST = { ok: ["#1F9D5B", "#E6F4EC", "✓"], part: ["#C98A00", "#FFF4DC", "◐"], bad: ["#D2261C", "#FDECEA", "✗"], blank: ["#D2261C", "#FDECEA", "∅"] };
   // نص القراءة والملاحظة قد يحمل صيغ LaTeX من الذكاء الاصطناعي ($11{,}72$، rac…): تُعرض كتابةً عادية مقروءة
   const SUP = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻"};
@@ -188,7 +198,7 @@
   }
 
   /* ---------------- تمارين اليوم ---------------- */
-  async function loadPractice() { try { S.prac = await rpc("ss_practice_today"); } catch (e) { S.prac = { items: [], pending: 0, done_today: [] }; } return S.prac; }
+  async function loadPractice() { try { S.prac = await rpc("ss_practice_today"); appState(); } catch (e) { S.prac = { items: [], pending: 0, done_today: [] }; } return S.prac; }
   async function genTemplates() {          // قوالب ما زالت تُحضَّر: نطلب توليدها مرة في الجلسة (دالة الخادم تحدّ العدد اليومي)
     S.genTried = true;
     try { const s = (await sb.auth.getSession()).data.session; if (!s) return;
@@ -216,7 +226,7 @@
         const k = +b.dataset.k, good = k === inst.correct;
         document.querySelectorAll("[data-k]").forEach(z => z.classList.remove("good", "bad")); b.classList.add(good ? "good" : "bad");
         $("fb").innerHTML = good ? `<div class="msg ok"><b>أحسنت! ✓</b><div dir="auto">${esc(inst.explain || "")}</div></div>` : `<div class="msg err"><b>ليس بعد.</b> ${first ? "جرّب مرة أخرى." : `<div dir="auto">${esc(inst.explain || "")}</div>`}</div>`;
-        if (first) { first = false; try { await rpc("ss_practice_done", { p_qk: it.qk, p_ok: good }); if (good) (pr.done_today = pr.done_today || []).push(it.qk); } catch (e) {} }
+        if (first) { first = false; try { await rpc("ss_practice_done", { p_qk: it.qk, p_ok: good }); if (good) { (pr.done_today = pr.done_today || []).push(it.qk); appState(); } } catch (e) {} }
         if (good) { $("nx").disabled = false; $("nx").textContent = i < list.length - 1 ? "التمرين التالي" : "إنهاء"; }
       });
       $("nx").onclick = () => { if (i < list.length - 1) { i++; show(); } else { S.me = null; location.hash = "#home"; boot(); } };
@@ -234,8 +244,31 @@
       <button class="btn ghost" type="button" id="mO" style="color:var(--red)">تسجيل الخروج</button>
       <div class="safe">ⓘ <span>أستاذ آخر يصحّح بـ iCorrected؟ اطلب منه رمز تفعيله، ثم «ربط قسم أو أستاذ آخر».</span></div>`;
     $("mL").onclick = () => linkView(true);
-    $("mO").onclick = async () => { await sb.auth.signOut(); S.user = S.me = S.prac = null; S.exams = {}; authView("in"); };
+    $("mO").onclick = async () => { await sb.auth.signOut(); S.user = S.me = S.prac = null; S.exams = {}; if (APP) try { APP.state('{"out":true}'); } catch (e) {} authView("in"); };
+    if (APP) remCard();
   }
+  // التذكير اليومي (داخل التطبيق فقط): تشغيل/إيقاف + الساعة
+  function remCard() {
+    let r = {}; try { r = JSON.parse(APP.reminder() || "{}"); } catch (e) {}
+    const hrs = Array.from({ length: 15 }, (_, i) => i + 8), cur = `${r.h == null ? 18 : r.h}:${r.m || 0}`;
+    const box = document.createElement("div"); box.className = "card"; box.id = "mRem";
+    box.style.cssText = "display:flex;flex-direction:column;gap:12px";
+    box.innerHTML = `<label style="display:flex;align-items:center;gap:12px;cursor:pointer"><span style="flex:1"><b style="display:block">تذكير تمرين اليوم</b><small style="color:var(--mut)">إشعار واحد في اليوم، لا يصلك إن أنهيت تمارينك.</small></span>
+        <input type="checkbox" id="rOn" ${r.on !== false ? "checked" : ""} style="width:22px;height:22px;accent-color:#D2261C"></label>
+      <div class="f" ${r.on === false ? "hidden" : ""} id="rT"><label for="rH">الساعة</label><select class="in" id="rH">${hrs.flatMap(h => [0, 30].map(m => `<option value="${h}:${m}" ${`${h}:${m}` === cur ? "selected" : ""}>${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}</option>`)).join("")}</select></div>
+      ${r.on !== false && r.allowed === false ? `<div class="msg err">الإشعارات متوقفة لهذا التطبيق في إعدادات الهاتف. اضغط على المفتاح مرة أخرى لفتح الإعدادات وتفعيلها.</div>` : ""}`;
+    app.insertBefore(box, $("mL"));
+    const save = () => { const [h, m] = $("rH").value.split(":").map(Number); try { APP.setReminder($("rOn").checked, h, m); } catch (e) {} meView(); };
+    $("rOn").onchange = save; $("rH").onchange = save;
+  }
+  // زر الرجوع في الهاتف: خطوة إلى الوراء داخل الفضاء، والخروج من الرئيسية
+  window.onAppBack = () => {
+    const h = location.hash || "#home";
+    if (!S.me || !S.me.linked || h === "#home") return "exit";
+    location.hash = /^#exam\//.test(h) ? "#exams" : "#home"; return true;
+  };
+  // عند العودة إلى التطبيق في يوم جديد: تمارين جديدة
+  window.onAppResume = () => { if (S.user && S.day && S.day !== today()) { S.me = S.prac = null; S.exams = {}; boot(); } };
 
   /* ---------------- التشغيل ---------------- */
   function route() {
@@ -249,8 +282,8 @@
   async function boot() {
     app.innerHTML = '<div class="spin"></div>';
     const s = (await sb.auth.getSession()).data.session;
-    if (!s) return authView("in");
-    S.user = s.user;
+    if (!s) { if (APP) try { APP.state('{"out":true}'); } catch (e) {} return authView("in"); }
+    S.user = s.user; S.day = today();
     try { await rpc("ss_hello"); } catch (e) { /* SQL 013 غير مشغّل بعد */ }
     try { S.me = await rpc("ss_me"); } catch (e) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg err">${esc(/Could not find|does not exist/.test(e.message) ? "فضاء التلميذ يُفتح قريبًا." : errText(e))}</div>`; return; }
     if (S.me.on === false) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg info">فضاء التلميذ متوقف مؤقتًا. أعد المحاولة لاحقًا.</div>`; return; }
