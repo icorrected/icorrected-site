@@ -102,7 +102,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
   }
   /** قالب صالح؟ يُجرَّب بـ 6 بذور مختلفة. */
   function check(tpl) { try { for (let i = 0; i < 6; i++) { const x = make(tpl, "check" + i); if (x.choices.length < 2) return false; } return true; } catch (e) { return false; } }
-  const API = { evalExpr, make, check, fmt };
+  /** سبب رفض القالب (للتشخيص في لوحة المدير)، أو "" إن كان صالحًا. */
+  function why(tpl) { try { for (let i = 0; i < 6; i++) make(tpl, "check" + i); return ""; } catch (e) { return String(e && e.message || e); } }
+  const API = { evalExpr, make, check, why, fmt };
   G.ICTPL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);
@@ -143,7 +145,7 @@ async function gemini(model: string, prompt: string): Promise<unknown> {
     method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": GEMINI },
     body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: 1200 } }),
   });
-  if (!r.ok) throw new Error("gemini " + r.status);
+  if (!r.ok) throw new Error("Gemini " + r.status + ": " + (await r.text()).replace(/\s+/g, " ").slice(0, 220));
   const j = await r.json();
   const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
   return JSON.parse(String(txt).replace(/^```json\s*|```$/g, ""));
@@ -157,20 +159,25 @@ Deno.serve(async (req: Request) => {
   const { data: who, error } = await db.auth.getUser(token);
   if (error || !who?.user) return out(401, { error: "ادخل إلى حسابك من جديد." });
   const { data: cfg } = await db.from("settings").select("value").eq("key", "ss").maybeSingle();
-  const model = String((cfg?.value as Record<string, unknown>)?.model || "gemini-2.5-flash");
+  const model = String((cfg?.value as Record<string, unknown>)?.model || "gemini-3.5-flash-lite");
   const { data: rows, error: e2 } = await db.rpc("ss_tpl_take", { p_n: 3 });
   if (e2) return out(500, { error: "تعذّر الوصول إلى القوالب." });
   let made = 0, failed = 0;
+  const errors: string[] = [];
   for (const row of (rows ?? []) as Array<{ qk: string; subject: string; src: Record<string, string> }>) {
     let tpl: unknown = null, ok = false;
     try {
       tpl = await gemini(model, PROMPT(row.src || {}, row.subject || ""));
-      ok = ICTPL.check(tpl) && JSON.stringify(tpl).length < 4000;
-    } catch (_e) {
+      const w = ICTPL.why(tpl);
+      ok = !w && JSON.stringify(tpl).length < 4000;
+      if (!ok) errors.push("قالب مرفوض (" + (w || "طويل جدًا") + "): " + JSON.stringify(tpl).slice(0, 200));
+    } catch (e) {
       ok = false;
+      errors.push(String((e as Error)?.message || e).slice(0, 300));
     }
+    if (!ok) console.error("ss-tpl", row.qk.slice(0, 8), errors[errors.length - 1]);
     await db.rpc("ss_tpl_save", { p_qk: row.qk, p_tpl: ok ? tpl : null, p_ok: ok });
     ok ? made++ : failed++;
   }
-  return out(200, { ok: true, made, failed });
+  return out(200, { ok: true, made, failed, model, errors: errors.slice(0, 3) });
 });

@@ -11,6 +11,11 @@
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "ic-student-auth" } });   // جلسة منفصلة عن حساب الأستاذ في الموقع نفسه
   const S = { user: null, me: null, prac: null, exams: {}, genTried: false };
   const ST = { ok: ["#1F9D5B", "#E6F4EC", "✓"], part: ["#C98A00", "#FFF4DC", "◐"], bad: ["#D2261C", "#FDECEA", "✗"], blank: ["#D2261C", "#FDECEA", "∅"] };
+  // نص القراءة والملاحظة قد يحمل صيغ LaTeX من الذكاء الاصطناعي ($11{,}72$، rac…): تُعرض كتابةً عادية مقروءة
+  const SUP = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻"};
+  const clean = t => String(t || "").replace(/\{,\}/g, ",").replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
+    .replace(/\^\{?(-?\d{1,2})\}?/g, (m, d) => d.split("").map(c => SUP[c] || c).join("")).replace(/\\(times|cdot)/g, "×").replace(/\\div/g, "÷").replace(/\\(approx|simeq)/g, "≈")
+    .replace(/\\(leq|le)\b/g, "≤").replace(/\\(geq|ge)\b/g, "≥").replace(/\\neq/g, "≠").replace(/\\pi/g, "π").replace(/\\(left|right)/g, "").replace(/\\(cos|sin|tan|ln|log|exp|lim)/g, "$1").replace(/\\[a-z]+/gi, "").replace(/[${}]/g, "").replace(/\s{2,}/g, " ").trim();
   const nT = n => n === 1 ? "تمرين واحد" : n === 2 ? "تمرينان" : n + " تمارين";
   const tabs = on => { $("tabs").hidden = !on; document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.t === on)); };
   const msg = (id, kind, text) => { const m = $(id); if (!m) return; m.className = "msg " + kind; m.textContent = text; m.hidden = !text; };
@@ -166,10 +171,10 @@
     const draw = all => {
       const list = all ? its : wrong;
       $("qs").innerHTML = list.length ? list.map(i => { const s = ST[i.s] || ST.bad; return `<div class="q" style="border-inline-start-color:${s[0]}">
-        <div class="h"><span>${esc(i.ex || "")}</span><b style="color:${s[0]}">${num(i.p)} / ${num(i.m)}</b></div>
+        <div class="h"><span>${i.ex && !String(i.t || "").startsWith(i.ex) ? esc(i.ex) : ""}</span><b style="color:${s[0]}">${num(i.p)} / ${num(i.m)}</b></div>
         <div class="qt">${esc(i.t || "")}</div>
-        ${i.r ? `<div class="rd"><small>ما كتبتَ (كما قُرئ من ورقتك)</small><p>${esc(i.r)}</p></div>` : i.s === "blank" ? `<div class="rd"><small>ما كتبتَ</small><p style="font:500 14px 'Readex Pro';color:var(--mut)">لم تُجب عن هذا السؤال.</p></div>` : ""}
-        ${i.n ? `<div class="nt"><i style="background:${s[1]};color:${s[0]}">${s[2]}</i><span dir="auto" style="flex:1">${esc(i.n)}</span></div>` : ""}
+        ${i.r ? `<div class="rd"><small>ما كتبتَ (كما قُرئ من ورقتك)</small><p>${esc(clean(i.r))}</p></div>` : i.s === "blank" ? `<div class="rd"><small>ما كتبتَ</small><p style="font:500 14px 'Readex Pro';color:var(--mut)">لم تُجب عن هذا السؤال.</p></div>` : ""}
+        ${i.n ? `<div class="nt"><i style="background:${s[1]};color:${s[0]}">${s[2]}</i><span dir="auto" style="flex:1">${esc(clean(i.n))}</span></div>` : ""}
         ${i.s !== "ok" && i.k ? `<a class="btn sm dark" href="#practice" style="align-self:flex-start;display:inline-flex;align-items:center;text-decoration:none">✎ تدرّب على سؤال مثله</a>` : ""}</div>`; }).join("")
         : `<div class="card empty">${all ? "لا تفاصيل أسئلة لهذا الفرض." : "لم تخطئ في أي سؤال. أحسنت!"}</div>`;
     };

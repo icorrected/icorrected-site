@@ -94,7 +94,9 @@
   }
   /** قالب صالح؟ يُجرَّب بـ 6 بذور مختلفة. */
   function check(tpl) { try { for (let i = 0; i < 6; i++) { const x = make(tpl, "check" + i); if (x.choices.length < 2) return false; } return true; } catch (e) { return false; } }
-  const API = { evalExpr, make, check, fmt };
+  /** سبب رفض القالب (للتشخيص في لوحة المدير)، أو "" إن كان صالحًا. */
+  function why(tpl) { try { for (let i = 0; i < 6; i++) make(tpl, "check" + i); return ""; } catch (e) { return String(e && e.message || e); } }
+  const API = { evalExpr, make, check, why, fmt };
   G.ICTPL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);

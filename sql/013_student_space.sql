@@ -8,7 +8,7 @@
 
 -- 0) الإعدادات: الفضاء مفتوح؟ توليد القوالب مفعّل؟ وحد يومي للتوليد
 insert into public.settings (key, value) values
-  ('ss', '{"on":true,"gen":true,"gen_day":200,"model":"gemini-2.5-flash"}')
+  ('ss', '{"on":true,"gen":true,"gen_day":200,"model":"gemini-3.5-flash-lite"}')
 on conflict (key) do nothing;
 
 -- بصمة ثابتة للنصوص (تحسبها نفس الطريقة في البرنامج: sha256 بالنص الموحَّد)
