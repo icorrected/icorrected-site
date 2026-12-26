@@ -71,6 +71,7 @@ button{font:inherit}
 .pill ul{display:flex;list-style:none;margin:0;padding:0;gap:2px;flex:1;justify-content:center}
 .pill ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:15px;opacity:.78;transition:background .2s,opacity .2s}
 .pill ul a:hover{opacity:1;background:rgba(22,19,15,.06)}
+.nav.dark .btn.ghost{color:var(--ntext);border-color:rgba(255,255,255,.22);background:transparent}.nav.dark .btn.stu{background:#fff;color:#16130F}
 .nav.dark .pill ul a:hover{background:rgba(255,255,255,.08)}
 .pill .btn{min-height:42px;padding:0 20px;font-size:15px}
 .pill .btn.ghost{margin-inline-start:auto}
@@ -454,7 +455,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       </div>
       <div class="clock">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="23" fill="none" stroke="#16130F" stroke-width="3"/><circle cx="32" cy="36" r="23" fill="none" stroke="#D2261C" stroke-width="3" stroke-dasharray="20 145" transform="rotate(-90 32 36)"/><rect x="28" y="4" width="8" height="6" rx="2" fill="#16130F"/><path class="hand" d="M32 36 L32 20" stroke="#D2261C" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#16130F"/></svg>
-        <div><b>نحو <em>3</em> دقائق</b><span>لتصحيح قسم من 37 ورقة بالذكاء الاصطناعي</span><small>في تجربة حقيقية على أربعة أقسام</small></div>
+        <div><b>نحو <em>3</em> دقائق</b><span>لتصحيح قسم من 40 ورقة بالذكاء الاصطناعي</span><small>حسب تجربة حقيقية على أربعة أقسام</small></div>
       </div>
       <div class="facts"><span>لكل المواد</span><span>يعمل على ويندوز</span><span>تطبيق مرافق للأندرويد</span><span>عربي، فرنسي، إنجليزي</span></div>
     </div>
@@ -604,8 +605,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     <p class="sub">قسمك كله في دقائق. والتصحيح لا يختفي في صندوق أسود: أمامك الورقة، والسؤال الذي يُقرأ الآن، والنقطة لحظة وضعها.</p>
 
     <div class="stats">
-      <div class="stat hot"><b>≈ 3<small>دقائق</small></b><span>لقسم كامل من 37 ورقة، من أول سؤال إلى آخر نقطة.</span></div>
-      <div class="stat"><b>450</b><span>جوابًا تقريبًا في القسم، يُقرأ كل واحد منها وحده.</span></div>
+      <div class="stat hot"><b>≈ 3<small>دقائق</small></b><span>لقسم كامل من 40 ورقة، من أول سؤال إلى آخر نقطة.</span></div>
+      <div class="stat"><b>480</b><span>جوابًا تقريبًا في القسم، يُقرأ كل واحد منها وحده.</span></div>
       <div class="stat"><b>6</b><span>مصححين كحد أقصى، تختار عددهم حسب جهازك وخدمتك.</span></div>
     </div>
     <p class="statnote">من تجربة حقيقية يوم 2 دجنبر 2026: فرض من ورقة واحدة (صفحتان) صُحّح في أربعة أقسام، بين 3 و3,2 دقائق للقسم.</p>
@@ -614,8 +615,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <div class="ctop">
         <b>التصحيح المباشر · الفرض الثاني · 2APIC-3</b><span class="sp"></span>
         <span class="timer"><i></i><span id="cTime">02:08</span></span>
-        <span class="pct" id="cPct">69%</span><span class="cbar"><i id="cBar"></i></span>
-        <span class="cchip">الأوراق <b id="cPap">26 / 37</b></span>
+        <span class="pct" id="cPct">64%</span><span class="cbar"><i id="cBar"></i></span>
+        <span class="cchip">الأوراق <b id="cPap">25 / 40</b></span>
         <span class="gsel" role="group" aria-label="عدد المصححين"><span>المصححون</span><button type="button" data-g="1" aria-pressed="false">1</button><button type="button" data-g="2" aria-pressed="false">2</button><button type="button" data-g="3" aria-pressed="true">3</button><button type="button" data-g="4" aria-pressed="false">4</button><button type="button" data-g="5" aria-pressed="false">5</button><button type="button" data-g="6" aria-pressed="false">6</button></span>
         <button class="stop" type="button" id="stopBtn" aria-pressed="false">إيقاف</button>
       </div>
@@ -842,7 +843,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     <div>
       <details open><summary>هل يعمل دون إنترنت؟</summary><p>الطباعة والمسح والتعرف على الأوراق والتصحيح اليدوي والإحصاء تعمل كلها دون إنترنت. التصحيح بالذكاء الاصطناعي وحده يحتاجه.</p></details>
       <details><summary>هل يصحّح غير الرياضيات؟</summary><p>نعم. يصحّح أي مادة تكتب لها إجابة نموذجية وسلّم تنقيط: الرياضيات والعلوم واللغات والاجتماعيات وغيرها.</p></details>
-      <details><summary>كم يستغرق تصحيح قسم؟</summary><p>في تجربة حقيقية صُحّح قسم من 37 ورقة في نحو ثلاث دقائق. ويتغير الوقت مع طول الامتحان وعدد المصححين الذي تختاره، من واحد إلى ستة.</p></details>
+      <details><summary>كم يستغرق تصحيح قسم؟</summary><p>قسم من 40 ورقة يُصحَّح في نحو ثلاث دقائق، حسب تجربة حقيقية على أربعة أقسام. ويتغير الوقت مع طول الامتحان وعدد المصححين الذي تختاره، من واحد إلى ستة.</p></details>
       <details><summary>ما الذي يخرج من حاسوبي بالضبط؟</summary><p>قصاصات الأجوبة فقط، كل سؤال وحده، بلا ترويسة ولا اسم ولا رقم. وتعود نتيجتها إلى حاسوبك.</p></details>
       <details><summary>أي ماسح أحتاج؟</summary><p>أي ماسح يرسل ملفاته إلى الحاسوب أو يحفظها في مجلد. والأفضل ماسح بوجهين لتُمسح الورقة كلها دفعة واحدة.</p></details>
       <details><summary>هل يعمل مع مسار؟</summary><p>يقرأ ملف لوائح Massar، ويجهّز لك ملف النقط في الصف الصحيح لكل تلميذ، وترفعه أنت إلى مسار.</p></details>
@@ -949,12 +950,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     $$('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === n))); };
   $$('[data-g]').forEach(b => b.onclick = () => setG(+b.dataset.g));
 
-  /* ساعة القسم: محاكاة مسرّعة لتجربة حقيقية (37 ورقة في نحو 3 دقائق و6 ثوانٍ) */
-  const DUR = 186, room = $('#room'); let T = 128, rest = 0;
+  /* ساعة القسم: محاكاة مسرّعة لتجربة حقيقية (37 ورقة في نحو 3 دقائق و6 ثوانٍ، أي 40 ورقة في 3 دقائق و21 ثانية) */
+  const DUR = 201, room = $('#room'); let T = 128, rest = 0;
   const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const show = () => { const k = Math.min(1, T / DUR);
     $('#cTime').textContent = mmss(Math.min(T, DUR)); $('#cPct').textContent = Math.round(k * 100) + '%';
-    $('#cBar').style.width = (k * 100) + '%'; $('#cPap').textContent = Math.floor(37 * k) + ' / 37'; };
+    $('#cBar').style.width = (k * 100) + '%'; $('#cPap').textContent = Math.floor(40 * k) + ' / 40'; };
   show();
   if (!RM) setInterval(() => { if (!room.classList.contains('run') || room.classList.contains('hold')) return;
     if (T >= DUR) { if (++rest > 30) { T = 0; rest = 0; } show(); return; }
