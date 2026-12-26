@@ -2,6 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="utf-8">
+<script>if(location.protocol==='http:'&&/(^|\.)icorrected\.ma$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 </head>
 <body>
@@ -401,6 +402,24 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
 .screen img.on{opacity:1;transform:none}
 .shotnote{margin-top:14px;font-size:13px;color:var(--nmut)}
 
+/* ===== التطبيقات الثلاثة ===== */
+.apps3{margin-top:clamp(80px,9vw,130px)}
+.a3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.a3c{background:#141318;border:1px solid var(--nline);border-radius:28px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.a3c .ph{align-self:center;width:min(230px,78%);border-radius:30px;border:7px solid #26242C;overflow:hidden;background:#26242C;box-shadow:0 40px 60px -36px rgba(0,0,0,.9);margin-bottom:8px}
+.a3c .ph img{display:block;width:100%;height:auto;border-radius:22px}
+.a3h{display:flex;align-items:center;gap:12px}.a3h>img,.a3h i{width:46px;height:46px;border-radius:13px;flex:none}
+.a3h i{background:var(--red);color:#fff;display:grid;place-items:center;font:700 20px var(--f-disp);font-style:normal}
+.a3h b{display:block;font:600 21px var(--f-disp);line-height:1.3}.a3h small{color:var(--nmut);font-size:14px}
+.a3c ul,.subc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15.5px}.a3c ul{font-weight:300;color:#D9D5DE;flex:1}
+.a3c li,.subc li{display:flex;gap:12px;align-items:baseline}
+.a3c li::before,.subc li::before{content:"";flex:none;width:12px;height:7px;border-left:2px solid #FF7A70;border-bottom:2px solid #FF7A70;transform:rotate(-45deg) translateY(-3px)}
+.a3c .btn{justify-content:center}
+/* ===== الاشتراك الشهري ===== */
+.subc{margin-top:26px;background:#fff;border-radius:28px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:.9fr 1fr 1fr;gap:clamp(22px,3vw,44px);box-shadow:0 30px 50px -42px rgba(40,28,18,.5)}
+.subc h3{font-size:24px;font-weight:600}.subc h4{margin:0 0 12px;font:600 18px var(--f-disp)}.subc p{color:var(--mut);font-size:15px;margin:10px 0 0}
+.subc .price{margin:14px 0 4px}.subc .price b{color:var(--red)}.subc li::before{border-color:var(--red)}.subc .btn{margin-top:18px}
+
 /* ===== الهاتف ===== */
 @media(max-width:980px){
   .pill ul{display:none}.pill{justify-content:space-between}
@@ -410,7 +429,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
   .stage{height:min(430px,54vh);min-height:330px}
   .step{min-height:48vh}
   .cols{grid-template-columns:repeat(2,1fr)!important}.cols .lv:nth-child(n+3){display:none!important}
-  .three,.plans,.stats{grid-template-columns:1fr}
+  .three,.plans,.stats,.a3,.subc{grid-template-columns:1fr}
   .t7,.t5,.t4,.t12{grid-column:span 12}
 }
 @media(max-width:560px){
@@ -761,6 +780,24 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
         <p class="shotnote">لقطات حقيقية من البرنامج ببيانات تجريبية: أسماء التلاميذ مستبدلة بأرقام، وترويسة الامتحان عامة.</p>
       </div>
     </div>
+    <div class="apps3" id="apps">
+      <span class="eyebrow">تطبيقات الهاتف</span>
+      <h2 class="h2" style="margin-top:16px;max-width:18ch">ثلاثة تطبيقات: اثنان لك، وواحد لتلميذك.</h2>
+      <p class="sub">للأندرويد. ويمكنك استعمال تطبيقي الأستاذ من هاتفك وحده، ثم تربطهما بالحاسوب متى شئت.</p>
+      <div class="a3">
+        <article class="a3c"><div class="ph"><img src="shots/app-icorrected.jpg" width="560" height="1120" alt="تطبيق iCorrected: تسجيل غياب قسم بالصوت، مع عدد الحاضرين والغائبين" loading="lazy"></div>
+          <div class="a3h"><i>iC</i><div><b><bdi>iCorrected</bdi></b><small>رفيق الأستاذ في القسم</small></div></div>
+          <ul><li>تتابع التصحيح ونقط تلاميذك مباشرة</li><li>تسجّل الغياب بصوتك: تقول الاسم فيُسجَّل</li><li>الضبط وتقاريره، ومراقبة الدفاتر والأدوات والواجبات</li></ul></article>
+        <article class="a3c"><div class="ph"><img src="shots/app-daftar.jpg" width="560" height="1120" alt="تطبيق دفتر النصوص: حصص اليوم مع الدرس المقترح لكل قسم" loading="lazy"></div>
+          <div class="a3h"><img src="shots/logo-daftar.svg" alt=""><div><b>دفتر النصوص</b><small>دروسك مدوّنة في حينها</small></div></div>
+          <ul><li>يقترح درس كل حصة، وتؤكده بضغطة</li><li>يقرأ استعمال الزمن من صورة، ويذكّرك بعد كل حصة</li><li>يطبع الدفتر كاملًا بالعربية أو الفرنسية</li></ul></article>
+        <article class="a3c"><div class="ph"><img src="shots/app-student.jpg" width="560" height="1106" alt="تطبيق IC Student: نقطة الفرض وما أخطأ فيه التلميذ مع الشرح" loading="lazy"></div>
+          <div class="a3h"><img src="shots/logo-student.svg" alt=""><div><b><bdi>IC Student</bdi></b><small>لتلميذك</small></div></div>
+          <ul><li>يرى نتيجته حين تنشرها، وما أخطأ فيه ولماذا</li><li>تمارين يومية من أخطائه، تتغيّر أعدادها كل صباح</li><li>يدخل برمز تسلّمه أنت إياه</li></ul>
+          <a class="btn ghost" href="/student/">فتح فضاء التلميذ</a></article>
+      </div>
+      <p class="shotnote">لقطات حقيقية من التطبيقات ببيانات تجريبية.</p>
+    </div>
   </div>
 </section>
 
@@ -820,7 +857,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     <div class="plans" id="plans">
       <div class="plan"><h3>هدية التسجيل</h3><div class="price"><b>0</b><span>درهم</span></div>
         <div><span class="cap" id="gpN">5</span> <span class="capl">أوراق تصحّحها بالذكاء الاصطناعي لتجرّب</span></div>
-        <ul><li>كل مزايا البرنامج</li><li>التصحيح اليدوي بلا حدود</li><li>تطبيق الهاتف</li></ul>
+        <ul><li>كل مزايا التصحيح</li><li>التصحيح اليدوي بلا حدود</li><li>متابعة التصحيح من هاتفك</li></ul>
         <a class="btn ghost" href="/account/#signup">أنشئ حسابك</a></div>
       <div class="plan feat2"><span class="badge">الأنسب للأستاذ</span><h3>باقة 100</h3>
         <div class="price"><b>100</b><span>درهم · 100 CC</span><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ann" id="priceCirc" d="M150 10 C 196 22 198 76 120 90 C 50 100 6 80 8 50 C 10 20 70 6 130 8 C 150 9 166 14 176 22" style="stroke:#FF6B5E;stroke-width:2.4"/></svg></div>
@@ -833,6 +870,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
         <a class="btn ghost" href="/account/#signup">أنشئ حسابك ثم اشحن</a></div>
     </div>
     <p class="fine"><bdi dir="ltr">1 CC = 1</bdi> درهم. عدد الأوراق تقريبي ويتغير مع درجة الدقة التي تختارها في البرنامج. ونفاد الرصيد يوقف التصحيح الذكي وحده، ويبقى البرنامج كله يعمل.</p>
+    <div class="subc" id="subscription">
+      <div><h3>الاشتراك الشهري</h3><div class="price"><b>50</b><span>درهمًا في الشهر</span></div>
+        <p>لمتابعة القسم كل يوم. مستقل عن رصيد التصحيح: لا تحتاج إليه لتصحّح فروضك. لشهر واحد أو 3 أو 6 أو 12 شهرًا.</p>
+        <a class="btn red" href="/account/#subscribe">اشترك من حسابك</a></div>
+      <div><h4>في الاشتراك</h4><ul><li>الغياب بالصوت، وتتبعه شهرًا بشهر، ولوائحه المطبوعة</li><li>الضبط: حالات الشغب والغش، وتقاريرها</li><li>مراقبة الدفاتر والأدوات والواجبات</li><li>مخطط المقاعد في القسم</li><li>دفتر النصوص كاملًا: الطباعة والتوزيع السنوي</li></ul></div>
+      <div><h4>بلا اشتراك</h4><ul><li>البرنامج على الحاسوب، والتصحيح برصيدك</li><li>متابعة التصحيح والنقط من هاتفك</li><li>تدوين الحصص في تطبيق دفتر النصوص</li><li>التصدير إلى مسار والإحصاء</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -843,6 +887,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
     <div>
       <details open><summary>هل يعمل دون إنترنت؟</summary><p>الطباعة والمسح والتعرف على الأوراق والتصحيح اليدوي والإحصاء تعمل كلها دون إنترنت. التصحيح بالذكاء الاصطناعي وحده يحتاجه.</p></details>
       <details><summary>هل يصحّح غير الرياضيات؟</summary><p>نعم. يصحّح أي مادة تكتب لها إجابة نموذجية وسلّم تنقيط: الرياضيات والعلوم واللغات والاجتماعيات وغيرها.</p></details>
+      <details><summary>هل أحتاج إلى الاشتراك الشهري لأصحّح؟</summary><p>لا. التصحيح يُدفع بالرصيد حسب عدد الأوراق. والاشتراك (50 درهمًا في الشهر) للغياب والضبط والمراقبة والمقاعد ودفتر النصوص الكامل. يمكنك أخذ أحدهما دون الآخر.</p></details>
       <details><summary>كم يستغرق تصحيح قسم؟</summary><p>قسم من 40 ورقة يُصحَّح في نحو ثلاث دقائق، حسب تجربة حقيقية على أربعة أقسام. ويتغير الوقت مع طول الامتحان وعدد المصححين الذي تختاره، من واحد إلى ستة.</p></details>
       <details><summary>ما الذي يخرج من حاسوبي بالضبط؟</summary><p>قصاصات الأجوبة فقط، كل سؤال وحده، بلا ترويسة ولا اسم ولا رقم. وتعود نتيجتها إلى حاسوبك.</p></details>
       <details><summary>أي ماسح أحتاج؟</summary><p>أي ماسح يرسل ملفاته إلى الحاسوب أو يحفظها في مجلد. والأفضل ماسح بوجهين لتُمسح الورقة كلها دفعة واحدة.</p></details>
