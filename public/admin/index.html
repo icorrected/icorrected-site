@@ -281,7 +281,7 @@ function modeRates(c){c=c||{};var o={},b=+c.cc_per_usd||0;MK.forEach(function(m)
 function netPer(usd,r,fx,gw,vat){return usd*r/(1+vat/100)*(1-gw/100)-usd*fx}   /* كلفة الورقة بالدولار: قياس حقيقي (7 دجنبر 2026) */
 var fx=function(){return +((S.cc&&S.cc.fx)||9.5)};
 var KIND={grant:['منح','g','+'],charge:['خصم','c','−'],purchase:['شراء','p','+'],refund:['استرجاع','g','↺'],adjust:['تصحيح يدوي','c','±']};
-var PAGES=[['overview','نظرة عامة','<path d="M3 12l9-8 9 8M5 10v10h14V10"/>'],['money','المال والمصاريف','<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>'],
+var PAGES=[['overview','نظرة عامة','<path d="M3 12l9-8 9 8M5 10v10h14V10"/>'],['users','المستخدمون','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 11l2 2 4-4"/>'],['money','المال والمصاريف','<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>'],
   ['topups','طلبات الشحن','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['subs','الاشتراكات','<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>'],['ss','فضاء التلاميذ','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>'],['teachers','الأساتذة','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.8.7 3 2.4 3.3 5"/>'],
   ['cc','قيمة العملة CC','<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a3.5 3.5 0 100 5.6"/>'],['ledger','دفتر الحركات','<path d="M5 4h11l3 3v13H5zM9 9h7M9 13h7M9 17h4"/>'],
   ['devices','الأجهزة والحسابات','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],['limits','الإعدادات والحدود','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'],
@@ -415,6 +415,54 @@ async function topupsPage(){loading('طلبات الشحن');var L;try{L=await r
   bindCommon()}
 /* ---------- الاشتراكات ---------- */
 var SUBDEF={on:true,gate:false,price:50,bundles:[{months:1,mad:50},{months:3,mad:150},{months:6,mad:300},{months:12,mad:600}],grace_days:3};
+/* ---------- المستخدمون: حالة كل حساب (مدفوع / مجاني / مغلق) يختارها المدير ---------- */
+var PLAN={paid:['ok','مدفوع'],free:['warn','مجاني'],closed:['bad','مغلق']};
+async function usersPage(){loading('المستخدمون');var r,PH=null;
+  try{PH=await rpc('admin_phones')}catch(e){PH=null}
+  try{r=await rpc('admin_users',{p_q:S.uq||'',p_plan:S.uf||'all'})}catch(e){return fail('المستخدمون',/sql\/|Could not find|PGRST202/.test(e.message)?{message:'شغّل ملف sql/015_plans.sql في Supabase أولًا.'}:e)}
+  var U=r.users||[],D=r.default||'paid',now=Date.now(),cnt={paid:0,free:0,closed:0};U.forEach(function(u){cnt[u.plan]=(cnt[u.plan]||0)+1});
+  var sub=function(u){if(!u.sub_until)return '<span style="color:var(--mut)">—</span>';var d=(new Date(u.sub_until)-now)/864e5;return d<=0?'<span class="pill mut">منتهٍ '+dd(u.sub_until)+'</span>':'<span class="pill ok">حتى '+dd(u.sub_until)+'</span>'};
+  var h='<div class="page">'+top('المستخدمون','اختر لكل أستاذ: مدفوع (كل الميزات)، أو مجاني (تقدم التصحيح والنقط، وتدوين الحصص فقط)، أو مغلق (لا يدخل التطبيقين، ولا يعمل أي حساب آخر على هاتفه). يصل التغيير إلى البرنامج والتطبيقين عند اتصالهم بالإنترنت.','')
+   +'<div class="k4">'+[['الحسابات',fmt(U.length),'بلا حسابات التلاميذ',''],['مدفوع',fmt(cnt.paid),'كل الميزات','color:var(--ok)'],['مجاني',fmt(cnt.free),'ميزات محدودة','color:var(--warn)'],['مغلق',fmt(cnt.closed),'لا دخول إلى التطبيقين',cnt.closed?'color:var(--bad)':'']].map(function(x){return '<div class="card k"><small>'+x[0]+'</small><span class="v num" style="'+x[3]+'">'+x[1]+'</span><small>'+x[2]+'</small></div>'}).join('')+'</div>'
+   +'<div class="card"><div class="ch"><input id="uQ" type="search" placeholder="بحث بالبريد أو الاسم" value="'+esc(S.uq||'')+'" style="min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--fg);padding:0 12px;min-width:220px"><span class="sp"></span><div class="chips">'
+   +[['all','الكل'],['paid','مدفوع'],['free','مجاني'],['closed','مغلق']].map(function(c){return '<button type="button" class="'+((S.uf||'all')===c[0]?'on':'')+'" data-uf="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div></div>'
+   +(U.length?'<div class="tw"><table class="mtab"><thead><tr><th>الأستاذ</th><th>الحالة</th><th>الاشتراك</th><th>الرصيد</th><th>آخر دخول</th><th>الهواتف</th><th></th></tr></thead><tbody>'
+   +U.map(function(u,i){var p=PLAN[u.plan]||PLAN.paid;return '<tr style="cursor:default"><td><span class="em">'+esc(u.email)+'</span>'+(u.name?'<br><small style="color:var(--mut)">'+esc(u.name)+'</small>':'')+(u.confirmed?'':'<br><small style="color:var(--warn)">لم يؤكد بريده</small>')+'</td>'
+     +'<td><span class="pill '+p[0]+'">'+p[1]+'</span>'+(u.admin?' <small style="color:var(--mut)">مدير</small>':u.set?'':' <small style="color:var(--mut)">تلقائي</small>')+(u.reason?'<br><small style="color:var(--mut)">'+esc(u.reason)+'</small>':'')+'</td>'
+     +'<td>'+sub(u)+'</td><td class="num">'+(u.balance==null?'—':fmt(u.balance,2))+'</td><td>'+(u.last_sign_in_at?dt(u.last_sign_in_at):'—')+'</td>'
+     +'<td class="num">'+fmt(u.phones)+(u.phone_seen?'<br><small style="color:var(--mut)">'+dt(u.phone_seen)+'</small>':'')+'</td>'
+     +'<td>'+(u.admin?'':'<div class="chips" style="flex-wrap:nowrap">'+['paid','free','closed'].map(function(k){return '<button type="button" class="'+(u.plan===k?'on':'')+'" data-up="'+i+'|'+k+'">'+PLAN[k][1]+'</button>'}).join('')+'</div>')+'</td></tr>'}).join('')+'</tbody></table></div>'
+   :'<p style="color:var(--mut);margin:0">لا حسابات بهذا البحث.</p>')+'</div>'
+   +'<div class="card"><div class="ch"><b>الحسابات الجديدة</b><small>حالة من لم تختر له شيئًا بنفسك</small></div><div class="chips">'
+   +['paid','free'].map(function(k){return '<button type="button" class="'+(D===k?'on':'')+'" data-ud="'+k+'">'+PLAN[k][1]+'</button>'}).join('')+'</div></div></div>';
+  h=h.replace(/<\/div>$/,'')+phonesHtml(PH)+'</div>';
+  $('main').innerHTML=h;bindCommon();phonesBind(PH);
+  var qt;$('uQ').oninput=function(){clearTimeout(qt);var v=this.value;qt=setTimeout(function(){S.uq=v.trim();usersPage().then(function(){var x=$('uQ');x.focus();x.setSelectionRange(x.value.length,x.value.length)})},400)};
+  document.querySelectorAll('[data-uf]').forEach(function(b){b.onclick=function(){S.uf=b.dataset.uf;usersPage()}});
+  document.querySelectorAll('[data-ud]').forEach(function(b){b.onclick=async function(){if(b.dataset.ud===D)return;try{await rpc('admin_plan_default',{p_plan:b.dataset.ud});toast('الحسابات الجديدة: '+PLAN[b.dataset.ud][1]+'.');usersPage()}catch(e){toast(e.message)}}});
+  document.querySelectorAll('[data-up]').forEach(function(b){b.onclick=function(){var a=b.dataset.up.split('|'),u=U[+a[0]],k=a[1];if(u.plan===k&&u.set)return;
+    if(k!=='closed'){setPlan(u,k,null);return}
+    var m=document.createElement('div');m.className='card';m.style.cssText='position:fixed;z-index:25;top:80px;left:50%;transform:translateX(-50%);width:min(440px,92vw);box-shadow:0 30px 80px -20px rgba(0,0,0,.7)';
+    m.innerHTML='<div class="ch"><b>إغلاق حساب '+esc(u.email)+'</b></div><p style="color:var(--mut);margin:0 0 10px">لن يفتح التطبيقين، ولن يعمل أي حساب آخر على هواتفه. يرى فقط: «الخدمة غير متاحة حاليًا على هذا الجهاز». بياناته تبقى في أجهزته، وتعود كما هي إن فتحت حسابه.</p><div class="form"><label>السبب (لك وحدك، لا يراه الأستاذ)</label><input id="uR" maxlength="300" placeholder="مثلًا: لم يُسدَّد الاشتراك"></div><div class="tools" style="margin:12px 0 0"><span style="flex:1"></span><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn pri sm" type="button" data-y style="background:var(--bad)">إغلاق الحساب</button></div>';
+    document.body.appendChild(m);$('uR').focus();m.querySelector('[data-x]').onclick=function(){m.remove()};
+    m.querySelector('[data-y]').onclick=async function(){this.disabled=true;if(await setPlan(u,'closed',$('uR').value.trim()||null))m.remove();else this.disabled=false}}});
+}
+/* الهواتف المحظورة، والهواتف بأكثر من حساب، وتنبيه الشبكة (SQL 016) */
+var PHS={blocked:['bad','محظور'],allowed:['ok','مسموح دائمًا'],'':['mut','مفتوح']};
+function phonesHtml(d){
+  if(!d)return '<div class="card"><div class="ch"><b>الهواتف المحظورة</b></div><p style="color:var(--mut);margin:0">شغّل ملف sql/016_phones.sql في Supabase أولًا، ليُحظر الهاتف مع الحساب.</p></div>';
+  var N=d.nets||[],L=d.phones||[];
+  return (N.length?'<div class="card"><div class="ch"><b>تنبيه: شبكة مشتركة مع حساب مغلق</b><small>آخر 30 يومًا · لا يُحظر أحد تلقائيًا</small></div><p style="color:var(--mut);margin:0 0 10px">قد يكون زميلًا في المدرسة نفسها أو شخصًا على شبكة الهاتف نفسها. تحقق قبل أن تغلق حسابه من الجدول أعلاه.</p><div class="held">'
+     +N.map(function(x){return '<div class="h"><p><span class="em">'+esc(x.email)+'</span><small>على شبكة <b dir="ltr">'+esc(x.closed)+'</b> · آخر ظهور '+dt(x.seen)+'</small></p></div>'}).join('')+'</div></div>':'')
+   +'<div class="card"><div class="ch"><b>الهواتف المحظورة أو المشتركة</b><small>يُحظر الهاتف وحده حين تغلق حسابًا فُتح منه، ويُفتح حين تفتح الحساب</small></div>'
+   +(L.length?'<div class="held">'+L.map(function(p,i){var s=PHS[p.state]||PHS[''];return '<div class="h"><p><span><b>'+esc(p.model||'هاتف')+'</b> <span class="pill '+s[0]+'">'+s[1]+'</span></span><small>'
+     +(p.accounts||[]).map(function(a){return '<b dir="ltr">'+esc(a.email)+'</b>'+(a.plan==='closed'?' (مغلق)':'')}).join(' · ')+'</small><small>آخر ظهور '+dt(p.last_seen)+(p.by?' · بسبب <b dir="ltr">'+esc(p.by)+'</b>':'')+'</small></p>'
+     +'<div class="acts">'+(p.state==='blocked'?'<button class="btn sm" type="button" data-pa="'+i+'">ارفع الحظر</button>':'<button class="btn dark sm" type="button" data-pb="'+i+'">احظر الهاتف</button>')+'</div></div>'}).join('')+'</div>':'<p style="color:var(--mut);margin:0">لا هواتف محظورة.</p>')+'</div>';
+}
+function phonesBind(d){var L=(d&&d.phones)||[],set=async function(b,p,s,m){b.disabled=true;try{await rpc('admin_phone_set',{p_phone:p.hash,p_state:s});toast(m);usersPage()}catch(e){toast(e.message);b.disabled=false}};
+  document.querySelectorAll('[data-pa]').forEach(function(b){b.onclick=function(){set(b,L[+b.dataset.pa],'allowed','رُفع الحظر. لن يُحظر هذا الهاتف تلقائيًا بعد الآن.')}});
+  document.querySelectorAll('[data-pb]').forEach(function(b){b.onclick=function(){set(b,L[+b.dataset.pb],'blocked','حُظر الهاتف: لا يعمل عليه أي حساب.')}})}
+async function setPlan(u,k,reason){try{await rpc('admin_user_plan',{p_user:u.id,p_plan:k,p_reason:reason});toast(u.email+': '+PLAN[k][1]+'.');usersPage();return true}catch(e){toast(/admin account/.test(e.message)?'لا تُغيَّر حالة حساب مدير.':e.message);return false}}
 async function subsPage(){loading('الاشتراكات');var r;try{r=await Promise.all([rpc('admin_sub_stats'),rpc('admin_subs'),rpc('admin_topups',{p_status:S.stf||'pending',p_kind:'sub'}),setting('sub')])}catch(e){return fail('الاشتراكات',/Could not find|does not exist|PGRST202/.test(e.message)||/sql\//.test(e.message)?{message:'شغّل ملف sql/012_subscriptions.sql في Supabase أولًا.'}:e)}
   var K=r[0],T=r[1],R=r[2],C=r[3]||SUBDEF;S.sub=C;spend=+K.pending||0;nav();var bankOk=S.bank&&S.bank.rib&&S.bank.holder,now=Date.now();
   var st=function(u){var d=(new Date(u)-now)/864e5;return d<=0?['bad','منتهٍ']:d<=7?['warn','ينتهي بعد '+Math.ceil(d)+' أيام']:['ok','نشط']};
@@ -476,10 +524,7 @@ async function ssPage(){loading('فضاء التلاميذ');var r;try{r=await P
   $('main').innerHTML=h;bindCommon();
   $('ssSave').onclick=async function(){this.disabled=true;try{await rpc('admin_set_setting',{p_key:'ss',p_value:{on:$('ssOn').checked,gen:$('ssG').checked,gen_day:Math.max(0,Math.min(5000,+$('ssDay').value||0)),model:($('ssM').value||'gemini-3.5-flash-lite').trim().slice(0,60)}});toast('حُفظ.');ssPage()}catch(e){toast(e.message);this.disabled=false}};
   $('ssGen').onclick=async function(){this.disabled=true;try{var s=(await sb.auth.getSession()).data.session;var x=await fetch(cfg.SUPABASE_URL+'/functions/v1/ss-tpl',{method:'POST',headers:{authorization:'Bearer '+s.access_token,apikey:cfg.SUPABASE_KEY,'content-type':'application/json'},body:'{}'});
-    var j=await x.json().catch(function(){return {}});toast(x.ok?('وُلّد '+(j.made||0)+' قالب'+(j.failed?' · تعذّر '+j.failed:'')):(j.error||'دالة ss-tpl غير منشورة بعد، أو ينقصها مفتاح GEMINI_API_KEY.'));ssPage().then(function(){if(j.errors&&j.errors.length&&$('ssGen')){var d=document.createElement('pre');d.style.cssText='white-space:pre-wrap;direction:ltr;text-align:left;font:12px var(--num);background:var(--card2);border-radius:12px;padding:10px;margin:10px 0 0;color:var(--warn)';d.textContent=(j.model?'model: '+j.model+'
-':'')+j.errors.join('
-
-');$('ssGen').closest('.card').appendChild(d)}})}catch(e){toast('دالة ss-tpl غير منشورة بعد في Supabase.');this.disabled=false}};
+    var j=await x.json().catch(function(){return {}});toast(x.ok?('وُلّد '+(j.made||0)+' قالب'+(j.failed?' · تعذّر '+j.failed:'')):(j.error||'دالة ss-tpl غير منشورة بعد، أو ينقصها مفتاح GEMINI_API_KEY.'));ssPage().then(function(){if(j.errors&&j.errors.length&&$('ssGen')){var d=document.createElement('pre');d.style.cssText='white-space:pre-wrap;direction:ltr;text-align:left;font:12px var(--num);background:var(--card2);border-radius:12px;padding:10px;margin:10px 0 0;color:var(--warn)';d.textContent=(j.model?'model: '+j.model+'\n':'')+j.errors.join('\n\n');$('ssGen').closest('.card').appendChild(d)}})}catch(e){toast('دالة ss-tpl غير منشورة بعد في Supabase.');this.disabled=false}};
   $('ssPurge').onclick=function(){var y=$('ssY').value,b=this,cell=b.parentNode;cell.innerHTML='<div class="confirm" style="width:100%"><span style="flex:1">حذف كل ما نُشر لسنة <b dir="ltr">'+esc(y)+'</b> وروابط تلاميذها؟ لا رجوع.</span><button class="btn sm" type="button" data-x>إلغاء</button><button class="btn stop sm" type="button" data-y>حذف</button></div>';
     cell.querySelector('[data-x]').onclick=ssPage;cell.querySelector('[data-y]').onclick=async function(){this.disabled=true;try{var o=await rpc('admin_ss_purge',{p_year:y});toast('حُذف '+fmt(o.exams)+' فرضًا و'+fmt(o.students)+' تلميذًا.');ssPage()}catch(e){toast(e.message);this.disabled=false}}}}
 /* ---------- الأساتذة ---------- */
@@ -728,7 +773,7 @@ function units(root){(root||document).querySelectorAll('input[data-u]').forEach(
   el.style.setProperty('padding-left',Math.round(22+el.dataset.u.length*7.5)+'px','important')})}
 new MutationObserver(function(){units($('main'));units($('dp'))}).observe(document.body,{childList:true,subtree:true});
 /* ---------- تشغيل ---------- */
-function render(){nav();var f={overview:overview,money:moneyPage,topups:topupsPage,subs:subsPage,ss:ssPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
+function render(){nav();var f={overview:overview,users:usersPage,money:moneyPage,topups:topupsPage,subs:subsPage,ss:ssPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
 var rt,rw=innerWidth;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth===rw)return;rw=innerWidth;if(S.page==='overview'&&$('chart')&&S.chartD)drawChart(S.chartD)},400)});
 async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جارٍ التحقق…');
   var s=(await sb.auth.getSession()).data.session;
