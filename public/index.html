@@ -75,6 +75,10 @@ button{font:inherit}
 .pill .btn{min-height:42px;padding:0 20px;font-size:15px}
 .pill .btn.ghost{margin-inline-start:auto}
 @media (max-width:760px){.pill .btn.red{display:none}.pill .btn{padding:0 16px}}
+.pill .btn,.logo,.pill ul a{white-space:nowrap}.logo,.pill .btn svg{flex-shrink:0}
+.pill .lgx{display:none}@media (min-width:561px) and (max-width:1200px){.pill .lgx{display:inline}}@media (max-width:1200px){.pill ul{display:none}.pill .btn.stu{margin-inline-start:auto}.pill .btn.ghost{margin-inline-start:0}}
+@media (max-width:560px){.pill .btn{min-height:40px;padding:0 13px;font-size:14px;gap:6px}.logo{font-size:17px;gap:8px;padding-inline:4px 6px}.pill{gap:5px}}
+@media (max-width:400px){.logo{font-size:0;gap:0}}
 
 /* ===== البطل ===== */
 .hero{padding-top:calc(env(safe-area-inset-top,0px) + 132px);padding-bottom:clamp(70px,9vw,120px);position:relative;overflow:hidden}
@@ -93,7 +97,7 @@ button{font:inherit}
 .sheetwrap .clip{position:absolute;top:-16px;left:50%;width:120px;height:30px;transform:translateX(-50%);border-radius:6px;background:linear-gradient(#cfc8bd,#b9b1a5);box-shadow:0 6px 10px -6px rgba(0,0,0,.5)}
 .replay{display:flex;justify-content:center;margin-top:18px;transform:rotate(-2.4deg)}
 .replay button{background:none;border:0;color:var(--red);font:500 15px var(--f-body);cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:6px 10px}
-.stu{font-family:var(--f-hand);font-size:23px;fill:var(--blue);font-weight:600}
+text.stu{font-family:var(--f-hand);font-size:23px;fill:var(--blue);font-weight:600}
 .annt{font-family:var(--f-hand);fill:var(--red);stroke:var(--red);stroke-width:.6;font-weight:700}
 .ann{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
@@ -432,7 +436,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
       <li><a href="#pricing">الأسعار</a></li>
     </ul>
     <a class="btn stu" href="/student/" title="للتلاميذ: نتائجك وتمارينك"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>فضاء التلميذ</a>
-    <a class="btn ghost" href="/account/" data-login>دخول / حساب جديد</a>
+    <a class="btn ghost" href="/account/" data-login>دخول<span class="lgx">&nbsp;/ حساب جديد</span></a>
     <a class="btn red" href="/account/#signup" data-gp>أنشئ حسابك مجانًا</a>
   </div>
 </header>
