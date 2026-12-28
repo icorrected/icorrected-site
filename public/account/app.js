@@ -25,6 +25,10 @@
   // عنوان العودة من رسائل التأكيد وإعادة كلمة السر: دائمًا النطاق الرئيسي (هو المسموح في Supabase)، حتى لو فُتحت الصفحة من www
   const ORIGIN = (/(^|\.)icorrected\.ma$/.test(location.hostname) ? "https://icorrected.ma" : location.origin) + "/account/";
   let justSignedIn = false, signing = false, curUser = null;
+  /* رابط مباشر من التطبيقين: ‎#signup = حساب جديد، ‎#forgot = استعادة كلمة السر. يظهر المطلوب حتى لو كان في المتصفح حساب مفتوح */
+  const intentOf = () => ({ "#signup": "up", "#forgot": "fg" })[location.hash] || "";
+  let intent = intentOf();
+  window.addEventListener("hashchange", () => { const i = intentOf(); if (i) { intent = i; view("guest"); tab(i, false); } });
   const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/;
   const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}' .-]{1,39}$/u;
 
@@ -97,7 +101,7 @@
     if (error) { signing = false; busy($("btnIn"), false); return show($("msg"), "err", human(error)); }
     $("inPass").value = ""; justSignedIn = true;
     await okBtn($("btnIn"));                       /* علامة الصح ثم تنتقل البطاقة */
-    signing = false; await render("");
+    signing = false; intent = ""; await render("");
   });
 
   /* ---------- حساب جديد ---------- */
@@ -175,7 +179,7 @@
   $("nmCancel").onclick = () => { nmEditing = false; homeTexts(); }
   async function render(note) {
     const { data } = await sb.auth.getSession(), s = data && data.session;
-    if (!s) { view("guest"); tab(location.hash === "#signup" ? "up" : "in", false); return; }
+    if (!s || intent) { view("guest"); tab(intent || "in", false); return; }
     const fresh = justSignedIn; curUser = s.user;
     /* الجلسة المخزّنة لا تتحدّث بعد تأكيد تغيير البريد، فنسأل الخادم عن المستخدم الحالي (وإن فشل السؤال نبقى على المخزّن) */
     try { const g = await sb.auth.getUser(); if (g && g.data && g.data.user) curUser = g.data.user; } catch (_) {}
@@ -580,7 +584,7 @@
   sb.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") { recovering = true; view("reset"); $("rsPass").focus(); return; }
     if (event === "SIGNED_IN" && session && !recovering) {
-      if (signing) return;                                           /* دخول بالنموذج: يعرضه النموذج نفسه بعد علامة الصح */
+      if (signing || intent) return;                                           /* دخول بالنموذج: يعرضه النموذج نفسه بعد علامة الصح */
       const fresh = /type=(signup|email|invite)/.test(location.hash);   /* الدخول عبر رابط التأكيد */
       setTimeout(() => render(fresh ? t("confirmed") : ""), 0);
       if (location.hash) history.replaceState(null, "", location.pathname);
