@@ -286,6 +286,7 @@ var PAGES=[['overview','نظرة عامة','<path d="M3 12l9-8 9 8M5 10v10h14V10
   ['topups','طلبات الشحن','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['subs','الاشتراكات','<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>'],['ss','فضاء التلاميذ','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>'],['teachers','الأساتذة','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.8.7 3 2.4 3.3 5"/>'],
   ['cc','قيمة العملة CC','<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a3.5 3.5 0 100 5.6"/>'],['ledger','دفتر الحركات','<path d="M5 4h11l3 3v13H5zM9 9h7M9 13h7M9 17h4"/>'],
   ['devices','الأجهزة والحسابات','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],['limits','الإعدادات والحدود','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'],
+  ['updates','التحديثات','<path d="M12 3v11M7.5 10l4.5 4.5L16.5 10M4 20h16"/>'],
   ['guard','الحارس','<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>']];
 var pend=0,held=0,alerts=0,spend=0;
 function nav(){$('nav').innerHTML=PAGES.map(function(p){return '<button class="nav '+(S.page===p[0]?'on':'')+'" type="button" data-p="'+p[0]+'"><svg viewBox="0 0 24 24">'+p[2]+'</svg>'+p[1]+(p[0]==='topups'&&pend?'<span class="ct">'+pend+'</span>':'')+(p[0]==='subs'&&spend?'<span class="ct">'+spend+'</span>':'')+(p[0]==='devices'&&held?'<span class="ct">'+held+'</span>':'')+(p[0]==='guard'&&alerts?'<span class="ct">'+alerts+'</span>':'')+'</button>'}).join('');
@@ -418,6 +419,25 @@ async function topupsPage(){loading('طلبات الشحن');var L;try{L=await r
 var SUBDEF={on:true,gate:false,price:50,bundles:[{months:1,mad:50},{months:3,mad:150},{months:6,mad:300},{months:12,mad:600}],grace_days:3};
 /* ---------- المستخدمون: حالة كل حساب (مدفوع / مجاني / مغلق) يختارها المدير ---------- */
 var PLAN={paid:['ok','مدفوع'],free:['warn','مجاني'],closed:['bad','مغلق']};
+/* التحديثات (SQL 018): الإصدار المنشور لكل تطبيق، وهل يُمنع ما قبله من الدخول */
+var UPA=[['ic','تطبيق iCorrected','الهاتف'],['cahier','دفتر النصوص','الهاتف'],['pc','برنامج iCorrected','الحاسوب']];
+function verCmp(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d<0?-1:1}return 0}
+async function updatesPage(){loading('التحديثات');var A;
+  try{A=await rpc('app_versions')||{}}catch(e){return fail('التحديثات',/Could not find|PGRST202|does not exist|sql\//.test(e.message)?{message:'شغّل ملف sql/018_updates.sql في Supabase أولًا.'}:e)}
+  $('main').innerHTML='<div class="page">'+top('التحديثات','انشر الملف الجديد أولًا، وجرّب رابطه من هاتفك، ثم غيّر الرقم هنا. يصل التغيير إلى الأساتذة خلال نصف ساعة من اتصالهم بالإنترنت.','')
+   +UPA.map(function(a){var v=A[a[0]]||{},has=!!v.latest,must=has&&v.min&&v.min!=='0.0';
+     return '<div class="card" data-app="'+a[0]+'"><div class="ch"><b>'+a[1]+'</b><small>'+a[2]+'</small><span class="sp"></span>'+(has?'<span class="pill '+(must?'bad':'ok')+'">'+(must?'يُمنع ما قبل <b dir="ltr">'+esc(v.min)+'</b>':'اختياري')+'</span>':'<span class="pill mut">لم يُحدَّد بعد</span>')+'</div><div class="lim">'
+      +'<div><label for="u_'+a[0]+'_l">الإصدار المنشور</label><input id="u_'+a[0]+'_l" dir="ltr" placeholder="0.18.0" value="'+esc(v.latest||'')+'"><small>كما يظهر في إعدادات التطبيق</small></div>'
+      +'<div><label for="u_'+a[0]+'_m">أقل إصدار مسموح به</label><input id="u_'+a[0]+'_m" dir="ltr" placeholder="فارغ = لا منع" value="'+esc(must?v.min:'')+'"><small>الأقدم منه يتوقف حتى يُحدَّث. فارغ = التحديث اختياري</small></div>'
+      +'<div style="grid-column:1/-1"><label for="u_'+a[0]+'_u">رابط التحميل</label><input id="u_'+a[0]+'_u" dir="ltr" type="url" placeholder="https://" value="'+esc(v.url||'')+'" style="font-family:var(--body);font-weight:500"><small>يفتحه زر «تحديث الآن» في متصفح الأستاذ</small></div>'
+      +'<div style="grid-column:1/-1"><label for="u_'+a[0]+'_n">ما الجديد؟ (سطر يقرؤه الأستاذ، اختياري)</label><input id="u_'+a[0]+'_n" dir="auto" maxlength="300" value="'+esc(v.notes||'')+'" style="font-family:var(--body);font-weight:500"></div></div>'
+      +'<div class="tools" style="margin:12px 0 0"><span style="flex:1;color:var(--mut);font-size:13px" data-msg></span>'+(v.url?'<a class="btn sm" href="'+esc(v.url)+'" target="_blank" rel="noopener">جرّب الرابط</a>':'')+'<button class="btn dark sm" type="button" data-us="'+a[0]+'">حفظ</button></div></div>'}).join('')
+   +'<p style="color:var(--mut);margin:0">الإصدارات القديمة التي لا تعرف هذه الصفحة (قبل 0.18.0 و1.20.0 و2.1) لا تُمنع. وأنت المدير ترى الإشعار ولا تُمنع.</p></div>';bindCommon();
+  document.querySelectorAll('[data-us]').forEach(function(b){b.onclick=async function(){var k=b.dataset.us,g=function(x){return $('u_'+k+'_'+x).value.trim()},l=g('l'),m=g('m'),u=g('u'),R=/^\d{1,4}(\.\d{1,4}){1,2}$/,box=b.closest('.card').querySelector('[data-msg]');
+    var bad=!R.test(l)?'اكتب الإصدار المنشور مثل 0.18.0.':m&&!R.test(m)?'اكتب أقل إصدار مثل 0.18.0، أو اتركه فارغًا.':m&&verCmp(m,l)>0?'أقل إصدار مسموح به أعلى من الإصدار المنشور: سيُمنع الجميع ولا يجدون ما ينزّلونه.':!/^https:\/\/\S+$/.test(u)?'اكتب رابط التحميل كاملًا، يبدأ بـ https://':'';
+    if(bad){box.textContent=bad;box.style.color='var(--bad)';return}
+    if(m&&b.dataset.ok!==l+m+u){b.dataset.ok=l+m+u;b.textContent='أكّد المنع';box.style.color='var(--warn)';box.textContent='كل من عنده إصدار أقدم من '+m+' لن يدخل حتى يُحدّث. جرّبت الرابط؟ اضغط مرة أخرى للتأكيد.';return}
+    b.disabled=true;try{await rpc('admin_app_set',{p_app:k,p_latest:l,p_min:m,p_url:u,p_notes:g('n')});toast('حُفظ.');updatesPage()}catch(e){box.textContent=e.message;box.style.color='var(--bad)';b.disabled=false}}})}
 async function usersPage(){loading('المستخدمون');var r,PH=null;
   try{PH=await rpc('admin_phones')}catch(e){PH=null}
   try{r=await rpc('admin_users',{p_q:S.uq||'',p_plan:S.uf||'all'})}catch(e){return fail('المستخدمون',/sql\/|Could not find|PGRST202/.test(e.message)?{message:'شغّل ملف sql/015_plans.sql في Supabase أولًا.'}:e)}
@@ -774,7 +794,7 @@ function units(root){(root||document).querySelectorAll('input[data-u]').forEach(
   el.style.setProperty('padding-left',Math.round(22+el.dataset.u.length*7.5)+'px','important')})}
 new MutationObserver(function(){units($('main'));units($('dp'))}).observe(document.body,{childList:true,subtree:true});
 /* ---------- تشغيل ---------- */
-function render(){nav();var f={overview:overview,users:usersPage,money:moneyPage,topups:topupsPage,subs:subsPage,ss:ssPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
+function render(){nav();var f={overview:overview,users:usersPage,updates:updatesPage,money:moneyPage,topups:topupsPage,subs:subsPage,ss:ssPage,devices:devicesPage,teachers:teachersPage,cc:ccPage,ledger:ledgerPage,limits:limitsPage,guard:guardPage}[S.page];if(!f){S.page='overview';f=overview}f();window.scrollTo(0,0)}
 var rt,rw=innerWidth;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth===rw)return;rw=innerWidth;if(S.page==='overview'&&$('chart')&&S.chartD)drawChart(S.chartD)},400)});
 async function enter(){$('gform').hidden=true;$('gden').hidden=true;gmsg('جارٍ التحقق…');
   var s=(await sb.auth.getSession()).data.session;
