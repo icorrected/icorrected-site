@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيزياء الجامعة IC Sup</title>
+<meta name="claude:search" content="Bilingual Arabic and French physics course app for first-year university students, with a language switch: point mechanics (mécanique du point) and thermodynamics. Each of the 16 chapters builds the concept step by step, then offers an interactive simulation, a formula sheet and exercises with worked solutions. Red and blue panels with live orbit and gas-piston animations. Interactive textbook, physics simulator.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="vendor/text.css">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+    <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#D2261C"/><g transform="translate(-1,-2)"><rect x="29.25" y="46.5" width="10.5" height="29.5" rx="2.3" fill="#fff"/><path d="M74.78 51.55A14.5 14.5 0 1 0 74.78 70.95" fill="none" stroke="#fff" stroke-width="10.5"/><path d="M26.2 36.4V41.6C29.5 44.6 39.5 44.6 42.8 41.6V36.4L34.5 39.6Z" fill="#F7E9E7"/><path d="M18.5 34L34.5 27.6L50.5 34L34.5 40.4Z" fill="#fff"/><path d="M34.5 34L48.4 35.6V42.6" fill="none" stroke="#F4B740" stroke-width="1.9"/><circle cx="48.4" cy="44" r="2.3" fill="#F4B740"/></g></svg>
+    <b>IC Sup</b>
+  </a>
+  <nav><a href="#meca" data-t="الميكانيك">الميكانيك</a><a href="#thermo" data-t="الترموديناميك">الترموديناميك</a><a href="#formules" data-t="الصيغ">الصيغ</a><a href="#lexique" data-t="المعجم">المعجم</a></nav>
+  <button id="lang" lang="fr">Français</button>
+</header>
+<main id="app"><p class="wait">فيزياء الجامعة: ميكانيك النقطة والترموديناميك. جارٍ تحميل الدروس…</p></main>
+<script src="vendor/katex.min.js"></script>
+<script src="core.js"></script>
+<script src="content/meca.js"></script>
+<script src="content/thermo.js"></script>
+<script src="content/fr/ui.js"></script>
+<script src="content/fr/meca.js"></script>
+<script src="content/fr/thermo.js"></script>
+<script src="sims/meca.js"></script>
+<script src="sims/thermo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
