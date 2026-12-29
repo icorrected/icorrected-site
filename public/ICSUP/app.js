@@ -28,9 +28,9 @@
   function home() {
     const last = all.find(c => c.id === st.last);
     app.innerHTML = `<section class="hero">${MODULES.map(m => `<div class="pan" data-m="${m.id}"><canvas data-h="${m.id}" aria-hidden="true"></canvas><h2>${nm(m)}</h2><p>${fr(m.fr)}${LANG === 'fr' ? '' : '<br>'}${m.tag}</p><a class="btn" href="#${m.ch[0].id}">${T('ابدأ الفصل الأول')}</a></div>`).join('')}</section>
-    <div class="wrap intro"><div><h1>${T('فيزياء السنة الأولى الجامعية')}</h1><p>${T('في كل فصل تبني المفهوم خطوة بخطوة، ثم تجرّبه في محاكاة، ثم تراجع ملخصه، ثم تحل تمارينه. الشرح بالعربية والمصطلحات بالفرنسية.')}</p></div>${last ? `<a class="btn" data-m="${last.m.id}" href="#${last.id}">${T('أكمل:')} ${nm(last)}</a>` : ''}</div>
-    <div class="wrap cols">${MODULES.map(m => `<section data-m="${m.id}"><h2>${nm(m)}</h2>${chapterList(m)}</section>`).join('')}</div>
-    <section class="next"><div class="wrap"><h2>${T('وحدات قادمة')}</h2><ul>${[[T('الكهرباء الساكنة والمغناطيسية'), 'Électrostatique et magnétostatique'], [T('البصريات الهندسية'), 'Optique géométrique'], [T('ميكانيك الجسم الصلب'), 'Mécanique du solide'], [T('الاهتزازات والأمواج'), 'Vibrations et ondes'], [T('الدارات الكهربائية'), 'Électrocinétique']].map(x => `<li><b>${x[0]}</b>${LANG === 'fr' ? '' : '<br>' + fr(x[1])}</li>`).join('')}</ul></div></section>`;
+    <div class="wrap intro"><div><h1>${T('الفيزياء والرياضيات للسنة الأولى الجامعية')}</h1><p>${T('في كل فصل تبني المفهوم خطوة بخطوة، ثم تجرّبه في محاكاة، ثم تراجع ملخصه، ثم تحل تمارينه. الشرح بالعربية والمصطلحات بالفرنسية.')}</p></div>${last ? `<a class="btn" data-m="${last.m.id}" href="#${last.id}">${T('أكمل:')} ${nm(last)}</a>` : ''}</div>
+    ${[[T('الفيزياء'), m => m.id !== 'alg'], [T('الرياضيات'), m => m.id === 'alg']].map(([t, f]) => { const g = MODULES.filter(f); return `<section class="wrap grp"><h2>${t}</h2><div class="cols${g.length === 1 ? ' one' : ''}">${g.map(m => `<section data-m="${m.id}"><h3>${nm(m)}</h3>${chapterList(m)}</section>`).join('')}</div></section>`; }).join('')}
+    <section class="next"><div class="wrap"><h2>${T('وحدات قادمة')}</h2><ul>${[[T('الكهرباء الساكنة والمغناطيسية'), 'Électrostatique et magnétostatique'], [T('البصريات الهندسية'), 'Optique géométrique'], [T('ميكانيك الجسم الصلب'), 'Mécanique du solide'], [T('الاهتزازات والأمواج'), 'Vibrations et ondes'], [T('الدارات الكهربائية'), 'Électrocinétique'], [T('التحليل الرياضي'), 'Analyse']].map(x => `<li><b>${x[0]}</b>${LANG === 'fr' ? '' : '<br>' + fr(x[1])}</li>`).join('')}</ul></div></section>`;
     $$('[data-h]').forEach(cv => { const f = HERO[cv.dataset.h](); if (calm) for (let i = 0; i < 200; i++) f.step(.03); loop(cv, null, (g, W, H, dt) => { if (!calm) f.step(dt); f.draw(g, W, H); }); });
   }
 
@@ -58,6 +58,15 @@
           g.fillStyle = '#F4B740'; g.fillRect(px, y + 2, 18, h - 4); g.fillRect(px, y + h / 2 - 6, x + w - px, 12);
           G.path(g, [[x + w * .86, y], [x, y], [x, y + h], [x + w * .86, y + h]], '#fff', 5);
         } };
+    },
+    alg() { // شبكة تتحول بتطبيق خطي
+      let t = 0; const e = x => x * x * (3 - 2 * x), K = [[1, 0, 0, 1], [1, .7, 0, 1], [.8, -.6, .6, .8], [1.3, .5, .3, .8], [-.4, .9, 1, .3]];
+      return { step(dt) { t += dt * .38; }, draw(g, W, H) {
+        const i = Math.floor(t) % K.length, f = e(Math.min(1, (t % 1) * 1.7)), A = K[i].map((v, j) => v + (K[(i + 1) % K.length][j] - v) * f), k = Math.min(W, H) / 5, q = (x, y) => [W / 2 + (A[0] * x + A[1] * y) * k, H / 2 - (A[2] * x + A[3] * y) * k];
+        for (let j = -9; j <= 9; j++) { const c = `rgba(255,255,255,${j ? .28 : .75})`; G.line(g, ...q(j, -9), ...q(j, 9), c, j ? 1.2 : 2); G.line(g, ...q(-9, j), ...q(9, j), c, j ? 1.2 : 2); }
+        g.beginPath(); [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(p => g.lineTo(...q(...p))); g.fillStyle = 'rgba(244,183,64,.45)'; g.fill();
+        G.arrow(g, ...q(0, 0), ...q(1, 0), '#fff', 'e₁', 4.5); G.arrow(g, ...q(0, 0), ...q(0, 1), '#F4B740', 'e₂', 4.5);
+      } };
     }
   };
 
@@ -86,7 +95,7 @@
       $$('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); const t = $('#' + a.dataset.go); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 120, behavior: calm ? 'auto' : 'smooth' }); });
     }
     if (k === 's') {
-      b.innerHTML = `<div class="page"><h2>${c.sim.t}</h2><p>${M(c.sim.b)}</p><div class="sim" id="sim"></div><h2>${T('تجارب موجّهة')}</h2><p>${T('توقّع الجواب أولاً، ثم طبّق الإعدادات وراقب، ثم افتح التفسير.')}</p><div class="mis">${c.sim.m.map((x, j) => `<div><h3>${M(x[0])}</h3><p>${M(x[1])}</p><button class="btn alt" data-set="${j}">${T('طبّق الإعدادات')}</button><details><summary>${T('التفسير')}</summary>${M(x[3])}</details></div>`).join('')}</div><p></p><a class="btn" id="nxt" href="#${c.id}-fiche">${T('إلى الملخص')}</a></div>`;
+      b.innerHTML = `<div class="page"><h2>${M(c.sim.t)}</h2><p>${M(c.sim.b)}</p><div class="sim" id="sim"></div><h2>${T('تجارب موجّهة')}</h2><p>${T('توقّع الجواب أولاً، ثم طبّق الإعدادات وراقب، ثم افتح التفسير.')}</p><div class="mis">${c.sim.m.map((x, j) => `<div><h3>${M(x[0])}</h3><p>${M(x[1])}</p><button class="btn alt" data-set="${j}">${T('طبّق الإعدادات')}</button><details><summary>${T('التفسير')}</summary>${M(x[3])}</details></div>`).join('')}</div><p></p><a class="btn" id="nxt" href="#${c.id}-fiche">${T('إلى الملخص')}</a></div>`;
       const s = mountSim($('#sim'), c.id); $('#nxt').onclick = () => mark(c.id, 's');
       $$('[data-set]').forEach(x => x.onclick = () => { s.set(c.sim.m[x.dataset.set][2]); $('#sim').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); });
     }
@@ -96,12 +105,12 @@
     }
     if (k === 'q') {
       b.innerHTML = `<div class="page"><h2>${T('أسئلة الفهم')}</h2><p id="sc">${d.q ? `${T('أفضل نتيجة سابقة:')} <bdi>${Math.round(d.q * 100)}%</bdi>` : T('أجب عن كل الأسئلة لتحفظ نتيجتك.')}</p>${c.qcm.map(qcm).join('')}
-      <h2>${T('تطبيقات عددية')}</h2><p>${T('القيم تتغير في كل مرة. يُقبل فارق')} <bdi>3%</bdi>.</p>${c.num.map((_, j) => `<form class="qz" data-n="${j}"></form>`).join('')}
+      <h2>${T('تطبيقات عددية')}</h2><p>${c.m.exact ? T('القيم تتغير في كل مرة. كل الأجوبة أعداد صحيحة.') : `${T('القيم تتغير في كل مرة. يُقبل فارق')} <bdi>3%</bdi>.`}</p>${c.num.map((_, j) => `<form class="qz" data-n="${j}"></form>`).join('')}
       <h2>${T('مسألة محلولة')}</h2><div class="step"><h3>${M(c.pb.t)}</h3>${M(c.pb.q)}<p>${T('حاول كل سؤال على ورقة قبل فتح حله.')}</p>${c.pb.s.map(x => `<details><summary>${M(x[0])}</summary>${M(x[1])}</details>`).join('')}</div>
       <div class="go"><a class="btn alt" href="#${c.id}">${T('مراجعة المفهوم')}</a>${nx ? `<a class="btn" data-m="${nx.m.id}" href="#${nx.id}">${T('الفصل التالي:')} ${nm(nx)}</a>` : `<a class="btn" href="#home">${T('إلى الرئيسية')}</a>`}</div></div>`;
       let n = 0, g = 0; bindQcm(b, c.qcm, ok => { n++; g += ok; $('#sc').textContent = `${T('النتيجة:')} ${g} ${T('من')} ${n}`; if (n === c.qcm.length) mark(c.id, 'q', Math.max(.01, g / n)); });
       $$('[data-n]').forEach(f => { const mk = c.num[f.dataset.n]; let x; const draw = () => { x = mk(); f.innerHTML = `<p>${M(x.q)}</p><div class="num"><input id="n-${c.id}-${f.dataset.n}" inputmode="text" autocomplete="off" aria-label="${T('الجواب')}"> <bdi>${M(x.u ? `$\\mathrm{${x.u}}$` : '')}</bdi><button class="btn">${T('تحقّق')}</button><button type="button" class="btn alt" data-new>${T('قيم جديدة')}</button></div><div class="fb" aria-live="polite"></div>`; $('[data-new]', f).onclick = draw; };
-        f.onsubmit = e => { e.preventDefault(); const raw = $('input', f).value.replace(/[٠-٩]/g, z => z.charCodeAt(0) - 1632).replace(/[,٫]/, '.').replace(/\s|−/g, z => z === '−' ? '-' : '').replace(/[x×*]10\^?/i, 'e'); const v = Number(raw), fb = $('.fb', f); if (!raw || !isFinite(v)) { fb.innerHTML = `${T('اكتب عددًا، مثل')} <bdi>3.5</bdi> ${T('أو')} <bdi>2e-3</bdi>.`; return; } const ok = Math.abs(v - x.a) <= Math.abs(x.a) * .03 + 1e-12; fb.innerHTML = `<b class="${ok ? 'g' : 'b'}">${ok ? T('صحيح.') : T('راجع الحساب.')}</b> ${ok ? '' : T('أعد المحاولة أو افتح الحل.')}<details ${ok ? 'open' : ''}><summary>${T('الحل')}</summary>${M(x.s)}<p>${T('الجواب:')} ${M(`$${L(x.a)}\\ \\mathrm{${x.u}}$`)}</p></details>`; };
+        f.onsubmit = e => { e.preventDefault(); const raw = $('input', f).value.replace(/[٠-٩]/g, z => z.charCodeAt(0) - 1632).replace(/[,٫]/, '.').replace(/\s|−/g, z => z === '−' ? '-' : '').replace(/[x×*]10\^?/i, 'e'); const v = Number(raw), fb = $('.fb', f); if (!raw || !isFinite(v)) { fb.innerHTML = `${T('اكتب عددًا، مثل')} <bdi>3.5</bdi> ${T('أو')} <bdi>2e-3</bdi>.`; return; } const ok = Math.abs(v - x.a) <= (c.m.exact ? 1e-9 : Math.abs(x.a) * .03 + 1e-12); fb.innerHTML = `<b class="${ok ? 'g' : 'b'}">${ok ? T('صحيح.') : T('راجع الحساب.')}</b> ${ok ? '' : T('أعد المحاولة أو افتح الحل.')}<details ${ok ? 'open' : ''}><summary>${T('الحل')}</summary>${M(x.s)}<p>${T('الجواب:')} ${M(c.m.exact ? `$${x.a}$` : `$${L(x.a)}\\ \\mathrm{${x.u}}$`)}</p></details>`; };
         draw(); });
     }
   }
@@ -129,7 +138,7 @@
 
   function sheets(kind) {
     const F = kind === 'formules';
-    app.innerHTML = `<div class="wrap page"><h1>${F ? T('كل الصيغ') : T('معجم المصطلحات')}</h1><p>${F ? T('صيغ الفصول الستة عشر في صفحة واحدة.') : T('المصطلح الفرنسي كما يرد في الامتحان، ومعناه بالعربية.')}</p><input class="find" id="find" type="search" placeholder="${F ? T('ابحث، مثلا: كارنو أو') + ' Clapeyron' : T('ابحث بالفرنسية أو بالعربية')}" aria-label="${T('بحث')}"><div id="res"></div></div>`;
+    app.innerHTML = `<div class="wrap page"><h1>${F ? T('كل الصيغ') : T('معجم المصطلحات')}</h1><p>${F ? T('صيغ كل الفصول في صفحة واحدة.') : T('المصطلح الفرنسي كما يرد في الامتحان، ومعناه بالعربية.')}</p><input class="find" id="find" type="search" placeholder="${F ? T('ابحث، مثلا: كارنو أو') + ' Clapeyron' : T('ابحث بالفرنسية أو بالعربية')}" aria-label="${T('بحث')}"><div id="res"></div></div>`;
     const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').replace(/[أإآ]/g, 'ا'), draw = q => { q = norm(q);
       $('#res').innerHTML = all.map(c => { const head = norm(c.ar + ' ' + c.fr), it = (F ? c.f : c.g).filter(x => !q || head.includes(q) || norm(x[0] + ' ' + (F ? '' : x[1])).includes(q)); return it.length ? `<section data-m="${c.m.id}"><h2><a href="#${c.id}" style="text-decoration:none">${nm(c)}</a></h2>${F ? `<div class="sheet">${it.map(x => `<div><small>${M(x[0])}</small>${M('$$' + x[1] + '$$')}</div>`).join('')}</div>` : `<table class="lex" style="margin:10px 0 30px"><tbody>${it.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table>`}</section>` : ''; }).join('') || `<p>${T('لا نتيجة. جرّب كلمة أقصر.')}</p>`; };
     $('#find').oninput = e => draw(e.target.value); draw('');

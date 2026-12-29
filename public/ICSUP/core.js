@@ -14,6 +14,13 @@ const M = s => s
   .replace(/\$\$(!?)([\s\S]+?)\$\$/g, (_, k, x) => `<div class="eq${k ? ' key' : ''}" tabindex="0">${tex(x, true)}</div>`)
   .replace(/\$([^$]+?)\$(\s?(?:[A-Z]{1,2}|[A-Za-z]{1,4}|k[WJ]h?)(?:\/[A-Za-z0-9]+)*(?:\s(?:SI))?(?![A-Za-z\u0621-\u06ff'’]))?/g, (_, x, u) => u ? `<bdi>${tex(x, false)}${u}</bdi>` : tex(x, false)); // العدد ووحدته كتلة واحدة
 
+// وحدة مكتوبة باللغتين معًا: «العربية ¦ الفرنسية» داخل كل نص. انظر content/algebre.js
+const BI = make => ['ar', 'fr'].forEach((l, i) => {
+  const E = (s, ...v) => `$$${String.raw(s, ...v)}$$`, _ = (s, ...v) => { const p = String.raw(s, ...v).split('¦'); return (p[i] ?? p[0]).trim(); }, li = (t, a) => `<${t}>${a.map(x => `<li>${x}</li>`).join('')}</${t}>`;
+  PACK[l].push(make({ _, P: (s, ...v) => `<p>${_(s, ...v)}</p>`, K: (s, ...v) => `$$!${String.raw(s, ...v)}$$`, E, U: (...a) => li('ul', a), O: (...a) => li('ol', a) }));
+});
+const TT = s => { const p = s.split(' ¦ '); return LANG === 'fr' ? p[1] ?? p[0] : p[0]; };
+
 // أعداد عشوائية وتقريب للتمارين
 const R = (a, b, st = 1) => +(a + st * Math.floor(Math.random() * ((b - a) / st + 1.0001))).toFixed(6);
 const N = (x, n = 3) => { if (x === 0) return '0'; const a = Math.abs(x); if (!isFinite(x)) return '∞'; if (a >= 1e5 || a < 1e-3) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(Math.max(0, n - 1)) + '×10^' + e; } return String(+x.toPrecision(Math.max(n, Math.ceil(Math.log10(a + 1))))); };

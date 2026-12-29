@@ -1,9 +1,9 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fffefb,#141210);--ink:light-dark(#16130f,#f1ece4);--mut:light-dark(#655d54,#b0a79b);--line:light-dark(#e3dccf,#3a352f);
 --soft:light-dark(#f4f2ec,#1f1c19);--red:light-dark(#d2261c,#ff7a6e);--blue:light-dark(#1b4f91,#86b6f2);--gold:light-dark(#b07400,#f4b740);--ok:light-dark(#1c7a45,#6fd19a);
---P-meca:#173f75;--P-thermo:#c4231a;--acc:var(--red);--P:#c4231a}
+--P-meca:#173f75;--P-thermo:#c4231a;--P-alg:#0d5758;--teal:light-dark(#0d6466,#6fcac6);--acc:var(--red);--P:#c4231a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-[data-m=meca]{--acc:var(--blue);--P:var(--P-meca)}[data-m=thermo]{--acc:var(--red);--P:var(--P-thermo)}
+[data-m=meca]{--acc:var(--blue);--P:var(--P-meca)}[data-m=thermo]{--acc:var(--red);--P:var(--P-thermo)}[data-m=alg]{--acc:var(--teal);--P:var(--P-alg)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.85 'Readex Pro',Tahoma,sans-serif;overflow-x:clip}
@@ -23,7 +23,7 @@ button{cursor:pointer}
 .top nav a{flex:none;padding:9px 12px;color:var(--ink);text-decoration:none;border-radius:10px;font-size:15px}
 .top nav a:hover,.top nav a.on{background:var(--soft);font-weight:600}
 /* home */
-.hero{display:grid;grid-template-columns:1fr 1fr}
+.hero{display:grid;grid-template-columns:repeat(3,1fr)}
 .pan{position:relative;background:var(--P);color:#fff;min-height:min(620px,78vh);display:flex;flex-direction:column;padding:clamp(20px,3vw,40px)}
 .pan canvas{flex:1;width:100%;min-height:210px;display:block}
 .pan h2{font-size:clamp(27px,3.6vw,44px)}.pan p{margin:4px 0 14px;max-width:46ch}.pan .fr{opacity:.9}
@@ -31,7 +31,7 @@ button{cursor:pointer}
 .btn:hover{filter:brightness(1.12)}.pan .btn{background:#fff;color:var(--P);align-self:flex-start}
 .btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .intro{padding-block:26px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}.intro p{margin:6px 0 0;max-width:62ch;color:var(--mut)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;padding-block:44px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;padding-block:14px 44px}.cols.one{grid-template-columns:minmax(0,1fr)}.cols.one .chs{columns:2;column-gap:48px}.cols.one li{break-inside:avoid}.grp{padding-top:30px}.grp>h2{font-family:'Reem Kufi','Readex Pro',sans-serif;font-size:clamp(26px,3vw,36px)}[lang=fr] .grp>h2{font-family:'Readex Pro',sans-serif}
 .chs{list-style:none;padding:0;margin:14px 0 0}
 .chs a{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .chs a:hover b{color:var(--acc)}.chs i{font-style:normal;font:700 24px 'Reem Kufi',sans-serif;color:var(--acc)}
@@ -92,4 +92,9 @@ details{border:1px solid var(--line);border-radius:14px;margin:0 0 16px;padding:
 #lang{flex:none;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14.5px;font-weight:600}#lang:hover{background:var(--soft)}
 [lang=fr] h1,[lang=fr] .pan h2{font-family:'Readex Pro',Tahoma,sans-serif}[lang=fr] .rd b{text-align:left}[lang=fr] .lex td:last-child{direction:rtl;text-align:right}
 @media(max-width:640px){.top{gap:4px 6px}#lang{padding:4px 9px;font-size:13.5px}}
-#lang i{display:none;font-style:normal}@media(max-width:640px){#lang span{display:none}#lang i{display:inline}#lang{min-width:40px}[lang=fr] .top nav a{padding-inline:6px}}
+#lang i{display:none;font-style:normal}@media(max-width:640px){#lang span{display:none}#lang i{display:inline}#lang{min-width:40px}}
+/* الهاتف: الشعار والزر في سطر، والأقسام الخمسة تحتهما، ولا يبقى ثابتًا إلا شريط المراحل */
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.pan{min-height:380px}}
+@media(max-width:640px){.cols.one .chs{columns:1}.top{position:static;flex-wrap:wrap;justify-content:space-between}.brand b{display:inline}.top nav{order:3;width:100%;margin:0}.top nav a{flex:1 0 auto;text-align:center;padding:8px 5px;font-size:13.5px}#lang span{display:inline}#lang i{display:none}.tabs{top:0}html{scroll-padding-top:60px}}
+.rd .full{color:var(--ink);font-size:15px}.rd .full b{display:inline;font-size:inherit;direction:inherit}
+@media(min-width:1001px){.pan h2{font-size:clamp(25px,2.7vw,40px)}}
