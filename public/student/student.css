@@ -137,3 +137,6 @@ input{font:inherit;color:inherit}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:sp 1s linear infinite;margin:40px auto}@keyframes sp{to{transform:rotate(360deg)}}
 .lkc{background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
 @media(min-width:960px){.wrap.nar{max-width:680px;margin-right:calc(104px + max(0px,(100vw - 784px)/2))}body.out .wrap.nar{margin:0 auto;max-width:520px}}
+/* درس التماثل المحوري */
+.sy .vals div{font-size:15px}.sy .bs svg{width:30px;height:30px;display:block;margin:auto}.sy .bs{gap:6px}.sy .btn{width:100%}.sy .say{min-height:4.8em}
+@media(min-width:960px){.sum.s6{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px 28px;align-content:center}.s6 article{display:flex;gap:3px;padding:8px 18px 10px;justify-content:flex-start}.s6 svg{max-height:17vh}.s6 h2{font-size:17px;align-self:auto}.s6 p{font-size:14.5px;line-height:1.5}.s6 .r{font-size:19px;padding:0}.s6 .ar{font-size:14px}.sy .vals div{font-size:16px;padding:10px 16px}.sy .vals b{font-size:25px}.sy .bs{display:grid;grid-template-columns:repeat(3,1fr)}.sy .bs button{max-width:none}}
