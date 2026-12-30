@@ -39,7 +39,7 @@
   /* ---------------- الدخول وفتح الحساب ---------------- */
   function authView(mode) {
     tabs(null); mode = mode || "in";
-    app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div>
+    app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a>${LBT()}</div>
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
         <div><h2>فضاء التلميذ</h2><p class="lead">دروس الرياضيات بالفيديو والتمارين، وفروضك المصحَّحة سؤالًا بسؤال.</p></div>
         ${mode === "forgot" ? "" : `<div class="tabs"><button type="button" data-m="in" class="${mode === "in" ? "on" : ""}">دخول</button><button type="button" data-m="up" class="${mode === "up" ? "on" : ""}">حساب جديد</button></div>`}
@@ -168,7 +168,7 @@
     const day = tot && left ? ["#practice", "تمرين اليوم", `${nT(left)} من أخطائك${me.streak ? ` · ${me.streak === 1 ? "يوم واحد" : me.streak === 2 ? "يومان متتاليان" : me.streak + (me.streak > 10 ? " يومًا متتاليًا" : " أيام متتالية")}` : ""}`]
       : C.has() ? [C.link("quiz", C.next()), tot ? "أنهيت تمارين اليوم. أحسنت!" : "تمارين من درسك", "5 أسئلة تتغيّر كل مرة"] : null;
     const last = me.exams[0], wr = last ? (last.marks || []).filter(x => x !== "ok").length : 0;
-    app.innerHTML = `<div class="top"><div class="av">${esc(nm.slice(0, 1))}</div><div><h1>مرحبًا ${esc(nm)}</h1><small>${esc(sub)}</small></div></div>
+    app.innerHTML = `<div class="top"><div class="av">${esc(nm.slice(0, 1))}</div><div><h1>مرحبًا ${esc(nm)}</h1><small>${esc(sub)}</small></div>${LBT()}</div>
       <div class="hg">${C.card()}<div class="col2" style="display:flex;flex-direction:column;gap:18px">
         ${day ? `<a class="card row" id="hP" href="${day[0]}"><span class="back" style="background:var(--paper2);border:0">${ic("pen")}</span><div><b>${day[1]}</b><br><span class="mut">${day[2]}</span></div>${ic("go")}</a>` : ""}
         ${!lk ? linkCard() : last ? `<div><div class="sec" style="margin-bottom:10px"><b>آخر فرض</b>${wr && !last.absent ? `<small>${wr === 1 ? "سؤال يحتاج مراجعة" : wr === 2 ? "سؤالان يحتاجان مراجعة" : wr + (wr > 10 ? " سؤالًا يحتاج مراجعة" : " أسئلة تحتاج مراجعة")}</small>` : ""}</div>${examCard(last)}</div>` : `<div class="card empty">لم ينشر أستاذك أي فرض بعد. ستجد نتائجك هنا فور نشرها.</div>`}
@@ -249,7 +249,7 @@
   function meView() {
     tabs("me");
     const own = !C.fromClass(), cl = (S.me.classes || []).map(c => c.cls).join("، ");
-    app.innerHTML = `<div class="top"><div><h1>حسابي</h1></div></div>
+    app.innerHTML = `<div class="top"><div><h1>حسابي</h1></div>${LBT()}</div>
       <div class="card" style="display:flex;flex-direction:column;gap:18px"><div class="row">${ic("me")}<div><span class="mut">البريد</span><br><b dir="ltr" style="word-break:break-all">${esc(S.user.email)}</b></div></div>
         <div class="row">${ic("link")}<div>${S.me.linked ? `<b>مرتبط بقسمك</b><br><span class="mut">${esc(cl)}. تصلك نتائجك فور نشرها.</span>` : `<b>غير مرتبط بقسم</b><br><span class="mut">الدروس مفتوحة لك. لرؤية فروضك اربط حسابك بقسمك.</span>`}</div></div>
         ${own ? "" : `<div class="row">${ic("les")}<div><b>مستواك: ${C.levelName()}</b><br><span class="mut">يُحدَّد من رمز قسمك.</span></div></div>`}</div>

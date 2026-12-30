@@ -1,0 +1,52 @@
+/* fichier généré par tools/student_fr.py : ne pas modifier ici */
+
+window.LESSONS={"1AC":[["1ac-o01",1,"Opérations sur les entiers et les décimaux positifs",""],
+["1ac-o02",1,"Les nombres en écriture fractionnaire",""],
+["1ac-o03",1,"Les nombres décimaux relatifs",""],
+["1ac-o04",1,"Notions de base en géométrie",""],
+["1ac-o05",1,"Le triangle",""],
+["1ac-o06",2,"Développement et factorisation",""],
+["1ac-o07",2,"Les équations",""],
+["1ac-o08",2,"Symétrie centrale et parallélogramme, quadrilatères particuliers, deux parallèles et une sécante",""],
+["1ac-o09",2,"Le cercle",""],
+["1ac-o10",2,"Prisme droit et cylindre",""],
+["1ac-o11",2,"Droite graduée et repère dans le plan",""],
+["1ac-o12",2,"La proportionnalité",""],
+["1ac-o13",2,"Les statistiques",""]],"2AC":[["2ac-o01",1,"Décimaux relatifs et introduction des nombres rationnels",""],
+["2ac-o02",1,"Opérations sur les nombres rationnels",""],
+["2ac-o03",1,"Les puissances",""],
+["2ac-o04",1,"La symétrie axiale",""],
+["2ac-o05",1,"Droites remarquables du triangle",""],
+["2ac-o06",1,"Droite des milieux ; parallèle à un côté coupant les deux autres",""],
+["2ac-o07",2,"Le calcul littéral",""],
+["2ac-o08",2,"Les équations",""],
+["2ac-o09",2,"Ordre et opérations",""],
+["2ac-o10",2,"Triangle rectangle et cercle",""],
+["2ac-o11",2,"Vecteurs et translation",""],
+["2ac-o12",2,"Pyramide et cône de révolution",""],
+["2ac-o13",2,"La proportionnalité",""],
+["2ac-o14",2,"Les statistiques",""]],"3AC":[["3ac-o01",1,"Les racines carrées",""],
+["3ac-o02",1,"Calcul numérique : identités remarquables ; puissances",""],
+["3ac-o03",1,"Ordre et opérations",""],
+["3ac-o04",1,"Le théorème de Thalès",""],
+["3ac-o05",1,"Triangle rectangle et trigonométrie",""],
+["3ac-o06",1,"Triangles isométriques ; triangles semblables",""],
+["3ac-o07",2,"Équations et inéquations",""],
+["3ac-o08",2,"Systèmes de deux équations",""],
+["3ac-o09",2,"Translation ; produit d’un vecteur par un réel",""],
+["3ac-o10",2,"Géométrie analytique",""],
+["3ac-o11",2,"Calcul des volumes",""],
+["3ac-o12",2,"Fonctions linéaires ; fonctions affines",""],
+["3ac-o13",2,"Les statistiques",""]]};
+
+window.GEO=(()=>{const mid=(p,q,k=.5)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),
+foot=(p,a,b)=>mid(a,b,((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/D(a,b)**2),
+O=(A,B,C)=>{const d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1])),s=p=>p[0]**2+p[1]**2;return[(s(A)*(B[1]-C[1])+s(B)*(C[1]-A[1])+s(C)*(A[1]-B[1]))/d,(s(A)*(C[0]-B[0])+s(B)*(A[0]-C[0])+s(C)*(B[0]-A[0]))/d]},
+G=(A,B,C)=>[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3],H=(A,B,C)=>{const o=O(A,B,C);return[A[0]+B[0]+C[0]-2*o[0],A[1]+B[1]+C[1]-2*o[1]]},
+I=(A,B,C)=>{const a=D(B,C),b=D(C,A),c=D(A,B),p=a+b+c;return[(a*A[0]+b*B[0]+c*C[0])/p,(a*A[1]+b*B[1]+c*C[1])/p]},
+ang=(p,a,b)=>{const u=[a[0]-p[0],a[1]-p[1]],v=[b[0]-p[0],b[1]-p[1]];return Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/(D(p,a)*D(p,b)))))*180/Math.PI},
+un=(p,q)=>{const l=D(p,q)||1;return[(q[0]-p[0])/l,(q[1]-p[1])/l]};return{mid,D,foot,O,G,H,I,ang,un}})();
+window.CH3=[[2.8, "Définition"], [54.1, "Propriétés 1, 2 et 3"], [87.1, "Propriétés 4 et 5"], [116.4, "Propriété 6 (nouvelle)"], [176.9, "Puissances de 10"], [213.9, "Écriture scientifique"], [281, "Exercice"], [323.6, "Résumé"]];
+window.CH4=[[2.8, "Le miroir et l’eau"], [46.5, "Plier la feuille"], [94.2, "Construire le symétrique"], [142.0, "Segment, droite et cercle"], [176.5, "Simulation : les mesures"], [224.7, "Axes de symétrie des figures"], [272.2, "Exercice"], [333.7, "Résumé"]];
+window.CH5=[[2.8, "Introduction"], [27.3, "Médiatrices"], [64.2, "Hauteurs"], [100, "Bissectrices"], [130.4, "Médianes"], [165.8, "Exercice"], [208.7, "Résumé"]];
+window.CH6=[[2.8, "Introduction"], [19.4, "Les milieux"], [53.1, "La longueur"], [68.3, "Réciproque"], [89.3, "Proportionnalité"], [111.9, "Exercice"], [139.2, "Résumé"]];

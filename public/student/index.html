@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#F4F2EC">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>/* اللغة: العربية (الأصل) أو الفرنسية. النسخة الفرنسية من الملفات في /student/fr/ يولّدها tools/student_fr.py */
+(function(){var l="ar",d=document.documentElement;try{l=localStorage.getItem("ic-student-lang")==="fr"?"fr":"ar"}catch(e){}
+window.LNG=l;d.lang=l;d.dir=l==="fr"?"ltr":"rtl";if(l==="fr")document.title="Espace élève · iCorrected";
+window.LBT=function(){return '<button class="lng" type="button" data-lng="'+(l==="fr"?"ar":"fr")+'" lang="'+(l==="fr"?"ar":"fr")+'">'+(l==="fr"?"العربية":"Français")+'</button>'};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-lng]");if(!b)return;try{localStorage.setItem("ic-student-lang",b.dataset.lng)}catch(x){}location.reload()})})();</script>
 <title>فضاء التلميذ · iCorrected</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script>/* الخطوط تُحمَّل دون حجب الرسم: إن تأخرت أو انقطعت (ويفي ضعيف، VPN) تظهر الصفحة بخط النظام بدل شاشة بيضاء */
@@ -17,18 +22,15 @@
 <body class="out">
 <div class="wrap nar" id="app"><div class="spin"></div></div>
 <div class="bar" id="tabs" hidden><nav aria-label="الأقسام">
-  <a href="#home" data-t="home"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></span>الرئيسية</a>
-  <a href="#lessons" data-t="lessons"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></span>دروسي</a>
-  <a href="#exams" data-t="exams"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></svg></span>فروضي</a>
-  <a href="#me" data-t="me"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21c1-4 4-6 8-6s7 2 8 6M16 8a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span>حسابي</a>
+  <a href="#home" data-t="home"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></span><b>الرئيسية</b></a>
+  <a href="#lessons" data-t="lessons"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></span><b>دروسي</b></a>
+  <a href="#exams" data-t="exams"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></svg></span><b>فروضي</b></a>
+  <a href="#me" data-t="me"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21c1-4 4-6 8-6s7 2 8 6M16 8a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><b>حسابي</b></a>
 </nav></div>
+<script>if(LNG==="fr"){["Accueil","Mes cours","Contrôles","Mon compte"].forEach(function(t,i){document.querySelectorAll("#tabs a b")[i].textContent=t});document.querySelector("#tabs nav").setAttribute("aria-label","Rubriques")}</script>
 <script src="/config.js"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="/student/tpl.js"></script>
-<script src="/student/cours-data.js"></script>
-<script src="/student/powers.js"></script>
-<script src="/student/symetrie.js"></script>
-<script src="/student/cours.js"></script>
-<script src="/student/app.js"></script>
+<script>["cours-data","powers","symetrie","cours","app"].forEach(function(f){var s=document.createElement("script");s.async=false;s.src="/student/"+(LNG==="fr"&&f!=="symetrie"?"fr/":"")+f+".js";document.body.appendChild(s)})</script>
 </body>
 </html>
