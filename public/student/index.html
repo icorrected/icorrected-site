@@ -31,6 +31,6 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 <script src="/config.js"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="/student/tpl.js"></script>
-<script>["cours-data","powers","symetrie","cours","app"].forEach(function(f){var s=document.createElement("script");s.async=false;s.src="/student/"+(LNG==="fr"&&f!=="symetrie"?"fr/":"")+f+".js";document.body.appendChild(s)})</script>
+<script>["cours-data","powers","symetrie","cours","activ","app"].forEach(function(f){var s=document.createElement("script");s.async=false;s.src="/student/"+(LNG==="fr"&&f!=="symetrie"&&f!=="activ"?"fr/":"")+f+".js";document.body.appendChild(s)})</script>
 </body>
 </html>

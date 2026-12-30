@@ -5,7 +5,7 @@ const I={hand:'<path d="M9 11V5a1.500 1.500 0 013 0v5M12 10V4a1.500 1.500 0 013 
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`,m=x=>`<span class="m">${x}</span>`,F=(a,b)=>`<span class="fc"><i>${a}</i><i>${b}</i></span>`;
 const LV={'1AC':'الأولى','2AC':'الثانية','3AC':'الثالثة'},TT={'2ac-o03':['Les puissances','القوى'],'2ac-o04':['La symétrie axiale','التماثل المحوري'],'2ac-o05':['Droites remarquables du triangle','المستقيمات الهامة في المثلث'],'2ac-o06':['Triangles et droites parallèles','المثلثات والمستقيمات المتوازية']};
 const KS=['v','s','f','q'],S={lv:null,own:null,sem:[1,2,3,4,5,6,7].includes(new Date().getMonth())?2:1,cur:'2ac-o03',seen:0,all:{},hx:{}};for(const d in TT)S.all[d]={v:0,s:0,f:0,q:0,b:0};
-let KEY='',push=()=>{},setLevel=()=>{},auto=null;
+let KEY='',push=()=>{},setLevel=()=>{},auto=null,only=false;
 const save=()=>{try{if(KEY)localStorage.setItem(KEY,JSON.stringify({own:S.own,cur:S.cur,seen:S.seen,all:S.all,hx:S.hx}))}catch(e){}};
 const cnt=(d=S.cur)=>KS.filter(k=>S.all[d][k]).length,seg=(d=S.cur)=>`<div class="seg" role="img" aria-label="أنجزت ${cnt(d)} من 4 مراحل">${[0,1,2,3].map(i=>`<i class="${i<cnt(d)?'on':''}"></i>`).join('')}</div>`;
 /* الهندسة */
@@ -27,7 +27,7 @@ const pickLv=()=>`<div class="lkc"><b style="font:700 21px 'Reem Kufi'">في أ�
 function card(){const lv=auto||S.own;if(!lv)return pickLv();if(!HAS(lv))return`<a class="card row" href="#lessons"><span class="back" style="background:var(--red);color:#fff;border:0">${ic('les')}</span><div><b>دروس ${LN(lv)}</b><br><span class="mut">تُفتح قريبًا. اطّلع على اللائحة.</span></div>${ic('go')}</a>`;
  const d=next(),n=cnt(d);return`<a class="now" href="${lk('video',d)}"><svg class="g" viewBox="-20 0 370 206" aria-hidden="true">${heroSvg(d)}</svg><div class="nin"><small>${n?'واصل درسك':'ابدأ هذا الدرس'}</small><h2 class="fr" style="text-align:right">${TT[d][0]}</h2>${seg(d)}<span class="btn">${ic('play')}${n==4?'راجع الدرس':n?'أكمل الدرس':'ابدأ الدرس'}</span></div></a>`}
 function lessons(){const bk=n=>`<div class="${n==S.sem?'':'off'}" ${n==S.sem?'':'style="display:none"'}><h2 class="semh">الدورة ${n==1?'الأولى':'الثانية'}</h2><div class="book">${LESSONS[S.lv].filter(x=>x[1]==n).map((x,i)=>{const on=!!TT[x[0]],b=`<span class="n">${i+1}</span><span class="t"><b class="fr" style="text-align:right">${on?TT[x[0]][0]:x[2]}</b><small>${x[3]}</small>${on?seg(x[0]):''}</span>`;return on?`<a class="les on" href="${lk("video",x[0])}">${b}${ic('go')}</a>`:`<div class="les">${b}<span class="so">قريبًا</span></div>`}).join('')}</div></div>`;return`<div class="top"><div><h1>دروسي في الرياضيات</h1><small>${!(auto||S.own)?'اختر مستواك':S.lv==(auto||S.own)?(auto?'مستواك من قسمك: ':'مستواك: ')+LN(S.lv):'تتصفح دروس مستوى آخر'}</small></div>${LBT()}</div>
-<div class="lvl" role="group" aria-label="المستوى">${Object.keys(LV).map(k=>`<button data-lv="${k}" aria-pressed="${k==S.lv&&!!(auto||S.own)}">${LN(k)}</button>`).join('')}</div>
+${only&&(auto||S.own)?'':`<div class="lvl" role="group" aria-label="المستوى">${Object.keys(LV).map(k=>`<button data-lv="${k}" aria-pressed="${k==S.lv&&!!(auto||S.own)}">${LN(k)}</button>`).join('')}</div>`}
 <div class="lvl semt" role="group" aria-label="الدورة">${[1,2].map(k=>`<button data-sem="${k}" aria-pressed="${k==S.sem}">الدورة ${k==1?'الأولى':'الثانية'}</button>`).join('')}</div>
 ${S.lv=="2AC"&&S.sem==1?`<a class="card row" href="${lk("video",next())}" style="border-color:var(--red);padding:14px 16px"><span class="back" style="background:var(--red);color:#fff;border:0">${ic("play")}</span><div><span class="mut">درسك الآن</span><br><b class="fr" style="display:block;text-align:right">${TT[next()][0]}</b></div>${ic("go")}</a>`:""}
 <div class="bk">${bk(1)}${bk(2)}</div>
@@ -175,7 +175,7 @@ function bindLv(){document.querySelectorAll('[data-own]').forEach(b=>b.onclick=(
  document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;if(!auto&&!S.own){S.own=S.lv;save();setLevel(S.own)}COURS.showList()});document.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=+b.dataset.sem;COURS.showList()})}
 window.COURS={changed:()=>{},
  /* uid، المستوى من القسم (أو null)، المستوى المختار، تقدم الخادم {درس:{v,s,f,q,b}} (null = غير متاح)، دالتا الحفظ */
- init(o){KEY='ic-les-'+o.uid;auto=o.auto;push=()=>{};setLevel=o.setLevel;for(const d in TT)S.all[d]={v:0,s:0,f:0,q:0,b:0};S.own=null;S.seen=0;S.hx={};S.cur='2ac-o03';Q=null;VT=0;
+ init(o){KEY='ic-les-'+o.uid;auto=o.auto;only=!!o.only;push=()=>{};setLevel=o.setLevel;for(const d in TT)S.all[d]={v:0,s:0,f:0,q:0,b:0};S.own=null;S.seen=0;S.hx={};S.cur='2ac-o03';Q=null;VT=0;
   try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){for(const d in TT)Object.assign(S.all[d],(x.all||{})[d]);if(TT[x.cur])S.cur=x.cur;S.own=LV[x.own]?x.own:null;S.seen=x.seen||0;S.hx=x.hx||{}}}catch(e){}
   if(LV[o.own])S.own=o.own;S.lv=auto||S.own||'2AC';
   if(o.done)for(const d in TT){const z=o.done[d]||{},a=S.all[d];for(const k of KS){if(a[k]&&!z[k])o.push(d,k,k=='q'?a.b||0:0);if(z[k])a[k]=1}a.b=Math.max(a.b||0,z.b||0)}

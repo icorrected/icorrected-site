@@ -35,6 +35,8 @@
   async function rpc(fn, args) { const r = await sb.rpc(fn, args || {}); if (r.error) throw r.error; return r.data; }
   const errText = e => /ss off/.test(e && e.message) ? "L’espace élève est en pause. Réessaie plus tard." : /JWT|session/i.test(e && e.message) ? "Ta session a expiré. Connecte-toi de nouveau." : "Connexion impossible. Vérifie Internet, puis réessaie.";
 
+  const AC = window.ACTIV({ $, app, sb, esc, msg, rpc, tabs, lock, info, S, errText, boot: () => boot(), login: () => authView("in") });
+
   
   function authView(mode) {
     tabs(null); mode = mode || "in";
@@ -43,16 +45,16 @@
         <div><h2>Espace élève</h2><p class="lead">Des cours de maths en vidéo, des exercices, et tes contrôles corrigés question par question.</p></div>
         ${mode === "forgot" ? "" : `<div class="tabs"><button type="button" data-m="in" class="${mode === "in" ? "on" : ""}">Connexion</button><button type="button" data-m="up" class="${mode === "up" ? "on" : ""}">Nouveau compte</button></div>`}
         <div id="am" class="msg" hidden></div>
-        ${mode === "up" ? `<div class="f"><label for="aN">Ton prénom</label><input class="in" id="aN" autocomplete="given-name" maxlength="40"></div>` : ""}
+        ${mode === "up" ? `<div class="f"><label for="aN">Prénom et nom</label><input class="in" id="aN" autocomplete="name" maxlength="60"></div>` : ""}
         <div class="f"><label for="aE">Adresse e-mail</label><input class="in" id="aE" type="email" dir="ltr" autocomplete="email"></div>
         ${mode === "forgot" ? `<div id="fStep2" hidden style="display:flex;flex-direction:column;gap:12px"><div class="f"><label for="aC">Le code reçu par e-mail (6 chiffres)</label><input class="in" id="aC" inputmode="numeric" dir="ltr" maxlength="6"></div>
             <div class="f"><label for="aP">Nouveau mot de passe</label><input class="in" id="aP" type="password" dir="ltr" autocomplete="new-password"></div></div>`
           : `<div class="f"><label for="aP">Mot de passe</label><input class="in" id="aP" type="password" dir="ltr" autocomplete="${mode === "up" ? "new-password" : "current-password"}"></div>`}
         ${mode === "up" ? `<label style="display:flex;gap:8px;font-size:13px;color:var(--mut);align-items:flex-start"><input type="checkbox" id="aT" style="margin-top:5px"> <span>J’ai lu les <a href="/legal/terms/" target="_blank" rel="noopener">conditions</a> et la <a href="/legal/privacy/" target="_blank" rel="noopener">politique de confidentialité</a>, et j’ai prévenu mes parents.</span></label>` : ""}
-        <button class="btn" type="button" id="aGo">${mode === "in" ? "Se connecter" : mode === "up" ? "Créer mon compte" : "Envoyer le code"}</button>
+        <button class="btn" type="button" id="aGo">${mode === "in" ? "Connexion" : mode === "up" ? "Créer mon compte" : "Envoyer le code"}</button>
         ${mode === "in" ? `<button class="link" type="button" id="aF">Mot de passe oublié ?</button>` : mode === "forgot" ? `<button class="link" type="button" data-m="in">Retour à la connexion</button>` : ""}
       </div>
-      <div class="safe">${lock} <span>Toi seul(e) vois tes notes. Ni ton nom ni l’image de ta copie ne sont publiés : seulement ce que l’IA a lu de tes réponses, et la remarque de ton professeur.</span></div>`;
+      <div class="safe">${lock} <span>Tes notes ne sont visibles que par toi et ton professeur. Ni ton nom ni la photo de ta copie ne sont publiés, seulement tes réponses lues par l’IA et la remarque de ton professeur.</span></div>`;
     document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => authView(b.dataset.m));
     if ($("aF")) $("aF").onclick = () => authView("forgot");
     $("aGo").onclick = async () => {
@@ -62,18 +64,19 @@
       try {
         if (mode === "in") {
           const r = await sb.auth.signInWithPassword({ email: em, password: pw });
-          if (r.error) return msg("am", "err", /confirm/i.test(r.error.message) ? "Confirme d’abord ton e-mail : ouvre le message reçu et appuie sur le lien." : "E-mail ou mot de passe incorrect.");
+          if (r.error && /confirm/i.test(r.error.message)) { AC.pend.set(em); return AC.activate(em, true); }
+          if (r.error) return msg("am", "err", "E-mail ou mot de passe incorrect.");
           return boot();
         }
         if (mode === "up") {
           const nm = $("aN").value.trim();
-          if (!nm) return msg("am", "err", "Écris ton prénom.");
+          if (nm.length < 2) return msg("am", "err", "Écris ton prénom et ton nom.");
           if (pw.length < 8) return msg("am", "err", "Le mot de passe doit avoir au moins 8 caractères.");
           if (!$("aT").checked) return msg("am", "err", "Accepte d’abord les conditions.");
           const r = await sb.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm, role: "student" }, emailRedirectTo: location.origin + "/student/" } });
           if (r.error) return msg("am", "err", /registered|exists/i.test(r.error.message) ? "Cet e-mail a déjà un compte. Connecte-toi, ou choisis « Mot de passe oublié ? »." : "Impossible de créer le compte. Réessaie dans un moment.");
           if (r.data && r.data.session) return boot();
-          return msg("am", "ok", "Nous t’avons envoyé un e-mail de confirmation. Ouvre-le, appuie sur le lien, puis reviens te connecter.");
+          AC.pend.set(em); return AC.activate(em);
         }
        
         if ($("fStep2").hidden) {
@@ -88,49 +91,6 @@
         return boot();
       } catch (e) { msg("am", "err", "Connexion impossible. Vérifie Internet, puis réessaie."); }
       finally { go.disabled = false; }
-    };
-  }
-
-  
-  function linkView() {
-    tabs("me");
-    const days = Array.from({ length: 31 }, (_, i) => i + 1), MO = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-    const y0 = new Date().getFullYear(), years = Array.from({ length: 18 }, (_, i) => y0 - 8 - i);
-    app.innerHTML = `<div class="top">${back("#home")}<div><h1>Lier ma classe</h1></div></div>
-      <div class="card" style="display:flex;flex-direction:column;gap:16px">
-        <div><h2>Lie ton compte à ta classe</h2><p class="lead">Une seule fois. Le code d’activation est sur le petit papier que ton professeur t’a donné.</p></div>
-        <div id="lm" class="msg" hidden></div>
-        <div class="f"><label for="lM">Code Massar</label><input class="in" id="lM" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="14" placeholder="J135022817"></div>
-        <div class="f"><label>Date de naissance</label><div class="frow">
-          <select class="in" id="lD"><option value="">Jour</option>${days.map(d => `<option>${d}</option>`).join("")}</select>
-          <select class="in" id="lMo" style="flex:1.6"><option value="">Mois</option>${MO.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select>
-          <select class="in" id="lY" style="flex:1.2"><option value="">Année</option>${years.map(y => `<option>${y}</option>`).join("")}</select></div></div>
-        <div class="f"><label>Code d’activation <span style="color:var(--mut);font-weight:400">(6 caractères)</span></label><div class="codes" id="lC">${"<input maxlength='1' autocomplete='off' autocapitalize='characters' inputmode='text'>".repeat(6)}</div></div>
-        <button class="btn" type="button" id="lGo">Lier mon compte à ma classe</button>
-        <div class="safe">${lock} <span>Après la liaison, le code n’appartient qu’à ton compte. Tu l’as perdu ? Demande un nouveau code à ton professeur. Après 5 essais faux, attends 15 minutes.</span></div>
-      </div>`;
-    const ins = [...document.querySelectorAll("#lC input")];
-    ins.forEach((el, i) => {
-      el.oninput = () => { el.value = el.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-1); if (el.value && ins[i + 1]) ins[i + 1].focus(); };
-      el.onkeydown = e => { if (e.key === "Backspace" && !el.value && ins[i - 1]) ins[i - 1].focus(); };
-      el.onpaste = e => { const t = (e.clipboardData.getData("text") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); if (!t) return; e.preventDefault(); t.split("").forEach((c, k) => { if (ins[k]) ins[k].value = c; }); (ins[t.length] || ins[5]).focus(); };
-    });
-    $("lGo").onclick = async () => {
-      const m = $("lM").value.trim(), code = ins.map(x => x.value).join(""), d = $("lD").value, mo = $("lMo").value, y = $("lY").value;
-      if (m.length < 6) return msg("lm", "err", "Écris ton code Massar complet, comme sur ton papier.");
-      if (!d || !mo || !y) return msg("lm", "err", "Choisis le jour, le mois et l’année de naissance.");
-      if (code.length !== 6) return msg("lm", "err", "Écris le code d’activation complet (6 caractères).");
-      const dob = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      $("lGo").disabled = true;
-      try {
-        const r = await rpc("ss_link", { p_massar: m, p_dob: dob, p_code: code });
-        if (!r || !r.ok) {
-          const E = { "no match": "Les informations ne correspondent pas. Vérifie le code Massar, la date de naissance et le code d’activation sur ton papier.", locked: "Trop d’essais. Attends 15 minutes, puis réessaie.", taken: "Ce code est lié à un autre compte. Demande un nouveau code à ton professeur." };
-          return msg("lm", "err", E[r && r.err] || "La liaison a échoué. Réessaie.");
-        }
-        S.me = null; location.hash = "#home"; boot();
-      } catch (e) { msg("lm", "err", /admin account/.test(e.message) ? "Ce compte est celui d’un professeur. Crée un compte élève avec un autre e-mail." : errText(e)); }
-      finally { if ($("lGo")) $("lGo").disabled = false; }
     };
   }
 
@@ -154,12 +114,12 @@
       <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}"><line x1="0" y1="${Y(10)}" x2="${W}" y2="${Y(10)}" stroke="#E8E2D7" stroke-dasharray="4 5"/>
       ${mline ? `<path d="${mline}" fill="none" stroke="#A39A8F" stroke-width="2" stroke-dasharray="3 5"/>` : ""}<path d="${line}" fill="none" stroke="#D2261C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       ${pts.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(g(x)).toFixed(1)}" r="${i === pts.length - 1 ? 6 : 4.5}" fill="${i === pts.length - 1 ? "#D2261C" : "#FFFEFB"}" stroke="#D2261C" stroke-width="2.5"/>`).join("")}</svg>
-      <div style="display:flex;gap:14px;font-size:11.5px;color:var(--mut)"><span>━ Ma note (sur 20)</span>${mline ? "<span>┅ Moyenne de la classe</span>" : ""}</div></div>`;
+      <div style="display:flex;gap:14px;font-size:11.5px;color:var(--mut)"><span>━ Ma note (sur 20)</span>${mline ? "<span>┅ moyenne de la classe</span>" : ""}</div></div>`;
   }
-  const linkCard = () => `<div class="lkc"><b style="font:700 21px 'Reem Kufi'">Ton professeur corrige avec iCorrected ?</b><span class="mut">Lie ton compte à ta classe pour voir tes contrôles corrigés et des exercices tirés de tes erreurs. Il te faut le code d’activation donné par ton professeur.</span><a class="btn ghost" href="#link">${ic("link")}Lier mon compte à ma classe</a></div>`;
+  const linkCard = () => AC.card(), seen = () => (S.me.classes || []).some(c => c.ok !== false);
   async function homeView() {
     tabs("home", true);
-    const me = S.me, nm = ((S.user.user_metadata || {}).full_name || S.user.email.split("@")[0]).trim(), lk = me.linked;
+    const me = S.me, nm = ((S.user.user_metadata || {}).full_name || S.user.email.split("@")[0]).trim(), lk = me.linked && seen();
     if (lk && !S.prac) { app.innerHTML = '<div class="spin"></div>'; await loadPractice(); if ((location.hash || "#home") !== "#home") return; }
     const pr = S.prac || { items: [], done_today: [], pending: 0 }, its = (pr.items || []).slice(0, 5), tot = its.length, left = its.filter(x => !(pr.done_today || []).includes(x.qk)).length;
     const sub = [C.levelName(), (me.classes || []).map(c => c.cls).join(", ")].filter(Boolean).join(" · ");
@@ -177,7 +137,7 @@
   }
   function examsView() {
     tabs("exams");
-    app.innerHTML = `<div class="top"><div><h1>Mes contrôles</h1><small>Résultats et erreurs publiés par ton professeur</small></div></div>${!S.me.linked ? linkCard() : S.me.exams.length ? S.me.exams.map(examCard).join("") : `<div class="card empty">Ton professeur n’a pas encore publié de contrôle.</div>`}`;
+    app.innerHTML = `<div class="top"><div><h1>Mes contrôles</h1><small>Résultats et erreurs publiés par ton professeur</small></div></div>${!(S.me.linked && seen()) ? linkCard() : S.me.exams.length ? S.me.exams.map(examCard).join("") : `<div class="card empty">Ton professeur n’a pas encore publié de contrôle.</div>`}`;
   }
  
   function acts(i) {
@@ -247,15 +207,14 @@
   
   function meView() {
     tabs("me");
-    const own = !C.fromClass(), cl = (S.me.classes || []).map(c => c.cls).join(", ");
+    const own = !C.fromClass() && !S.me.linked, cl = (S.me.classes || []).map(c => c.cls).join(", ");
     app.innerHTML = `<div class="top"><div><h1>Mon compte</h1></div>${LBT()}</div>
       <div class="card" style="display:flex;flex-direction:column;gap:18px"><div class="row">${ic("me")}<div><span class="mut">E-mail</span><br><b dir="ltr" style="word-break:break-all">${esc(S.user.email)}</b></div></div>
-        <div class="row">${ic("link")}<div>${S.me.linked ? `<b>Lié à ta classe</b><br><span class="mut">${esc(cl)}. Tes résultats arrivent dès leur publication.</span>` : `<b>Pas lié à une classe</b><br><span class="mut">Les cours sont ouverts. Pour voir tes contrôles, lie ton compte à ta classe.</span>`}</div></div>
+        <div class="row">${ic("link")}<div>${S.me.linked ? `<b>Lié à ta classe</b><br><span class="mut">${esc(cl)}. ${seen() ? "Tes résultats arrivent dès leur publication." : "Tes notes apparaissent après l’accord de ton professeur."}</span>` : `<b>Pas lié à une classe</b><br><span class="mut">Les cours te sont ouverts. Ton compte sera lié quand ton professeur ajoutera ta classe.</span>`}</div></div>
         ${own ? "" : `<div class="row">${ic("les")}<div><b>Ton niveau : ${C.levelName()}</b><br><span class="mut">Il vient du code de ta classe.</span></div></div>`}</div>
       ${own ? `<div class="lkc"><b>Ton niveau au collège</b><div class="lvl" role="group" aria-label="Niveau">${[["1AC", "1re"], ["2AC", "2e"], ["3AC", "3e"]].map(([k, t]) => `<button type="button" data-own="${k}" aria-pressed="${k === C.level()}">${t}</button>`).join("")}</div></div>` : ""}
-      <a class="btn ghost" id="mL" href="#link">${ic("link")}${S.me.linked ? "Lier une autre classe ou un autre professeur" : "Lier mon compte à ma classe"}</a>
       <button class="btn ghost" type="button" id="mO" style="color:var(--red)">Se déconnecter</button>
-      ${S.me.linked ? `<div class="safe">${info}<span>Un autre professeur corrige avec iCorrected ? Demande-lui son code d’activation, puis « Lier une autre classe ou un autre professeur ».</span></div>` : ""}`;
+      ${S.me.linked ? `<div class="safe">${info}<span>Ton professeur voit tes heures de connexion et les cours et exercices que tu as faits.</span></div>` : ""}`;
     C.bindLv();
     $("mO").onclick = async () => { await sb.auth.signOut(); S.user = S.me = S.prac = null; S.exams = {}; if (APP) try { APP.state('{"out":true}'); } catch (e) {} authView("in"); };
     if (APP) remCard();
@@ -270,7 +229,7 @@
         <input type="checkbox" id="rOn" ${r.on !== false ? "checked" : ""} style="width:22px;height:22px;accent-color:#D2261C"></label>
       <div class="f" ${r.on === false ? "hidden" : ""} id="rT"><label for="rH">Heure</label><select class="in" id="rH">${hrs.flatMap(h => [0, 30].map(m => `<option value="${h}:${m}" ${`${h}:${m}` === cur ? "selected" : ""}>${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}</option>`)).join("")}</select></div>
       ${r.on !== false && r.allowed === false ? `<div class="msg err">Les notifications de cette application sont bloquées dans les réglages du téléphone. Appuie encore sur l’interrupteur pour ouvrir les réglages et les activer.</div>` : ""}`;
-    app.insertBefore(box, $("mL"));
+    app.insertBefore(box, $("mO"));
     const save = () => { const [h, m] = $("rH").value.split(":").map(Number); try { APP.setReminder($("rOn").checked, h, m); } catch (e) {} meView(); };
     $("rOn").onchange = save; $("rH").onchange = save;
   }
@@ -278,7 +237,7 @@
   window.onAppBack = () => {
     const h = location.hash || "#home";
     if (!S.me || h === "#home") return "exit";
-    location.hash = /^#exam\//.test(h) ? "#exams" : /^#lesson-/.test(h) ? "#lessons" : h === "#link" && S.me.linked ? "#me" : "#home"; return true;
+    location.hash = /^#exam\//.test(h) ? "#exams" : /^#lesson-/.test(h) ? "#lessons" : "#home"; return true;
   };
  
   window.onAppResume = () => { if (S.user && S.day && S.day !== today()) { S.me = S.prac = null; S.exams = {}; if (!/^#lesson-/.test(location.hash)) boot(); else S.stale = true; } };
@@ -290,25 +249,31 @@
     if (/^#lesson-/.test(h)) { $("tabs").hidden = true; document.body.classList.remove("out"); if (C.open(h.slice(1))) return; }
     if (m) return examView(m[1]);
     if (h === "#lessons") { tabs("lessons", true); C.showList(); }
-    else ({ "#exams": examsView, "#practice": S.me.linked ? practiceView : homeView, "#me": meView, "#link": linkView }[h] || homeView)();
+    else ({ "#exams": examsView, "#practice": S.me.linked ? practiceView : homeView, "#me": meView }[h] || homeView)();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   async function boot() {
     app.innerHTML = '<div class="spin"></div>';
     const s = (await sb.auth.getSession()).data.session;
-    if (!s) { if (APP) try { APP.state('{"out":true}'); } catch (e) {} return authView("in"); }
+    if (!s) { if (APP) try { APP.state('{"out":true}'); } catch (e) {} const pe = AC.pend.get(); return pe ? AC.activate(pe, true) : authView("in"); }
     S.user = s.user; S.day = today();
     try { await rpc("ss_hello"); } catch (e) {  }
     try { S.me = await rpc("ss_me"); } catch (e) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg err">${esc(/Could not find|does not exist/.test(e.message) ? "L’espace élève ouvre bientôt." : errText(e))}</div>`; return; }
     if (S.me.on === false) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg info">L’espace élève est en pause. Réessaie plus tard.</div>`; return; }
+    const st = S.me.state;                                    
+    if (st && st !== "active") { if (APP) try { APP.state('{"out":true}'); } catch (e) {} return st === "suspended" ? AC.closed() : AC.activate(); }
+    if ((S.me.ask || []).length) return AC.ask(S.me.ask);
    
-    const lv = (S.me.classes || []).map(c => /^\s*([123])\s*A/i.exec(c.cls || "")).filter(Boolean)[0];
+    const lv = (S.me.levels || (S.me.classes || []).map(c => { const m = /^\s*([123])\s*A/i.exec(c.cls || ""); return m ? m[1] + "AC" : ""; })).filter(x => /^[123]AC$/.test(x)).sort().pop() || null;
     let done = null; try { done = (await rpc("ss_lessons")) || {}; } catch (e) {  }
-    C.init({ uid: S.user.id, auto: lv ? lv[1] + "AC" : null, own: (S.user.user_metadata || {}).level, done, setLevel: v => { sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
+    C.init({ uid: S.user.id, auto: S.me.all ? null : lv, only: !!st && !S.me.all, own: S.me.level || (S.me.all && lv) || (S.user.user_metadata || {}).level, done, setLevel: v => { if (st) rpc("ss_level", { p_level: v }).catch(() => {}); sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
       push: (d, k, n) => { if (done) rpc("ss_lesson_mark", { p_lesson: d, p_step: k, p_score: n || 0 }).catch(() => {}); } });
-    C.changed = route;
+    C.changed = route; ping();
     route();
   }
+ 
+  const ping = () => { if (S.user && S.me && S.me.state === "active" && document.visibilityState === "visible") rpc("ss_ping", { p_app: !!APP }).catch(() => {}); };
+  setInterval(ping, 60000);
   window.addEventListener("hashchange", () => { if (S.stale) { S.stale = false; return boot(); } if (S.me) route(); });
   boot();
 })();

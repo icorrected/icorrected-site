@@ -1,6 +1,7 @@
 """يولّد قوالب بريد Supabase Auth (عربي + فرنسي في رسالة واحدة) في email/*.html وملف العناوين email/subjects.txt.
 الاستعمال: python tools/build_emails.py   (ثم الصق كل ملف في Supabase > Authentication > Emails > Source)
 المتغيرات الخاصة بـ Supabase تبقى كما هي: {{ .ConfirmationURL }} {{ .Token }} {{ .Email }} {{ .NewEmail }} {{ .Data.first_name }}"""
+# حساب التلميذ: صفحة /student/ وحدها ترسل role في بيانات التسجيل، والأستاذ لا يرسله أبدًا. لذلك يكفي {{ if .Data.role }} (آمن حين يغيب الحقل).
 import os
 from urllib.parse import quote
 
@@ -104,6 +105,55 @@ def shell(preheader, ar_inner, fr_inner):
 
 
 # ------------------------------------------------------------------ القوالب
+def either(student, teacher):
+    return "{{ if .Data.role }}" + student + "{{ else }}" + teacher + "{{ end }}"
+
+
+def code_box():
+    return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 8px"><tr>'
+            f'<td bgcolor="{SOFT}" align="center" style="background:{SOFT};border:1px dashed {RED};border-radius:12px;padding:14px 26px">'
+            f'<div dir="ltr" style="font:800 34px/1.2 Consolas,\'Courier New\',monospace;letter-spacing:8px;color:{INK}">{{{{ .Token }}}}</div></td></tr></table>')
+
+
+def confirm_student():
+    def hi(t, sep):
+        return f'<h1 style="margin:0 0 12px;font:700 29px/1.4 {FONT};color:{INK}">{t}{{{{ if .Data.full_name }}}}{sep}{{{{ .Data.full_name }}}}{{{{ end }}}}</h1>'
+
+    def sub(t):
+        return f'<div style="margin:26px 0 4px;font:700 22px {FONT};color:{INK}">{t}</div>'
+    def cheer(lang, title, body):
+        d, al = ("rtl", "right") if lang == "ar" else ("ltr", "left")
+        return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="{d}" style="margin-top:14px"><tr>'
+                f'<td bgcolor="{SOFT}" align="{al}" style="background:{SOFT};border:1px solid {LINE};border-radius:12px;padding:18px 20px;text-align:{al}">'
+                f'<div style="font:700 20px/1.5 {FONT};color:{RED};margin-bottom:4px">{title}</div>'
+                f'<div style="font:400 17px/1.8 {FONT};color:{INK2}">{body}</div></td></tr></table>')
+    ar = (hi("مرحبًا بك في فضاء التلميذ", "، ")
+          + p("يسعدنا انضمامك إلينا! بفتح هذا الحساب خطوتَ أول خطوة نحو فهم الرياضيات بهدوء، وبالسرعة التي تناسبك.")
+          + p("هذا رمز تفعيل حسابك. اكتبه في صفحة «فعّل حسابك»:")
+          + code_box()
+          + btn(SITE + "/student/", "فتح فضاء التلميذ")
+          + p("إن لم تفتح حسابًا في iCorrected فتجاهل هذه الرسالة، ولن يحدث شيء. لا تعطِ هذا الرمز لأحد.", mut=True, size=15)
+          + sub("كيف تكمل تسجيلك؟")
+          + steps("ar", ["افتح فضاء التلميذ واكتب رمز التفعيل المكوّن من 6 أرقام. إن انتهت صلاحيته، اطلب رمزًا جديدًا من الصفحة نفسها.",
+                         "اكتب رمز مسار وتاريخ ازديادك، واختر مستواك في الإعدادي، ثم اضغط «فعّل حسابي». هذه الخطوة مرة واحدة فقط.",
+                         "إن سألك الموقع «هل هذا قسمك؟» فأجب بنعم إن عرفت أستاذك. تظهر لك نقطك وفروضك المصحَّحة بعد أن يوافق.",
+                         "افتح أول درس: شاهد الفيديو، واقرأ الملخص، وجرّب بيدك، ثم حلّ التمارين. في المرات القادمة تدخل ببريدك وكلمة السر فقط."])
+          + cheer("ar", "أنت قادر على ذلك!", "لا أحد يفهم كل شيء من المرة الأولى. الخطأ جزء من التعلم، فأعد المحاولة: كل تمرين تحله يقرّبك من النجاح. عشر دقائق كل يوم تصنع فرقًا كبيرًا. بالتوفيق!"))
+    fr = (hi("Bienvenue dans ton espace élève", ", ")
+          + p("Nous sommes heureux de t’accueillir ! En ouvrant ce compte, tu as fait le premier pas pour comprendre les maths tranquillement, à ton rythme.")
+          + p("Voici ton code d’activation. Écris-le dans la page « Active ton compte » :")
+          + code_box()
+          + btn(SITE + "/student/", "Ouvrir mon espace élève")
+          + p("Si tu n’as pas créé de compte iCorrected, ignore ce message : rien ne se passera. Ne donne ce code à personne.", mut=True, size=15)
+          + sub("Comment terminer ton inscription&nbsp;?")
+          + steps("fr", ["Ouvre ton espace élève et écris le code d’activation à 6 chiffres. S’il a expiré, demandes-en un nouveau sur la même page.",
+                         "Écris ton code Massar et ta date de naissance, choisis ton niveau au collège, puis appuie sur « Activer mon compte ». C’est à faire une seule fois.",
+                         "Si le site te demande « C’est bien ta classe ? », réponds oui si tu reconnais ton professeur. Tes notes et tes contrôles corrigés apparaîtront après son accord.",
+                         "Ouvre ton premier cours : regarde la vidéo, lis le résumé, essaie toi-même, puis fais les exercices. Les fois suivantes, ton e-mail et ton mot de passe suffisent."])
+          + cheer("fr", "Tu peux y arriver&nbsp;!", "Personne ne comprend tout du premier coup. L’erreur fait partie de l’apprentissage, alors réessaie : chaque exercice réussi te rapproche de la réussite. Dix minutes par jour font une grande différence. Bon courage&nbsp;!"))
+    return ar, fr
+
+
 def confirm():
     ar = (f'<h1 style="margin:0 0 12px;font:700 29px/1.4 {FONT};color:{INK}">مرحبًا بك في iCorrected{{{{ if .Data.first_name }}}}، {{{{ .Data.first_name }}}}{{{{ end }}}}</h1>'
           + p("أنشأتَ حسابك. بقيت خطوة واحدة: اضغط الزر لتأكيد بريدك الإلكتروني وتفعيل الحساب.")
@@ -123,13 +173,13 @@ def confirm():
                          "Complétez votre fiche d’enseignant (matière, classes, établissement) : nous ajoutons <b>5 copies de correction gratuites</b> à votre solde pour essayer le logiciel.",
                          "Le bouton de téléchargement du logiciel apparaîtra sur la page de votre compte. Vous scannez les copies, iCorrected les corrige, vous les relisez, puis vous exportez les notes vers Massar."])
           + invite("fr"))
-    return shell("أكّد بريدك لتفعيل حسابك واستلام 5 أوراق مجانية · Confirmez votre e-mail et recevez 5 copies gratuites", ar, fr)
+    sa, sf = confirm_student()
+    return shell(either("رمز تفعيل حسابك في فضاء التلميذ · Ton code d’activation",
+                        "أكّد بريدك لتفعيل حسابك واستلام 5 أوراق مجانية · Confirmez votre e-mail et recevez 5 copies gratuites"), either(sa, ar), either(sf, fr))
 
 
 def recovery():
-    code = (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 8px"><tr>'
-            f'<td bgcolor="{SOFT}" align="center" style="background:{SOFT};border:1px dashed {RED};border-radius:12px;padding:14px 26px">'
-            f'<div dir="ltr" style="font:800 34px/1.2 Consolas,\'Courier New\',monospace;letter-spacing:8px;color:{INK}">{{{{ .Token }}}}</div></td></tr></table>')
+    code = code_box()
     ar = (h1("إعادة تعيين كلمة السر")
           + p("طلبتَ إعادة تعيين كلمة سر حسابك. أدخل هذا الرمز في برنامج iCorrected:")
           + code
@@ -142,7 +192,16 @@ def recovery():
           + p("Ou réinitialisez-le directement depuis le site en cliquant sur le bouton :")
           + btn("{{ .ConfirmationURL }}", "Choisir un nouveau mot de passe")
           + p("Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : votre mot de passe ne changera pas. Ne communiquez jamais ce code, nous ne vous le demanderons jamais.", mut=True, size=15))
-    return shell("رمز إعادة تعيين كلمة السر · Code de réinitialisation du mot de passe", ar, fr)
+    # التلميذ يكتب الرمز في صفحة فضاء التلميذ؛ زر الموقع يفتح صفحة الأستاذ فلا يظهر له
+    sa = (h1("رمزك في فضاء التلميذ")
+          + p("هذا هو الرمز الذي طلبته لتفعيل حسابك كتلميذ أو لتغيير كلمة السر. اكتبه في صفحة «فضاء التلميذ» التي طلبته منها:")
+          + code
+          + p("إن لم تطلب ذلك فتجاهل هذه الرسالة، ولن تتغير كلمة سرك. لا تشارك الرمز مع أي شخص، فلن نطلبه منك أبدًا.", mut=True, size=15))
+    sf = (h1("Ton code pour l’espace élève")
+          + p("Voici le code demandé pour activer ton compte élève ou changer ton mot de passe. Écris-le dans la page « Espace élève » où tu l’as demandé :")
+          + code
+          + p("Si tu n’as rien demandé, ignore ce message : ton mot de passe ne changera pas. Ne donne jamais ce code, nous ne te le demanderons jamais.", mut=True, size=15))
+    return shell("رمزك من iCorrected · Votre code iCorrected", either(sa, ar), either(sf, fr))
 
 
 def change_email():
@@ -158,7 +217,7 @@ def change_email():
 
 
 FILES = {"confirm_signup": (confirm, "مرحبًا بك في iCorrected · Bienvenue sur iCorrected"),
-         "reset_password": (recovery, "رمز إعادة تعيين كلمة السر · Réinitialisation du mot de passe"),
+         "reset_password": (recovery, "رمزك من iCorrected · Votre code iCorrected"),
          "change_email": (change_email, "أكّد بريدك الجديد · Confirmez votre nouvelle adresse")}
 
 if __name__ == "__main__":

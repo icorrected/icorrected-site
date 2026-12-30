@@ -147,3 +147,8 @@ html[dir=ltr] .seg,html[dir=ltr] .sum{direction:ltr}html[dir=ltr] .ch button{tex
 @media(min-width:1390px){html[dir=ltr] .wrap{margin-left:calc(104px + (100vw - 1284px)/2)}}
 @media(min-width:960px){html[dir=ltr] .wrap.nar{margin-right:auto;margin-left:calc(104px + max(0px,(100vw - 784px)/2))}html[dir=ltr] body.out .wrap.nar{margin:0 auto}}
 html[dir=ltr] .book::before{right:auto;left:51px}html[dir=ltr] .frow .in{padding:0 4px 0 8px;font-size:14px}html[dir=ltr] h1,html[dir=ltr] h2{word-spacing:.1em}.ch button span{flex:none}
+/* التفعيل */
+.act{display:flex;flex-direction:column;gap:16px}.act [hidden]{display:none!important}.acs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:s}.acs>li{counter-increment:s;display:flex;flex-direction:column;gap:8px;min-width:0}.acs>li>b{font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}.acs>li>b::before{content:counter(s);width:25px;height:25px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+#cBox{display:flex;flex-direction:column;gap:10px}#cBox p{margin:0}.codes input{min-width:0;width:100%}.act .link{align-self:center}.act .link:disabled{opacity:.6}
+.dob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.1fr);gap:8px}.dob .in{appearance:none;-webkit-appearance:none;padding:0 8px;text-align:center;text-align-last:center;font-size:16px;background:#fff}
+.who{border:1.5px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}.who b{font:700 22px 'Reem Kufi'}.act .lvl button{padding:0 2px;font-size:14px}

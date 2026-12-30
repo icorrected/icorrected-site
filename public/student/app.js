@@ -1,6 +1,6 @@
 /* فضاء التلميذ (19 دجنبر 2026). كل القراءة عبر دوال SQL 013 (ss_me / ss_exam / ss_practice_today)، والتلميذ لا يرى إلا ما رُبط بحسابه.
-   الدروس (cours.js) مفتوحة لكل حساب، مرتبطًا بقسم كان أو لا؛ تقدمها في SQL 019 (ss_lessons / ss_lesson_mark).
-   الربط مرة واحدة: رمز مسار + تاريخ الازدياد + رمز التفعيل (ss_link). التمارين: قوالب tpl.js بأعداد هذا اليوم. */
+   لا يُفتح شيء قبل تفعيل الحساب (activ.js، SQL 020). ثم الدروس (cours.js) حسب مستوى قسمه؛ تقدمها في SQL 019. النقط بعد موافقة الأستاذ.
+   التمارين: قوالب tpl.js بأعداد هذا اليوم. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id), app = $("app"), cfg = window.IC || {};
@@ -36,6 +36,8 @@
   async function rpc(fn, args) { const r = await sb.rpc(fn, args || {}); if (r.error) throw r.error; return r.data; }
   const errText = e => /ss off/.test(e && e.message) ? "فضاء التلميذ متوقف مؤقتًا. أعد المحاولة لاحقًا." : /JWT|session/i.test(e && e.message) ? "انتهت جلستك. ادخل من جديد." : "تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.";
 
+  const AC = window.ACTIV({ $, app, sb, esc, msg, rpc, tabs, lock, info, S, errText, boot: () => boot(), login: () => authView("in") });
+
   /* ---------------- الدخول وفتح الحساب ---------------- */
   function authView(mode) {
     tabs(null); mode = mode || "in";
@@ -44,7 +46,7 @@
         <div><h2>فضاء التلميذ</h2><p class="lead">دروس الرياضيات بالفيديو والتمارين، وفروضك المصحَّحة سؤالًا بسؤال.</p></div>
         ${mode === "forgot" ? "" : `<div class="tabs"><button type="button" data-m="in" class="${mode === "in" ? "on" : ""}">دخول</button><button type="button" data-m="up" class="${mode === "up" ? "on" : ""}">حساب جديد</button></div>`}
         <div id="am" class="msg" hidden></div>
-        ${mode === "up" ? `<div class="f"><label for="aN">اسمك الأول</label><input class="in" id="aN" autocomplete="given-name" maxlength="40"></div>` : ""}
+        ${mode === "up" ? `<div class="f"><label for="aN">الاسم والنسب</label><input class="in" id="aN" autocomplete="name" maxlength="60"></div>` : ""}
         <div class="f"><label for="aE">البريد الإلكتروني</label><input class="in" id="aE" type="email" dir="ltr" autocomplete="email"></div>
         ${mode === "forgot" ? `<div id="fStep2" hidden style="display:flex;flex-direction:column;gap:12px"><div class="f"><label for="aC">الرمز الذي وصلك في البريد (6 أرقام)</label><input class="in" id="aC" inputmode="numeric" dir="ltr" maxlength="6"></div>
             <div class="f"><label for="aP">كلمة سر جديدة</label><input class="in" id="aP" type="password" dir="ltr" autocomplete="new-password"></div></div>`
@@ -53,7 +55,7 @@
         <button class="btn" type="button" id="aGo">${mode === "in" ? "دخول" : mode === "up" ? "فتح حسابي" : "أرسل الرمز"}</button>
         ${mode === "in" ? `<button class="link" type="button" id="aF">نسيت كلمة السر؟</button>` : mode === "forgot" ? `<button class="link" type="button" data-m="in">العودة إلى الدخول</button>` : ""}
       </div>
-      <div class="safe">${lock} <span>نقطك ترى أنت وحدك. لا يُنشر اسمك ولا صورة ورقتك، بل ما قرأه الذكاء الاصطناعي من أجوبتك وملاحظة أستاذك.</span></div>`;
+      <div class="safe">${lock} <span>نقطك تراها أنت وأستاذك فقط. لا يُنشر اسمك ولا صورة ورقتك، بل ما قرأه الذكاء الاصطناعي من أجوبتك وملاحظة أستاذك.</span></div>`;
     document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => authView(b.dataset.m));
     if ($("aF")) $("aF").onclick = () => authView("forgot");
     $("aGo").onclick = async () => {
@@ -63,18 +65,19 @@
       try {
         if (mode === "in") {
           const r = await sb.auth.signInWithPassword({ email: em, password: pw });
-          if (r.error) return msg("am", "err", /confirm/i.test(r.error.message) ? "أكّد بريدك أولًا: افتح الرسالة التي وصلتك واضغط على الرابط." : "البريد أو كلمة السر غير صحيحة.");
+          if (r.error && /confirm/i.test(r.error.message)) { AC.pend.set(em); return AC.activate(em, true); }
+          if (r.error) return msg("am", "err", "البريد أو كلمة السر غير صحيحة.");
           return boot();
         }
         if (mode === "up") {
           const nm = $("aN").value.trim();
-          if (!nm) return msg("am", "err", "اكتب اسمك الأول.");
+          if (nm.length < 2) return msg("am", "err", "اكتب اسمك ونسبك.");
           if (pw.length < 8) return msg("am", "err", "كلمة السر 8 أحرف على الأقل.");
           if (!$("aT").checked) return msg("am", "err", "وافق على الشروط أولًا.");
           const r = await sb.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm, role: "student" }, emailRedirectTo: location.origin + "/student/" } });
           if (r.error) return msg("am", "err", /registered|exists/i.test(r.error.message) ? "لهذا البريد حساب من قبل. ادخل به، أو اختر «نسيت كلمة السر»." : "تعذّر فتح الحساب. أعد المحاولة بعد قليل.");
           if (r.data && r.data.session) return boot();
-          return msg("am", "ok", "أرسلنا رسالة تأكيد إلى بريدك. افتحها واضغط على الرابط، ثم عد وادخل.");
+          AC.pend.set(em); return AC.activate(em);
         }
         // نسيت كلمة السر: رمز من 6 أرقام بالبريد، ثم كلمة سر جديدة
         if ($("fStep2").hidden) {
@@ -89,49 +92,6 @@
         return boot();
       } catch (e) { msg("am", "err", "تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة."); }
       finally { go.disabled = false; }
-    };
-  }
-
-  /* ---------------- ربط الحساب بالقسم ---------------- */
-  function linkView() {
-    tabs("me");
-    const days = Array.from({ length: 31 }, (_, i) => i + 1), MO = ["يناير", "فبراير", "مارس", "أبريل", "ماي", "يونيو", "يوليوز", "غشت", "شتنبر", "أكتوبر", "نونبر", "دجنبر"];
-    const y0 = new Date().getFullYear(), years = Array.from({ length: 18 }, (_, i) => y0 - 8 - i);
-    app.innerHTML = `<div class="top">${back("#home")}<div><h1>ربط القسم</h1></div></div>
-      <div class="card" style="display:flex;flex-direction:column;gap:16px">
-        <div><h2>اربط حسابك بقسمك</h2><p class="lead">مرة واحدة فقط. تجد رمز التفعيل في الورقة الصغيرة التي سلّمك إياها أستاذك.</p></div>
-        <div id="lm" class="msg" hidden></div>
-        <div class="f"><label for="lM">رمز مسار</label><input class="in" id="lM" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="14" placeholder="J135022817"></div>
-        <div class="f"><label>تاريخ الازدياد</label><div class="frow">
-          <select class="in" id="lD"><option value="">اليوم</option>${days.map(d => `<option>${d}</option>`).join("")}</select>
-          <select class="in" id="lMo" style="flex:1.6"><option value="">الشهر</option>${MO.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select>
-          <select class="in" id="lY" style="flex:1.2"><option value="">السنة</option>${years.map(y => `<option>${y}</option>`).join("")}</select></div></div>
-        <div class="f"><label>رمز التفعيل <span style="color:var(--mut);font-weight:400">(6 خانات)</span></label><div class="codes" id="lC">${"<input maxlength='1' autocomplete='off' autocapitalize='characters' inputmode='text'>".repeat(6)}</div></div>
-        <button class="btn" type="button" id="lGo">ربط حسابي بقسمي</button>
-        <div class="safe">${lock} <span>بعد الربط يصير الرمز خاصًا بحسابك وحده. أضعتَه؟ اطلب من أستاذك رمزًا جديدًا. بعد 5 محاولات خاطئة انتظر 15 دقيقة.</span></div>
-      </div>`;
-    const ins = [...document.querySelectorAll("#lC input")];
-    ins.forEach((el, i) => {
-      el.oninput = () => { el.value = el.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-1); if (el.value && ins[i + 1]) ins[i + 1].focus(); };
-      el.onkeydown = e => { if (e.key === "Backspace" && !el.value && ins[i - 1]) ins[i - 1].focus(); };
-      el.onpaste = e => { const t = (e.clipboardData.getData("text") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); if (!t) return; e.preventDefault(); t.split("").forEach((c, k) => { if (ins[k]) ins[k].value = c; }); (ins[t.length] || ins[5]).focus(); };
-    });
-    $("lGo").onclick = async () => {
-      const m = $("lM").value.trim(), code = ins.map(x => x.value).join(""), d = $("lD").value, mo = $("lMo").value, y = $("lY").value;
-      if (m.length < 6) return msg("lm", "err", "اكتب رمز مسار كاملًا كما في ورقتك.");
-      if (!d || !mo || !y) return msg("lm", "err", "اختر يوم الازدياد وشهره وسنته.");
-      if (code.length !== 6) return msg("lm", "err", "اكتب رمز التفعيل كاملًا (6 خانات).");
-      const dob = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      $("lGo").disabled = true;
-      try {
-        const r = await rpc("ss_link", { p_massar: m, p_dob: dob, p_code: code });
-        if (!r || !r.ok) {
-          const E = { "no match": "المعلومات لا تطابق. تحقق من رمز مسار وتاريخ الازدياد ورمز التفعيل كما في ورقتك.", locked: "محاولات كثيرة. انتظر 15 دقيقة ثم أعد المحاولة.", taken: "هذا الرمز مربوط بحساب آخر. اطلب من أستاذك رمزًا جديدًا." };
-          return msg("lm", "err", E[r && r.err] || "تعذّر الربط. أعد المحاولة.");
-        }
-        S.me = null; location.hash = "#home"; boot();
-      } catch (e) { msg("lm", "err", /admin account/.test(e.message) ? "هذا حساب أستاذ. افتح حساب تلميذ ببريد آخر." : errText(e)); }
-      finally { if ($("lGo")) $("lGo").disabled = false; }
     };
   }
 
@@ -157,10 +117,10 @@
       ${pts.map((x, i) => `<circle cx="${(W - X(i)).toFixed(1)}" cy="${Y(g(x)).toFixed(1)}" r="${i === pts.length - 1 ? 6 : 4.5}" fill="${i === pts.length - 1 ? "#D2261C" : "#FFFEFB"}" stroke="#D2261C" stroke-width="2.5"/>`).join("")}</svg>
       <div style="display:flex;gap:14px;font-size:11.5px;color:var(--mut)"><span>━ نقطتي (على 20)</span>${mline ? "<span>┅ معدل القسم</span>" : ""}</div></div>`;
   }
-  const linkCard = () => `<div class="lkc"><b style="font:700 21px 'Reem Kufi'">هل يصحّح أستاذك بـ iCorrected؟</b><span class="mut">اربط حسابك بقسمك لترى فروضك المصحَّحة وتمارين من أخطائك. تحتاج رمز التفعيل الذي يعطيك إياه أستاذك.</span><a class="btn ghost" href="#link">${ic("link")}ربط حسابي بقسمي</a></div>`;
+  const linkCard = () => AC.card(), seen = () => (S.me.classes || []).some(c => c.ok !== false);
   async function homeView() {
     tabs("home", true);
-    const me = S.me, nm = ((S.user.user_metadata || {}).full_name || S.user.email.split("@")[0]).trim(), lk = me.linked;
+    const me = S.me, nm = ((S.user.user_metadata || {}).full_name || S.user.email.split("@")[0]).trim(), lk = me.linked && seen();
     if (lk && !S.prac) { app.innerHTML = '<div class="spin"></div>'; await loadPractice(); if ((location.hash || "#home") !== "#home") return; }
     const pr = S.prac || { items: [], done_today: [], pending: 0 }, its = (pr.items || []).slice(0, 5), tot = its.length, left = its.filter(x => !(pr.done_today || []).includes(x.qk)).length;
     const sub = [C.levelName(), (me.classes || []).map(c => c.cls).join("، ")].filter(Boolean).join(" · ");
@@ -178,7 +138,7 @@
   }
   function examsView() {
     tabs("exams");
-    app.innerHTML = `<div class="top"><div><h1>فروضي</h1><small>النتائج والأخطاء كما نشرها أستاذك</small></div></div>${!S.me.linked ? linkCard() : S.me.exams.length ? S.me.exams.map(examCard).join("") : `<div class="card empty">لم ينشر أستاذك أي فرض بعد.</div>`}`;
+    app.innerHTML = `<div class="top"><div><h1>فروضي</h1><small>النتائج والأخطاء كما نشرها أستاذك</small></div></div>${!(S.me.linked && seen()) ? linkCard() : S.me.exams.length ? S.me.exams.map(examCard).join("") : `<div class="card empty">لم ينشر أستاذك أي فرض بعد.</div>`}`;
   }
   // سؤال خاطئ: تدريب على مثله، ومراجعة الدرس إن عرفناه من نص السؤال
   function acts(i) {
@@ -248,15 +208,14 @@
   /* ---------------- حسابي ---------------- */
   function meView() {
     tabs("me");
-    const own = !C.fromClass(), cl = (S.me.classes || []).map(c => c.cls).join("، ");
+    const own = !C.fromClass() && !S.me.linked, cl = (S.me.classes || []).map(c => c.cls).join("، ");
     app.innerHTML = `<div class="top"><div><h1>حسابي</h1></div>${LBT()}</div>
       <div class="card" style="display:flex;flex-direction:column;gap:18px"><div class="row">${ic("me")}<div><span class="mut">البريد</span><br><b dir="ltr" style="word-break:break-all">${esc(S.user.email)}</b></div></div>
-        <div class="row">${ic("link")}<div>${S.me.linked ? `<b>مرتبط بقسمك</b><br><span class="mut">${esc(cl)}. تصلك نتائجك فور نشرها.</span>` : `<b>غير مرتبط بقسم</b><br><span class="mut">الدروس مفتوحة لك. لرؤية فروضك اربط حسابك بقسمك.</span>`}</div></div>
+        <div class="row">${ic("link")}<div>${S.me.linked ? `<b>مرتبط بقسمك</b><br><span class="mut">${esc(cl)}. ${seen() ? "تصلك نتائجك فور نشرها." : "تظهر نقطك بعد موافقة أستاذك."}</span>` : `<b>غير مرتبط بقسم</b><br><span class="mut">الدروس مفتوحة لك. يُربط حسابك عندما يضيف أستاذك قسمك.</span>`}</div></div>
         ${own ? "" : `<div class="row">${ic("les")}<div><b>مستواك: ${C.levelName()}</b><br><span class="mut">يُحدَّد من رمز قسمك.</span></div></div>`}</div>
       ${own ? `<div class="lkc"><b>مستواك في الإعدادي</b><div class="lvl" role="group" aria-label="المستوى">${[["1AC", "الأولى"], ["2AC", "الثانية"], ["3AC", "الثالثة"]].map(([k, t]) => `<button type="button" data-own="${k}" aria-pressed="${k === C.level()}">${t}</button>`).join("")}</div></div>` : ""}
-      <a class="btn ghost" id="mL" href="#link">${ic("link")}${S.me.linked ? "ربط قسم أو أستاذ آخر" : "ربط حسابي بقسمي"}</a>
       <button class="btn ghost" type="button" id="mO" style="color:var(--red)">تسجيل الخروج</button>
-      ${S.me.linked ? `<div class="safe">${info}<span>أستاذ آخر يصحّح بـ iCorrected؟ اطلب منه رمز تفعيله، ثم «ربط قسم أو أستاذ آخر».</span></div>` : ""}`;
+      ${S.me.linked ? `<div class="safe">${info}<span>أستاذك يرى أوقات دخولك وما أنجزته من دروس وتمارين.</span></div>` : ""}`;
     C.bindLv();
     $("mO").onclick = async () => { await sb.auth.signOut(); S.user = S.me = S.prac = null; S.exams = {}; if (APP) try { APP.state('{"out":true}'); } catch (e) {} authView("in"); };
     if (APP) remCard();
@@ -271,7 +230,7 @@
         <input type="checkbox" id="rOn" ${r.on !== false ? "checked" : ""} style="width:22px;height:22px;accent-color:#D2261C"></label>
       <div class="f" ${r.on === false ? "hidden" : ""} id="rT"><label for="rH">الساعة</label><select class="in" id="rH">${hrs.flatMap(h => [0, 30].map(m => `<option value="${h}:${m}" ${`${h}:${m}` === cur ? "selected" : ""}>${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}</option>`)).join("")}</select></div>
       ${r.on !== false && r.allowed === false ? `<div class="msg err">الإشعارات متوقفة لهذا التطبيق في إعدادات الهاتف. اضغط على المفتاح مرة أخرى لفتح الإعدادات وتفعيلها.</div>` : ""}`;
-    app.insertBefore(box, $("mL"));
+    app.insertBefore(box, $("mO"));
     const save = () => { const [h, m] = $("rH").value.split(":").map(Number); try { APP.setReminder($("rOn").checked, h, m); } catch (e) {} meView(); };
     $("rOn").onchange = save; $("rH").onchange = save;
   }
@@ -279,7 +238,7 @@
   window.onAppBack = () => {
     const h = location.hash || "#home";
     if (!S.me || h === "#home") return "exit";
-    location.hash = /^#exam\//.test(h) ? "#exams" : /^#lesson-/.test(h) ? "#lessons" : h === "#link" && S.me.linked ? "#me" : "#home"; return true;
+    location.hash = /^#exam\//.test(h) ? "#exams" : /^#lesson-/.test(h) ? "#lessons" : "#home"; return true;
   };
   // عند العودة إلى التطبيق في يوم جديد: تمارين جديدة
   window.onAppResume = () => { if (S.user && S.day && S.day !== today()) { S.me = S.prac = null; S.exams = {}; if (!/^#lesson-/.test(location.hash)) boot(); else S.stale = true; } };
@@ -291,25 +250,31 @@
     if (/^#lesson-/.test(h)) { $("tabs").hidden = true; document.body.classList.remove("out"); if (C.open(h.slice(1))) return; }
     if (m) return examView(m[1]);
     if (h === "#lessons") { tabs("lessons", true); C.showList(); }
-    else ({ "#exams": examsView, "#practice": S.me.linked ? practiceView : homeView, "#me": meView, "#link": linkView }[h] || homeView)();
+    else ({ "#exams": examsView, "#practice": S.me.linked ? practiceView : homeView, "#me": meView }[h] || homeView)();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   async function boot() {
     app.innerHTML = '<div class="spin"></div>';
     const s = (await sb.auth.getSession()).data.session;
-    if (!s) { if (APP) try { APP.state('{"out":true}'); } catch (e) {} return authView("in"); }
+    if (!s) { if (APP) try { APP.state('{"out":true}'); } catch (e) {} const pe = AC.pend.get(); return pe ? AC.activate(pe, true) : authView("in"); }
     S.user = s.user; S.day = today();
     try { await rpc("ss_hello"); } catch (e) { /* SQL 013 غير مشغّل بعد */ }
     try { S.me = await rpc("ss_me"); } catch (e) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg err">${esc(/Could not find|does not exist/.test(e.message) ? "فضاء التلميذ يُفتح قريبًا." : errText(e))}</div>`; return; }
     if (S.me.on === false) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg info">فضاء التلميذ متوقف مؤقتًا. أعد المحاولة لاحقًا.</div>`; return; }
-    // المستوى من رمز القسم (2APIC-3 ← الثانية)، وإلا ما اختاره التلميذ. تقدم الدروس من الخادم إن كان SQL 019 مشغَّلًا
-    const lv = (S.me.classes || []).map(c => /^\s*([123])\s*A/i.exec(c.cls || "")).filter(Boolean)[0];
+    const st = S.me.state;                                     // غير موجود = SQL 020 لم يُشغَّل بعد: يبقى كل شيء كما كان
+    if (st && st !== "active") { if (APP) try { APP.state('{"out":true}'); } catch (e) {} return st === "suspended" ? AC.closed() : AC.activate(); }
+    if ((S.me.ask || []).length) return AC.ask(S.me.ask);
+    // المستوى: ما حددته الإدارة للقسم (levels)، أو رمز القسم، وإلا ما اختاره التلميذ عند التفعيل. all = كل المستويات
+    const lv = (S.me.levels || (S.me.classes || []).map(c => { const m = /^\s*([123])\s*A/i.exec(c.cls || ""); return m ? m[1] + "AC" : ""; })).filter(x => /^[123]AC$/.test(x)).sort().pop() || null;
     let done = null; try { done = (await rpc("ss_lessons")) || {}; } catch (e) { /* يبقى التقدم في هذا الهاتف */ }
-    C.init({ uid: S.user.id, auto: lv ? lv[1] + "AC" : null, own: (S.user.user_metadata || {}).level, done, setLevel: v => { sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
+    C.init({ uid: S.user.id, auto: S.me.all ? null : lv, only: !!st && !S.me.all, own: S.me.level || (S.me.all && lv) || (S.user.user_metadata || {}).level, done, setLevel: v => { if (st) rpc("ss_level", { p_level: v }).catch(() => {}); sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
       push: (d, k, n) => { if (done) rpc("ss_lesson_mark", { p_lesson: d, p_step: k, p_score: n || 0 }).catch(() => {}); } });
-    C.changed = route;
+    C.changed = route; ping();
     route();
   }
+  // وقت العمل: نبضة كل دقيقة والصفحة ظاهرة أمام التلميذ
+  const ping = () => { if (S.user && S.me && S.me.state === "active" && document.visibilityState === "visible") rpc("ss_ping", { p_app: !!APP }).catch(() => {}); };
+  setInterval(ping, 60000);
   window.addEventListener("hashchange", () => { if (S.stale) { S.stale = false; return boot(); } if (S.me) route(); });
   boot();
 })();

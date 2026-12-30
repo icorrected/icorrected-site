@@ -187,6 +187,7 @@
     view("home"); enterAnim(fresh);
     loadTopup().then(() => { if (location.hash === "#topup") $("topCard").scrollIntoView({ block: "start" }); if (location.hash === "#subscribe" && $("subCard")) $("subCard").scrollIntoView({ block: "start" }); }).catch(() => {});
     loadProfile().catch(() => {});
+    if (window.PUPILS) window.PUPILS.load(sb).catch(() => {});
     /* مدير؟ الجواب من الخادم (دالة is_admin)، وأي فشل يعني «ليس مديرًا» فلا يظهر شيء */
     $("btnAdmin").hidden = true;
     try {

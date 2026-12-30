@@ -1,2374 +1,2398 @@
 {
-"code": {
-"cours.js": [
-[
-"go:'<path d=\"M15 5l-7 7 7 7\"/>'",
-"go:'<path d=\"M9 5l7 7-7 7\"/>'"
-],
-[
-"bk:'<path d=\"M9 5l7 7-7 7\"/>'",
-"bk:'<path d=\"M15 5l-7 7 7 7\"/>'"
-],
-[
-"<small>${x[3]}</small>",
-""
-],
-[
-"<div class=\"ar\">${x[3]}</div>",
-""
-],
-[
-"out?pn+far",
-"out?'Le '+pn.slice(3)+far"
-],
-[
-"md==2?`${pn}",
-"md==2?`Le ${pn.slice(3)}"
-],
-[
-"['symetrie-1',11.8]",
-"['symetrie-fr-1',12.7]"
-],
-[
-"['puissances-2',7.3]",
-"['puissances-fr-1',9.2]"
-],
-[
-"['droites-2',6.4]",
-"['droites-fr-1',7.1]"
-],
-[
-"['paralleles-2',4.6]",
-"['paralleles-fr-1',4.6]"
-]
-],
-"powers.js": [
-[
-"<div class=\"ar\">${x[3]}</div>",
-""
-]
-],
-"app.js": [
-[
-"[\"1AC\", \"الأولى\"], [\"2AC\", \"الثانية\"], [\"3AC\", \"الثالثة\"]",
-"[\"1AC\", \"الأولى\"], [\"2AC\", \"الثانية\"], [\"3AC\", \"الثالثة\"]"
-]
-],
-"cours-data.js": [
-[
-"window.CH4=[[2.8, \"المرآة والماء\"], [44.4, \"طي الورقة\"], [94.7, \"كيف نرسم الصورة\"], [143.2, \"القطعة والمستقيم والدائرة\"], [176.4, \"محاكاة: القياسات\"], [215.1, \"محاور تماثل الأشكال\"], [257.0, \"تمرين\"], [313.3, \"الخلاصة\"]];",
-"window.CH4=[[2.8, \"المرآة والماء\"], [46.5, \"طي الورقة\"], [94.2, \"كيف نرسم الصورة\"], [142.0, \"القطعة والمستقيم والدائرة\"], [176.5, \"محاكاة: القياسات\"], [224.7, \"محاور تماثل الأشكال\"], [272.2, \"تمرين\"], [333.7, \"الخلاصة\"]];"
-],
-[
-"window.CH3=[[2.8, \"التعريف\"], [47.6, \"الخاصيات 1 و2 و3\"], [77.4, \"الخاصيتان 4 و5\"], [101.2, \"الخاصية 6 (جديدة)\"], [138.4, \"قوى العدد 10\"], [171.5, \"الكتابة العلمية\"], [218.3, \"تمرين\"], [251.9, \"الخلاصة\"]];",
-"window.CH3=[[2.8, \"التعريف\"], [54.1, \"الخاصيات 1 و2 و3\"], [87.1, \"الخاصيتان 4 و5\"], [116.4, \"الخاصية 6 (جديدة)\"], [176.9, \"قوى العدد 10\"], [213.9, \"الكتابة العلمية\"], [281, \"تمرين\"], [323.6, \"الخلاصة\"]];"
-],
-[
-"window.CH5=[[2.8, \"البداية\"], [23.7, \"الواسطات\"], [59.8, \"الارتفاعات\"], [91.0, \"المنصفات\"], [119.3, \"المتوسطات\"], [152.3, \"تمرين\"], [186.4, \"الخلاصة\"]];",
-"window.CH5=[[2.8, \"البداية\"], [27.3, \"الواسطات\"], [64.2, \"الارتفاعات\"], [100, \"المنصفات\"], [130.4, \"المتوسطات\"], [165.8, \"تمرين\"], [208.7, \"الخلاصة\"]];"
-],
-[
-"window.CH6=[[2.8, \"البداية\"], [22.7, \"المنتصفان\"], [57.3, \"الطول\"], [73.2, \"العكسية\"], [95.3, \"التناسب\"], [119.5, \"تمرين\"], [147.6, \"الخلاصة\"]];",
-"window.CH6=[[2.8, \"البداية\"], [19.4, \"المنتصفان\"], [53.1, \"الطول\"], [68.3, \"العكسية\"], [89.3, \"التناسب\"], [111.9, \"تمرين\"], [139.2, \"الخلاصة\"]];"
-]
-]
-},
-"text": {
-"cours-data.js": [
-[
-"العمليات على الأعداد الصحيحة والأعداد العشرية الموجبة",
-""
-],
-[
-"الأعداد الكسرية",
-""
-],
-[
-"الأعداد العشرية النسبية",
-""
-],
-[
-"المفاهيم الأساسية في الهندسة",
-""
-],
-[
-"المثلث",
-""
-],
-[
-"النشر والتعميل",
-""
-],
-[
-"المعادلات",
-""
-],
-[
-"التماثل المركزي ومتوازي الأضلاع، الرباعيات الخاصة، متوازيان وقاطع",
-""
-],
-[
-"الدائرة",
-""
-],
-[
-"الموشور القائم والأسطوانة القائمة",
-""
-],
-[
-"المستقيم المدرج والمعلم في المستوى",
-""
-],
-[
-"التناسبية",
-""
-],
-[
-"الإحصاء",
-""
-],
-[
-"الأعداد العشرية النسبية وتقديم الأعداد الجذرية",
-""
-],
-[
-"العمليات على الأعداد الجذرية",
-""
-],
-[
-"القوى",
-""
-],
-[
-"التماثل المحوري",
-""
-],
-[
-"المستقيمات الهامة في المثلث",
-""
-],
-[
-"المستقيم المار من منتصفي ضلعين في مثلث؛ مستقيم يوازي ضلع مثلث ويقطع الضلعين الآخرين",
-""
-],
-[
-"الحساب الحرفي",
-""
-],
-[
-"المعادلات",
-""
-],
-[
-"الترتيب والعمليات",
-""
-],
-[
-"المثلث القائم الزاوية والدائرة",
-""
-],
-[
-"المتجهات والإزاحة",
-""
-],
-[
-"الهرم والمخروط الدوراني",
-""
-],
-[
-"التناسبية",
-""
-],
-[
-"الإحصاء",
-""
-],
-[
-"الجذور المربعة",
-""
-],
-[
-"الحساب العددي: المتطابقات الهامة؛ القوى",
-""
-],
-[
-"الترتيب والعمليات",
-""
-],
-[
-"مبرهنة طاليس",
-""
-],
-[
-"المثلث القائم الزاوية والحساب المثلثي",
-""
-],
-[
-"المثلثات المتقايسة؛ المثلثات المتشابهة",
-""
-],
-[
-"المعادلات والمتراجحات",
-""
-],
-[
-"نظمة معادلتين",
-""
-],
-[
-"الإزاحة؛ ضرب متجهة في عدد حقيقي",
-""
-],
-[
-"الهندسة التحليلية",
-""
-],
-[
-"حساب الحجوم",
-""
-],
-[
-"الدوال الخطية؛ الدوال التآلفية",
-""
-],
-[
-"الإحصاء",
-""
-],
-[
-"التعريف",
-"Définition"
-],
-[
-"الخاصيات 1 و2 و3",
-"Propriétés 1, 2 et 3"
-],
-[
-"الخاصيتان 4 و5",
-"Propriétés 4 et 5"
-],
-[
-"الخاصية 6 (جديدة)",
-"Propriété 6 (nouvelle)"
-],
-[
-"قوى العدد 10",
-"Puissances de 10"
-],
-[
-"الكتابة العلمية",
-"Écriture scientifique"
-],
-[
-"تمرين",
-"Exercice"
-],
-[
-"الخلاصة",
-"Résumé"
-],
-[
-"المرآة والماء",
-"Le miroir et l’eau"
-],
-[
-"طي الورقة",
-"Plier la feuille"
-],
-[
-"كيف نرسم الصورة",
-"Construire le symétrique"
-],
-[
-"القطعة والمستقيم والدائرة",
-"Segment, droite et cercle"
-],
-[
-"محاكاة: القياسات",
-"Simulation : les mesures"
-],
-[
-"محاور تماثل الأشكال",
-"Axes de symétrie des figures"
-],
-[
-"تمرين",
-"Exercice"
-],
-[
-"الخلاصة",
-"Résumé"
-],
-[
-"البداية",
-"Introduction"
-],
-[
-"الواسطات",
-"Médiatrices"
-],
-[
-"الارتفاعات",
-"Hauteurs"
-],
-[
-"المنصفات",
-"Bissectrices"
-],
-[
-"المتوسطات",
-"Médianes"
-],
-[
-"تمرين",
-"Exercice"
-],
-[
-"الخلاصة",
-"Résumé"
-],
-[
-"البداية",
-"Introduction"
-],
-[
-"المنتصفان",
-"Les milieux"
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"العكسية",
-"Réciproque"
-],
-[
-"التناسب",
-"Proportionnalité"
-],
-[
-"تمرين",
-"Exercice"
-],
-[
-"الخلاصة",
-"Résumé"
-]
-],
-"powers.js": [
-[
-"لا تُبسَّط بجمع الأسس. الجداء وحده يجمع الأسس، والأس السالب يعطي المقلوب.",
-"ne se simplifie pas en ajoutant les exposants. Seul le produit ajoute les exposants, et un exposant négatif donne l’inverse."
-],
-[
-"الأساس نفسه، نجمع الأسس:",
-"Même base : on ajoute les exposants :"
-],
-[
-"في القسمة نطرح الأسس:",
-"Dans un quotient, on soustrait les exposants :"
-],
-[
-"قوة قوة، نضرب الأسس:",
-"Puissance d’une puissance : on multiplie les exposants :"
-],
-[
-"، إذن الأس الناقص هو",
-", donc l’exposant manquant est"
-],
-[
-"نجمع في البسط ثم نطرح:",
-"On ajoute au numérateur, puis on soustrait :"
-],
-[
-"انتبه:",
-"Attention :"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"الأس نفسه، نضرب الأساسين ونحتفظ بالأس:",
-"Même exposant : on multiplie les bases et on garde l’exposant :"
-],
-[
-"الأس نفسه، نقسم الأساسين:",
-"Même exposant : on divise les bases :"
-],
-[
-"الأس فردي، إذن النتيجة سالبة:",
-"L’exposant est impair, donc le résultat est négatif :"
-],
-[
-"الأس زوجي، إذن النتيجة موجبة:",
-"L’exposant est pair, donc le résultat est positif :"
-],
-[
-"بلا قوسين، القوة تخص العدد",
-"Sans parenthèses, la puissance ne porte que sur le nombre"
-],
-[
-"وحده، ثم نضع الإشارة:",
-"seul, puis on met le signe :"
-],
-[
-"كل عدد غير منعدم أسه صفر يساوي",
-"Tout nombre non nul d’exposant zéro est égal à"
-],
-[
-"العدد",
-"Le nombre"
-],
-[
-"مكرر",
-"est écrit"
-],
-[
-"مرات في الجداء، إذن",
-"fois dans le produit, donc"
-],
-[
-"الأس",
-"L’exposant"
-],
-[
-"فردي، إذن النتيجة سالبة",
-"est impair, donc le résultat est négatif"
-],
-[
-"زوجي، إذن النتيجة موجبة",
-"est pair, donc le résultat est positif"
-],
-[
-"نرفع البسط والمقام معًا:",
-"On élève le numérateur et le dénominateur :"
-],
-[
-"الأس السالب يعطي المقلوب.",
-"L’exposant négatif donne l’inverse."
-],
-[
-"الخاصية السادسة في الاتجاه المعاكس:",
-"La propriété 6 dans l’autre sens :"
-],
-[
-"نقلب الكسر فيصير الأس موجبًا:",
-"On inverse la fraction et l’exposant devient positif :"
-],
-[
-"نجمع الأسس مع إشاراتها:",
-"On ajoute les exposants avec leurs signes :"
-],
-[
-"نطرح الأس السالب:",
-"On soustrait l’exposant négatif :"
-],
-[
-"نضرب الأسس:",
-"On multiplie les exposants :"
-],
-[
-"مقلوب المقلوب يعيدنا إلى العدد نفسه:",
-"L’inverse de l’inverse redonne le nombre :"
-],
-[
-"الرقم 1 متبوعًا بـ",
-"Le chiffre 1 suivi de"
-],
-[
-"أصفار.",
-"zéros."
-],
-[
-"أرقام بعد الفاصلة:",
-"chiffres après la virgule :"
-],
-[
-"نعد الأرقام بعد الفاصلة:",
-"On compte les chiffres après la virgule :"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"الأس موجب: الفاصلة تتحرك",
-"Exposant positif : la virgule se déplace de"
-],
-[
-"مراتب إلى اليمين.",
-"rangs vers la droite."
-],
-[
-"الأس سالب: الفاصلة تتحرك",
-"Exposant négatif : la virgule se déplace de"
-],
-[
-"مراتب إلى اليسار.",
-"rangs vers la gauche."
-],
-[
-"نضرب الأسس:",
-"On multiplie les exposants :"
-],
-[
-"الفاصلة تتحرك",
-"La virgule se déplace de"
-],
-[
-"مراتب إلى اليسار، والعدد كبير فالأس موجب:",
-"rangs vers la gauche, et le nombre est grand, donc l’exposant est positif :"
-],
-[
-"الفاصلة تتحرك",
-"La virgule se déplace de"
-],
-[
-"مراتب إلى اليمين، والعدد أصغر من 1 فالأس سالب:",
-"rangs vers la droite, et le nombre est plus petit que 1, donc l’exposant est négatif :"
-],
-[
-"العدد الذي قبل القوة يجب أن يحقق",
-"Le nombre placé devant la puissance doit vérifier"
-],
-[
-"العدد 1 مقبول، والعدد 10 غير مقبول.",
-"1 est accepté, 10 ne l’est pas."
-],
-[
-"، إذن الأس يزيد بواحد:",
-", donc l’exposant augmente de 1 :"
-],
-[
-"، إذن الأس ينقص بواحد:",
-", donc l’exposant diminue de 1 :"
-],
-[
-"و",
-"et"
-],
-[
-"، ثم",
-", puis"
-],
-[
-"إذن",
-"Donc"
-],
-[
-"الفاصلة تتحرك",
-"La virgule se déplace de"
-],
-[
-"مراتب",
-"rangs"
-],
-[
-"إلى اليمين",
-"vers la droite"
-],
-[
-"إلى اليسار",
-"vers la gauche"
-],
-[
-"و",
-"et"
-],
-[
-"في الكتابة العلمية نقارن الأسس أولًا: أكبر أس هنا هو",
-"En écriture scientifique, on compare d’abord les exposants. Le plus grand ici est"
-],
-[
-"العدد a مكرر n مرات في الجداء",
-""
-],
-[
-"نفس الأساس، جداء: نجمع الأسس",
-""
-],
-[
-"نفس الأساس، خارج: نطرح الأسس",
-""
-],
-[
-"قوة قوة: نضرب الأسس",
-""
-],
-[
-"نفس الأس، جداء: نضرب الأساسين",
-""
-],
-[
-"نفس الأس، خارج: نقسم الأساسين",
-""
-],
-[
-"الأس السالب يعطي المقلوب",
-""
-],
-[
-"أس موجب: الفاصلة إلى اليمين. أس سالب: إلى اليسار",
-""
-],
-[
-"عدد كبير: أس موجب. عدد أصغر من 1: أس سالب",
-""
-],
-[
-"غيّر الأس",
-"Change l’exposant"
-],
-[
-"الخاصيات",
-"Propriétés"
-],
-[
-"الكتابة العلمية",
-"Écriture scientifique"
-],
-[
-"الأس n",
-"L’exposant n"
-],
-[
-"الأساس",
-"La base"
-],
-[
-"العدد",
-"Le nombre"
-],
-[
-"مكرر",
-"est écrit"
-],
-[
-"مرة",
-"fois"
-],
-[
-"مرتين",
-"fois"
-],
-[
-"مرات",
-"fois"
-],
-[
-"في الجداء. انقص الأس بواحد وراقب: نقسم على",
-"dans le produit. Diminue l’exposant de 1 et observe : on divise par"
-],
-[
-"كل عدد غير منعدم أسه صفر يساوي",
-"Tout nombre non nul d’exposant zéro est égal à"
-],
-[
-"واصل إلى الأسس السالبة.",
-"Continue vers les exposants négatifs."
-],
-[
-"الخاصية السادسة:",
-"Propriété 6 :"
-],
-[
-"، أي مقلوب",
-", c’est l’inverse de"
-],
-[
-"والنتيجة موجبة.",
-"Le résultat est positif."
-],
-[
-"الإشارة سالبة لأن الأس فردي.",
-"Le signe est négatif car l’exposant est impair."
-],
-[
-"الإشارة موجبة: الأس زوجي.",
-"Le signe est positif : l’exposant est pair."
-],
-[
-"الخاصية",
-"Propriété"
-],
-[
-"الخاصية",
-"Propriété"
-],
-[
-"انقص n",
-"Diminuer n"
-],
-[
-"زد n",
-"Augmenter n"
-],
-[
-"انقص m",
-"Diminuer m"
-],
-[
-"زد m",
-"Augmenter m"
-],
-[
-"عوامل ثم",
-"facteurs, puis"
-],
-[
-"، والمجموع",
-", en tout"
-],
-[
-"نجمع الأسس.",
-"On ajoute les exposants."
-],
-[
-"نختزل",
-"On simplifie"
-],
-[
-"في البسط و",
-"au numérateur et "
-],
-[
-"في المقام، يبقى",
-"au dénominateur, il reste"
-],
-[
-"في البسط.",
-"au numérateur."
-],
-[
-"كل العوامل تُختزل، والنتيجة",
-"Tous les facteurs se simplifient, et le résultat est"
-],
-[
-"يبقى",
-"Il reste"
-],
-[
-"في المقام:",
-"au dénominateur :"
-],
-[
-"من هنا جاءت الخاصية السادسة!",
-"C’est de là que vient la propriété 6 !"
-],
-[
-"مجموعات في كل واحدة",
-"groupes, et dans chacun"
-],
-[
-"عوامل:",
-"facteurs :"
-],
-[
-"نضرب الأسس.",
-"On multiplie les exposants."
-],
-[
-"كل",
-"Chaque"
-],
-[
-"مع",
-"avec un"
-],
-[
-"يعطيان",
-"donne"
-],
-[
-"، ولدينا",
-", et il y a"
-],
-[
-"أزواج. نضرب الأساسين ونحتفظ بالأس.",
-"paire${n>1?'s':''}. On multiplie les bases et on garde l’exposant."
-],
-[
-"كل كسر",
-"Chaque fraction"
-],
-[
-"يساوي",
-"est égale à"
-],
-[
-"، ولدينا",
-", et il y a"
-],
-[
-"كسور. نقسم الأساسين ونحتفظ بالأس.",
-"fraction${n>1?'s':''}. On divise les bases et on garde l’exposant."
-],
-[
-"الأس السالب يعطي المقلوب، والنتيجة موجبة:",
-"L’exposant négatif donne l’inverse, et le résultat est positif :"
-],
-[
-"وليس",
-"et non"
-],
-[
-"الفاصلة",
-"La virgule"
-],
-[
-"عدد جديد",
-"Nouveau nombre"
-],
-[
-"حرّكتَ الفاصلة",
-"Tu as déplacé la virgule de"
-],
-[
-"مرتبة",
-"rang"
-],
-[
-"مرتبتين",
-"rangs"
-],
-[
-"مراتب",
-"rangs"
-],
-[
-"إلى",
-"vers la"
-],
-[
-"اليسار، فالأس موجب",
-"gauche, donc l’exposant est positif"
-],
-[
-"اليمين، فالأس سالب",
-"droite, donc l’exposant est négatif"
-],
-[
-"اسحب الفاصلة الحمراء.",
-"Fais glisser la virgule rouge."
-],
-[
-"هذه هي الكتابة العلمية:",
-"Voici l’écriture scientifique :"
-],
-[
-"العدد",
-"Le nombre"
-],
-[
-"ليس أصغر من",
-"n’est pas plus petit que"
-],
-[
-"واصل إلى اليسار.",
-"Continue vers la gauche."
-],
-[
-"العدد",
-"Le nombre"
-],
-[
-"أصغر من",
-"est plus petit que"
-],
-[
-"واصل إلى اليمين.",
-"Continue vers la droite."
-]
-],
-"cours.js": [
-[
-"الأولى",
-"1re"
-],
-[
-"الثانية",
-"2e"
-],
-[
-"الثالثة",
-"3e"
-],
-[
-"القوى",
-""
-],
-[
-"التماثل المحوري",
-""
-],
-[
-"المستقيمات الهامة في المثلث",
-""
-],
-[
-"المثلثات والمستقيمات المتوازية",
-""
-],
-[
-"أنجزت",
-"Étapes faites :"
-],
-[
-"من 4 مراحل",
-"sur 4"
-],
-[
-"إعدادي",
-"année"
-],
-[
-"في أي سنة إعدادية تدرس؟",
-"En quelle année de collège es‑tu ?"
-],
-[
-"نعرض لك دروس مستواك.",
-"On t’affiche les cours de ton niveau."
-],
-[
-"المستوى",
-"Niveau"
-],
-[
-"دروس",
-"Cours de"
-],
-[
-"تُفتح قريبًا. اطّلع على اللائحة.",
-"Ils ouvrent bientôt. Regarde la liste."
-],
-[
-"واصل درسك",
-"Continue ton cours"
-],
-[
-"ابدأ هذا الدرس",
-"Commence ce cours"
-],
-[
-"راجع الدرس",
-"Revoir le cours"
-],
-[
-"أكمل الدرس",
-"Continuer le cours"
-],
-[
-"ابدأ الدرس",
-"Commencer le cours"
-],
-[
-"الدورة",
-"Semestre"
-],
-[
-"الأولى",
-"1"
-],
-[
-"الثانية",
-"2"
-],
-[
-"قريبًا",
-"Bientôt"
-],
-[
-"دروسي في الرياضيات",
-"Mes cours de maths"
-],
-[
-"اختر مستواك",
-"Choisis ton niveau"
-],
-[
-"مستواك من قسمك:",
-"Ton niveau, d’après ta classe :"
-],
-[
-"مستواك:",
-"Ton niveau :"
-],
-[
-"تتصفح دروس مستوى آخر",
-"Tu regardes les cours d’un autre niveau"
-],
-[
-"المستوى",
-"Niveau"
-],
-[
-"الدورة",
-"Semestre"
-],
-[
-"الدورة",
-"Semestre"
-],
-[
-"الأولى",
-"1"
-],
-[
-"الثانية",
-"2"
-],
-[
-"درسك الآن",
-"Ton cours du moment"
-],
-[
-"تُفتح الدروس واحدًا بعد الآخر بعد مراجعة الأستاذ.",
-"Les cours ouvrent un par un, après la relecture du professeur."
-],
-[
-"منتصفان، إذن توازٍ",
-""
-],
-[
-"منتصفان، إذن النصف",
-""
-],
-[
-"منتصف وتوازٍ، إذن منتصف",
-""
-],
-[
-"توازٍ فقط، إذن تناسب",
-""
-],
-[
-"الفيديو",
-"Vidéo"
-],
-[
-"شاهد الشرح في 3 دقائق",
-"Regarde le cours en 3 minutes"
-],
-[
-"الملخص",
-"Résumé"
-],
-[
-"أربع خاصيات تحفظها",
-"Quatre propriétés à retenir"
-],
-[
-"جرّب",
-"Essaie"
-],
-[
-"حرّك المثلث بنفسك",
-"Déplace le triangle toi-même"
-],
-[
-"تمارين",
-"Exercices"
-],
-[
-"أسئلة بأعداد جديدة",
-"questions, nouveaux nombres"
-],
-[
-"الواسطات",
-"Médiatrices"
-],
-[
-"الارتفاعات",
-"Hauteurs"
-],
-[
-"المنصفات",
-"Bissectrices"
-],
-[
-"المتوسطات",
-"Médianes"
-],
-[
-"الواسطات: مركز الدائرة المحيطة",
-""
-],
-[
-"الارتفاعات: مركز التعامد",
-""
-],
-[
-"المنصفات: مركز الدائرة المحاطة",
-""
-],
-[
-"المتوسطات: مركز الثقل",
-""
-],
-[
-"القوى والكتابة العلمية",
-"Puissances et écriture scientifique"
-],
-[
-"ست خاصيات وتعريفان",
-"Six propriétés, deux définitions"
-],
-[
-"غيّر الأس وحرّك الفاصلة",
-"Change l’exposant, déplace la virgule"
-],
-[
-"المرآة والطي ومحاور التماثل",
-"Le miroir, le pliage et les axes"
-],
-[
-"ستة عناصر تحفظها",
-"Six points à retenir"
-],
-[
-"حرّك المثلث ودوّر المحور",
-"Déplace le triangle, tourne l’axe"
-],
-[
-"أربع عائلات من المستقيمات",
-"Quatre familles de droites"
-],
-[
-"شاهد الشرح في 3 دقائق",
-"Regarde le cours en 3 minutes"
-],
-[
-"أربعة تعاريف وأربع نقط",
-"Quatre définitions, quatre points"
-],
-[
-"أربع خاصيات تحفظها",
-"Quatre propriétés à retenir"
-],
-[
-"حرّك المثلث وراقب نقطة التلاقي",
-"Déplace le triangle, observe le point"
-],
-[
-"حرّك المثلث بنفسك",
-"Déplace le triangle toi-même"
-],
-[
-"شاهد الشرح ·",
-"Regarder la vidéo ·"
-],
-[
-"ميغا",
-"Mo"
-],
-[
-"مقاطع الفيديو",
-"Passages de la vidéo"
-],
-[
-"الخاصية",
-"Propriété"
-],
-[
-"و J منتصفان",
-"et J milieux"
-],
-[
-"أينما تريد",
-"où tu veux"
-],
-[
-"مثلث يمكن تحريك رؤوسه",
-"Triangle dont on peut déplacer les sommets"
-],
-[
-"رجوع إلى الدروس",
-"Retour aux cours"
-],
-[
-"الثانية إعدادي، الدورة الأولى",
-"2e année · semestre 1"
-],
-[
-"مراحل الدرس",
-"Étapes du cours"
-],
-[
-"رجوع إلى",
-"Retour :"
-],
-[
-"التالي:",
-"Suivant :"
-],
-[
-"حرّك النقطة",
-"Déplacer le point"
-],
-[
-"خارج المثلث وبعيدة عن الشاشة. صغّر الزاوية المنفرجة لتراها.",
-"est à l’extérieur du triangle, loin de l’écran. Réduis l’angle obtus pour le voir."
-],
-[
-"الزاوية",
-"L’angle"
-],
-[
-"منفرجة:",
-"est obtus :"
-],
-[
-"الزاوية",
-"L’angle"
-],
-[
-"قائمة:",
-"est droit :"
-],
-[
-"الزوايا الثلاث حادة:",
-"Les trois angles sont aigus :"
-],
-[
-"النقطة",
-"le point"
-],
-[
-"خارج المثلث",
-"est à l’extérieur du triangle"
-],
-[
-"منتصف الوتر",
-"est le milieu de l’hypoténuse"
-],
-[
-"داخل المثلث",
-"est à l’intérieur du triangle"
-],
-[
-"الأطوال الثلاثة متساوية دائمًا.",
-"Les trois longueurs sont toujours égales."
-],
-[
-"خارج المثلث.",
-"est à l’extérieur du triangle."
-],
-[
-"هي الرأس",
-"est le sommet"
-],
-[
-"نفسه.",
-"lui-même."
-],
-[
-"داخل المثلث.",
-"est à l’intérieur du triangle."
-],
-[
-"داخل المثلث دائمًا، وتبعد بالمسافة نفسها عن الأضلاع الثلاثة.",
-"est toujours à l’intérieur du triangle, à la même distance des trois côtés."
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"ضعف الطول",
-"est le double de la longueur"
-],
-[
-"، أي ثلثا الطول",
-", soit les deux tiers de la longueur"
-],
-[
-"حرّك النقطة",
-"Déplacer le point"
-],
-[
-"حرّك M: النسب الثلاث تتغير معًا وتبقى متساوية.",
-"Déplace M : les trois rapports changent ensemble et restent égaux."
-],
-[
-"حرّك أي رأس:",
-"Déplace un sommet : la droite"
-],
-[
-"يبقى موازيًا لـ",
-"reste parallèle à la droite"
-],
-[
-"، و",
-", et la longueur"
-],
-[
-"نصف",
-"est la moitié de la longueur"
-],
-[
-"و J منتصفان، إذن",
-"et J sont les milieux, donc"
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"ضعف الطول",
-"est le double de la longueur"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"كل ضلع في المثلث",
-"Chaque côté du triangle"
-],
-[
-"نصف ضلع في المثلث",
-"est la moitié d’un côté du triangle"
-],
-[
-"، إذن المحيط نصف المحيط:",
-", donc le périmètre est aussi la moitié :"
-],
-[
-"،",
-","
-],
-[
-"،",
-","
-],
-[
-"، والمجموع",
-", et la somme est"
-],
-[
-"منتصف وتوازٍ، إذن النقطة",
-"Un milieu et une parallèle, donc le point"
-],
-[
-"منتصف القطعة",
-"est le milieu du segment"
-],
-[
-"، و",
-", et"
-],
-[
-"النقطة",
-"Le point"
-],
-[
-"منتصف القطعة",
-"est le milieu du segment"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"منتصف ضلع مع التوازي يعطي منتصف الضلع الآخر.",
-"Le milieu d’un côté et une parallèle donnent le milieu de l’autre côté."
-],
-[
-"نحتاج منتصفًا وتوازيًا معًا.",
-"Il faut à la fois un milieu et une parallèle."
-],
-[
-"، إذن",
-", donc"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"نبدأ من الرأس نفسه: طول صغير على طول كبير في كل نسبة.",
-"On part du même sommet : petite longueur sur grande longueur dans chaque rapport."
-],
-[
-"المعطيات أولًا (المنتصفان)، ثم الاستنتاج. الشكل وحده لا يكفي للبرهان.",
-"Les données d’abord (les deux milieux), puis la conclusion. La figure seule ne prouve rien."
-],
-[
-"لنستنتج التوازي نحتاج المنتصفين معًا.",
-"Pour conclure que les droites sont parallèles, il faut les deux milieux."
-],
-[
-"المعطيات منتصفان والمطلوب طول: خاصية نصف الضلع الثالث.",
-"On connaît deux milieux et on cherche une longueur : c’est la propriété de la moitié du troisième côté."
-],
-[
-"نذكر المنتصف والتوازي، ثم نستنتج.",
-"On cite le milieu et la parallèle, puis on conclut."
-],
-[
-"لا يوجد منتصف هنا، بل توازٍ فقط: نستعمل النسب المتساوية.",
-"Ici, pas de milieu, seulement une parallèle : on utilise l’égalité des rapports."
-],
-[
-"المستقيم",
-"La droite"
-],
-[
-"يوازي المستقيم",
-"est parallèle à la droite"
-],
-[
-"، والطول",
-", et la longueur"
-],
-[
-"ضعف الطول",
-"est le double de la longueur"
-],
-[
-"المستقيم",
-"La droite"
-],
-[
-"يوازي المستقيم",
-"est parallèle à la droite"
-],
-[
-"، والزاويتان متناظرتان إذن متقايستان:",
-", et les deux angles sont correspondants, donc égaux :"
-],
-[
-"المستقيم",
-"La droite"
-],
-[
-"يوازي المستقيم",
-"est parallèle à la droite"
-],
-[
-"، والطول",
-", et la longueur"
-],
-[
-"يساوي الطول",
-"est égale à la longueur"
-],
-[
-"ضلعان متقابلان متوازيان ومتقايسان.",
-"deux côtés opposés sont parallèles et de même longueur."
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"ضعف الطول",
-"est le double de la longueur"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"عمودي + منتصف القطعة = واسط.",
-"Perpendiculaire + milieu du segment = médiatrice."
-],
-[
-"رأس + عمودي = ارتفاع.",
-"Sommet + perpendiculaire = hauteur."
-],
-[
-"زاوية مقسومة إلى زاويتين متقايستين = منصف.",
-"Angle partagé en deux angles égaux = bissectrice."
-],
-[
-"رأس + منتصف = متوسط.",
-"Sommet + milieu = médiane."
-],
-[
-"الارتفاع يمر من الرأس ويكون عموديًا على حامل الضلع المقابل.",
-"La hauteur passe par le sommet et elle est perpendiculaire au support du côté opposé."
-],
-[
-"الواسط يمر من منتصف الضلع عموديًا عليه، وقد لا يمر من أي رأس.",
-"La médiatrice passe par le milieu du côté et lui est perpendiculaire. Elle peut ne passer par aucun sommet."
-],
-[
-"النقطة O تبعد بالمسافة نفسها عن الرؤوس الثلاثة: مركز الدائرة المحيطة.",
-"Le point O est à la même distance des trois sommets : centre du cercle circonscrit."
-],
-[
-"نقطة تلاقي الارتفاعات هي مركز التعامد.",
-"Le point de concours des hauteurs est l’orthocentre."
-],
-[
-"النقطة I تبعد بالمسافة نفسها عن الأضلاع: مركز الدائرة المحاطة.",
-"Le point I est à la même distance des trois côtés : centre du cercle inscrit."
-],
-[
-"نقطة تلاقي المتوسطات هي مركز الثقل.",
-"Le point de concours des médianes est le centre de gravité."
-],
-[
-"مركز الدائرة المحاطة هو نقطة تلاقي المنصفات.",
-"Le centre du cercle inscrit est le point de concours des bissectrices."
-],
-[
-"الدائرة التي تمر من الرؤوس هي المحيطة، ومركزها نقطة تلاقي الواسطات.",
-"Le cercle qui passe par les sommets est le cercle circonscrit. Son centre est le point de concours des médiatrices."
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"ثلثا الطول",
-"est égale aux deux tiers de la longueur"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"ثلث الطول",
-"est le tiers de la longueur"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"نصف الطول",
-"est la moitié de la longueur"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"الطول",
-"La longueur"
-],
-[
-"ثلثا الطول",
-"est égale aux deux tiers de la longueur"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"النقطة",
-"Le point"
-],
-[
-"أقرب إلى المنتصف منها إلى الرأس: الطول",
-"est plus près du milieu que du sommet : la longueur"
-],
-[
-"ثلثا الطول",
-"est égale aux deux tiers de la longueur"
-],
-[
-"المنصف يقسم الزاوية إلى زاويتين متقايستين، إذن",
-"La bissectrice partage l’angle en deux angles égaux, donc"
-],
-[
-"الزاوية",
-"L’angle"
-],
-[
-"ضعف الزاوية",
-"est le double de l’angle"
-],
-[
-"المثلث",
-"Le triangle"
-],
-[
-"قائم الزاوية في النقطة",
-"est rectangle au point"
-],
-[
-"، إذن",
-", donc"
-],
-[
-"في المثلث",
-"Dans le triangle"
-],
-[
-"النقطة",
-"Le point"
-],
-[
-"تبعد بالمسافة نفسها عن الرؤوس، إذن",
-"est à la même distance des sommets, donc"
-],
-[
-"في مثلث قائم الزاوية، ارتفاعان هما الضلعان القائمان، ويلتقيان في رأس الزاوية القائمة.",
-"Dans un triangle rectangle, deux hauteurs sont les côtés de l’angle droit : elles se coupent au sommet de cet angle."
-],
-[
-"في مثلث قائم الزاوية، مركز الدائرة المحيطة هو منتصف الوتر.",
-"Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l’hypoténuse."
-],
-[
-"المركز منتصف الوتر",
-"Le centre est le milieu de l’hypoténuse"
-],
-[
-"، إذن الشعاع",
-", donc le rayon est"
-],
-[
-"إذا كانت زاوية منفرجة، يلتقي حوامل الارتفاعات خارج المثلث.",
-"Si un angle est obtus, les supports des hauteurs se coupent à l’extérieur du triangle."
-],
-[
-"في مثلث متساوي الساقين، المتوسط والارتفاع والمنصف من الرأس الرئيسي وواسط القاعدة كلها المستقيم نفسه.",
-"Dans un triangle isocèle, la médiane, la hauteur et la bissectrice issues du sommet principal et la médiatrice de la base sont une même droite."
-],
-[
-"ممتاز، أتقنت الدرس!",
-"Excellent, tu maîtrises le cours !"
-],
-[
-"جيد. أعد المحاولة لتصل إلى 5.",
-"Bien. Recommence pour arriver à 5."
-],
-[
-"راجع الملخص ثم أعد المحاولة.",
-"Revois le résumé, puis recommence."
-],
-[
-"تمارين جديدة",
-"Nouveaux exercices"
-],
-[
-"رجوع إلى الدروس",
-"Retour aux cours"
-],
-[
-"صحيح.",
-"Juste."
-],
-[
-"ليس بعد.",
-"Pas encore."
-],
-[
-"النتيجة",
-"Résultat"
-],
-[
-"السؤال التالي",
-"Question suivante"
-],
-[
-"يُحمَّل الفيديو…",
-"Chargement de la vidéo…"
-],
-[
-"يُحمَّل الفيديو…",
-"Chargement de la vidéo…"
-],
-[
-"تعذّر التحميل. تحقق من الإنترنت ثم اضغط من جديد.",
-"Le chargement a échoué. Vérifie ta connexion, puis appuie de nouveau."
-]
-],
-"app.js": [
-[
-"تعذّر تحميل الصفحة. أعد المحاولة بعد قليل.",
-"Impossible de charger la page. Réessaie dans un moment."
-],
-[
-"تمرين واحد",
-"un exercice"
-],
-[
-"تمرينان",
-"deux exercices"
-],
-[
-"تمارين",
-"exercices"
-],
-[
-"رجوع",
-"Retour"
-],
-[
-"فضاء التلميذ متوقف مؤقتًا. أعد المحاولة لاحقًا.",
-"L’espace élève est en pause. Réessaie plus tard."
-],
-[
-"انتهت جلستك. ادخل من جديد.",
-"Ta session a expiré. Connecte-toi de nouveau."
-],
-[
-"تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.",
-"Connexion impossible. Vérifie Internet, puis réessaie."
-],
-[
-"فضاء التلميذ",
-"Espace élève"
-],
-[
-"دروس الرياضيات بالفيديو والتمارين، وفروضك المصحَّحة سؤالًا بسؤال.",
-"Des cours de maths en vidéo, des exercices, et tes contrôles corrigés question par question."
-],
-[
-"دخول",
-"Connexion"
-],
-[
-"حساب جديد",
-"Nouveau compte"
-],
-[
-"اسمك الأول",
-"Ton prénom"
-],
-[
-"البريد الإلكتروني",
-"Adresse e-mail"
-],
-[
-"الرمز الذي وصلك في البريد (6 أرقام)",
-"Le code reçu par e-mail (6 chiffres)"
-],
-[
-"كلمة سر جديدة",
-"Nouveau mot de passe"
-],
-[
-"كلمة السر",
-"Mot de passe"
-],
-[
-"قرأت",
-"J’ai lu les"
-],
-[
-"الشروط",
-"conditions"
-],
-[
-"و",
-"et la "
-],
-[
-"سياسة الخصوصية",
-"politique de confidentialité"
-],
-[
-"، وأخبرت وليّ أمري.",
-", et j’ai prévenu mes parents."
-],
-[
-"دخول",
-"Se connecter"
-],
-[
-"فتح حسابي",
-"Créer mon compte"
-],
-[
-"أرسل الرمز",
-"Envoyer le code"
-],
-[
-"نسيت كلمة السر؟",
-"Mot de passe oublié ?"
-],
-[
-"العودة إلى الدخول",
-"Retour à la connexion"
-],
-[
-"نقطك ترى أنت وحدك. لا يُنشر اسمك ولا صورة ورقتك، بل ما قرأه الذكاء الاصطناعي من أجوبتك وملاحظة أستاذك.",
-"Toi seul(e) vois tes notes. Ni ton nom ni l’image de ta copie ne sont publiés : seulement ce que l’IA a lu de tes réponses, et la remarque de ton professeur."
-],
-[
-"اكتب بريدك الإلكتروني كاملًا.",
-"Écris ton adresse e-mail complète."
-],
-[
-"أكّد بريدك أولًا: افتح الرسالة التي وصلتك واضغط على الرابط.",
-"Confirme d’abord ton e-mail : ouvre le message reçu et appuie sur le lien."
-],
-[
-"البريد أو كلمة السر غير صحيحة.",
-"E-mail ou mot de passe incorrect."
-],
-[
-"اكتب اسمك الأول.",
-"Écris ton prénom."
-],
-[
-"كلمة السر 8 أحرف على الأقل.",
-"Le mot de passe doit avoir au moins 8 caractères."
-],
-[
-"وافق على الشروط أولًا.",
-"Accepte d’abord les conditions."
-],
-[
-"لهذا البريد حساب من قبل. ادخل به، أو اختر «نسيت كلمة السر».",
-"Cet e-mail a déjà un compte. Connecte-toi, ou choisis « Mot de passe oublié ? »."
-],
-[
-"تعذّر فتح الحساب. أعد المحاولة بعد قليل.",
-"Impossible de créer le compte. Réessaie dans un moment."
-],
-[
-"أرسلنا رسالة تأكيد إلى بريدك. افتحها واضغط على الرابط، ثم عد وادخل.",
-"Nous t’avons envoyé un e-mail de confirmation. Ouvre-le, appuie sur le lien, puis reviens te connecter."
-],
-[
-"حفظ كلمة السر",
-"Enregistrer le mot de passe"
-],
-[
-"إن كان لهذا البريد حساب، يصله رمز من 6 أرقام. اكتبه هنا مع كلمة سر جديدة.",
-"Si cet e-mail a un compte, il reçoit un code de 6 chiffres. Écris-le ici avec un nouveau mot de passe."
-],
-[
-"كلمة السر 8 أحرف على الأقل.",
-"Le mot de passe doit avoir au moins 8 caractères."
-],
-[
-"الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزًا جديدًا.",
-"Le code est faux ou expiré. Demande un nouveau code."
-],
-[
-"تعذّر حفظ كلمة السر. اختر كلمة أقوى ثم أعد المحاولة.",
-"Mot de passe non enregistré. Choisis-en un plus solide, puis réessaie."
-],
-[
-"تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.",
-"Connexion impossible. Vérifie Internet, puis réessaie."
-],
-[
-"يناير",
-"janvier"
-],
-[
-"فبراير",
-"février"
-],
-[
-"مارس",
-"mars"
-],
-[
-"أبريل",
-"avril"
-],
-[
-"ماي",
-"mai"
-],
-[
-"يونيو",
-"juin"
-],
-[
-"يوليوز",
-"juillet"
-],
-[
-"غشت",
-"août"
-],
-[
-"شتنبر",
-"septembre"
-],
-[
-"أكتوبر",
-"octobre"
-],
-[
-"نونبر",
-"novembre"
-],
-[
-"دجنبر",
-"décembre"
-],
-[
-"ربط القسم",
-"Lier ma classe"
-],
-[
-"اربط حسابك بقسمك",
-"Lie ton compte à ta classe"
-],
-[
-"مرة واحدة فقط. تجد رمز التفعيل في الورقة الصغيرة التي سلّمك إياها أستاذك.",
-"Une seule fois. Le code d’activation est sur le petit papier que ton professeur t’a donné."
-],
-[
-"رمز مسار",
-"Code Massar"
-],
-[
-"تاريخ الازدياد",
-"Date de naissance"
-],
-[
-"اليوم",
-"Jour"
-],
-[
-"الشهر",
-"Mois"
-],
-[
-"السنة",
-"Année"
-],
-[
-"رمز التفعيل",
-"Code d’activation"
-],
-[
-"خانات)",
-"caractères)"
-],
-[
-"ربط حسابي بقسمي",
-"Lier mon compte à ma classe"
-],
-[
-"بعد الربط يصير الرمز خاصًا بحسابك وحده. أضعتَه؟ اطلب من أستاذك رمزًا جديدًا. بعد 5 محاولات خاطئة انتظر 15 دقيقة.",
-"Après la liaison, le code n’appartient qu’à ton compte. Tu l’as perdu ? Demande un nouveau code à ton professeur. Après 5 essais faux, attends 15 minutes."
-],
-[
-"اكتب رمز مسار كاملًا كما في ورقتك.",
-"Écris ton code Massar complet, comme sur ton papier."
-],
-[
-"اختر يوم الازدياد وشهره وسنته.",
-"Choisis le jour, le mois et l’année de naissance."
-],
-[
-"اكتب رمز التفعيل كاملًا (6 خانات).",
-"Écris le code d’activation complet (6 caractères)."
-],
-[
-"المعلومات لا تطابق. تحقق من رمز مسار وتاريخ الازدياد ورمز التفعيل كما في ورقتك.",
-"Les informations ne correspondent pas. Vérifie le code Massar, la date de naissance et le code d’activation sur ton papier."
-],
-[
-"محاولات كثيرة. انتظر 15 دقيقة ثم أعد المحاولة.",
-"Trop d’essais. Attends 15 minutes, puis réessaie."
-],
-[
-"هذا الرمز مربوط بحساب آخر. اطلب من أستاذك رمزًا جديدًا.",
-"Ce code est lié à un autre compte. Demande un nouveau code à ton professeur."
-],
-[
-"تعذّر الربط. أعد المحاولة.",
-"La liaison a échoué. Réessaie."
-],
-[
-"هذا حساب أستاذ. افتح حساب تلميذ ببريد آخر.",
-"Ce compte est celui d’un professeur. Crée un compte élève avec un autre e-mail."
-],
-[
-"غ",
-"Abs"
-],
-[
-"معدل القسم",
-"moyenne de la classe"
-],
-[
-"تطوّري",
-"Mes progrès"
-],
-[
-"منذ أول فرض",
-"depuis le premier contrôle"
-],
-[
-"نقطتي (على 20)",
-"Ma note (sur 20)"
-],
-[
-"معدل القسم",
-"Moyenne de la classe"
-],
-[
-"هل يصحّح أستاذك بـ iCorrected؟",
-"Ton professeur corrige avec iCorrected ?"
-],
-[
-"اربط حسابك بقسمك لترى فروضك المصحَّحة وتمارين من أخطائك. تحتاج رمز التفعيل الذي يعطيك إياه أستاذك.",
-"Lie ton compte à ta classe pour voir tes contrôles corrigés et des exercices tirés de tes erreurs. Il te faut le code d’activation donné par ton professeur."
-],
-[
-"ربط حسابي بقسمي",
-"Lier mon compte à ma classe"
-],
-[
-"،",
-","
-],
-[
-"تمرين اليوم",
-"Exercice du jour"
-],
-[
-"من أخطائك",
-"sur tes erreurs"
-],
-[
-"يوم واحد",
-"1 jour"
-],
-[
-"يومان متتاليان",
-"2 jours de suite"
-],
-[
-"يومًا متتاليًا",
-"jours de suite"
-],
-[
-"أيام متتالية",
-"jours de suite"
-],
-[
-"أنهيت تمارين اليوم. أحسنت!",
-"Exercices du jour terminés. Bravo !"
-],
-[
-"تمارين من درسك",
-"Exercices de ton cours"
-],
-[
-"أسئلة تتغيّر كل مرة",
-"questions qui changent à chaque fois"
-],
-[
-"مرحبًا",
-"Bonjour"
-],
-[
-"آخر فرض",
-"Dernier contrôle"
-],
-[
-"سؤال يحتاج مراجعة",
-"question à revoir"
-],
-[
-"سؤالان يحتاجان مراجعة",
-"questions à revoir"
-],
-[
-"سؤالًا يحتاج مراجعة",
-"questions à revoir"
-],
-[
-"أسئلة تحتاج مراجعة",
-"questions à revoir"
-],
-[
-"لم ينشر أستاذك أي فرض بعد. ستجد نتائجك هنا فور نشرها.",
-"Ton professeur n’a pas encore publié de contrôle. Tes résultats apparaîtront ici."
-],
-[
-"فروضي",
-"Mes contrôles"
-],
-[
-"النتائج والأخطاء كما نشرها أستاذك",
-"Résultats et erreurs publiés par ton professeur"
-],
-[
-"لم ينشر أستاذك أي فرض بعد.",
-"Ton professeur n’a pas encore publié de contrôle."
-],
-[
-"راجع هذا الدرس",
-"Revoir ce cours"
-],
-[
-"تدرّب على مثله",
-"S’entraîner"
-],
-[
-"رجوع إلى فروضي",
-"Retour à mes contrôles"
-],
-[
-"لم نجد هذا الفرض.",
-"Contrôle introuvable."
-],
-[
-"ما كتبتَ (كما قُرئ من ورقتك)",
-"Ce que tu as écrit (lu sur ta copie)"
-],
-[
-"ما كتبتَ",
-"Ce que tu as écrit"
-],
-[
-"لم تُجب عن هذا السؤال.",
-"Tu n’as pas répondu à cette question."
-],
-[
-"لا تفاصيل أسئلة لهذا الفرض.",
-"Pas de détail des questions pour ce contrôle."
-],
-[
-"لم تخطئ في أي سؤال. أحسنت!",
-"Aucune erreur. Bravo !"
-],
-[
-"رجوع إلى فروضي",
-"Retour à mes contrôles"
-],
-[
-"غ",
-"Abs"
-],
-[
-"على",
-"sur"
-],
-[
-"معدل القسم",
-"moyenne de la classe"
-],
-[
-"أعلى نقطة",
-"meilleure note"
-],
-[
-"صحيحة",
-"juste${c(\"ok\") > 1 ? \"s\" : \"\"}"
-],
-[
-"جزئية",
-"partielle${c(\"part\") > 1 ? \"s\" : \"\"}"
-],
-[
-"خاطئة",
-"fausse${c(\"bad\") + c(\"blank\") > 1 ? \"s\" : \"\"}"
-],
-[
-"سجّلك أستاذك غائبًا في هذا الفرض.",
-"Ton professeur t’a noté absent(e) à ce contrôle."
-],
-[
-"كل الأسئلة",
-"Toutes les questions"
-],
-[
-"ما أخطأت فيه (",
-"Mes erreurs ("
-],
-[
-"هذه قراءة آلية لورقتك. إن رأيت خطأً في القراءة أو في النقطة فكلّم أستاذك: هو صاحب الكلمة الأخيرة.",
-"Ta copie a été lue automatiquement. Si tu vois une erreur de lecture ou de note, parles-en à ton professeur : c’est lui qui décide."
-],
-[
-"تمارين اليوم",
-"Exercices du jour"
-],
-[
-"تمارينك تُحضَّر من أخطائك… عد بعد قليل.",
-"Tes exercices se préparent à partir de tes erreurs… Reviens dans un moment."
-],
-[
-"لا تمارين الآن: لم تخطئ في أسئلة الفروض المنشورة، أو لم يُنشر فرض بعد.",
-"Pas d’exercice pour l’instant : aucune erreur dans les contrôles publiés, ou aucun contrôle publié."
-],
-[
-"من خطئك في:",
-"Ton erreur dans :"
-],
-[
-"اختر الجواب الصحيح",
-"Choisis la bonne réponse"
-],
-[
-"اختر جوابًا",
-"Choisis une réponse"
-],
-[
-"تمارين اليوم تتغيّر أعدادها كل صباح، فلا تُحفظ أجوبتها.",
-"Les nombres changent chaque matin : inutile d’apprendre les réponses par cœur."
-],
-[
-"أحسنت! ✓",
-"Bravo ! ✓"
-],
-[
-"ليس بعد.",
-"Pas encore."
-],
-[
-"جرّب مرة أخرى.",
-"Essaie encore une fois."
-],
-[
-"التمرين التالي",
-"Exercice suivant"
-],
-[
-"إنهاء",
-"Terminer"
-],
-[
-"،",
-","
-],
-[
-"حسابي",
-"Mon compte"
-],
-[
-"البريد",
-"E-mail"
-],
-[
-"مرتبط بقسمك",
-"Lié à ta classe"
-],
-[
-"تصلك نتائجك فور نشرها.",
-"Tes résultats arrivent dès leur publication."
-],
-[
-"غير مرتبط بقسم",
-"Pas lié à une classe"
-],
-[
-"الدروس مفتوحة لك. لرؤية فروضك اربط حسابك بقسمك.",
-"Les cours sont ouverts. Pour voir tes contrôles, lie ton compte à ta classe."
-],
-[
-"مستواك:",
-"Ton niveau :"
-],
-[
-"يُحدَّد من رمز قسمك.",
-"Il vient du code de ta classe."
-],
-[
-"مستواك في الإعدادي",
-"Ton niveau au collège"
-],
-[
-"المستوى",
-"Niveau"
-],
-[
-"الأولى",
-"1re"
-],
-[
-"الثانية",
-"2e"
-],
-[
-"الثالثة",
-"3e"
-],
-[
-"ربط قسم أو أستاذ آخر",
-"Lier une autre classe ou un autre professeur"
-],
-[
-"ربط حسابي بقسمي",
-"Lier mon compte à ma classe"
-],
-[
-"تسجيل الخروج",
-"Se déconnecter"
-],
-[
-"أستاذ آخر يصحّح بـ iCorrected؟ اطلب منه رمز تفعيله، ثم «ربط قسم أو أستاذ آخر».",
-"Un autre professeur corrige avec iCorrected ? Demande-lui son code d’activation, puis « Lier une autre classe ou un autre professeur »."
-],
-[
-"تذكير تمرين اليوم",
-"Rappel de l’exercice du jour"
-],
-[
-"إشعار واحد في اليوم، لا يصلك إن أنهيت تمارينك.",
-"Une seule notification par jour, aucune si tu as fini tes exercices."
-],
-[
-"الساعة",
-"Heure"
-],
-[
-"الإشعارات متوقفة لهذا التطبيق في إعدادات الهاتف. اضغط على المفتاح مرة أخرى لفتح الإعدادات وتفعيلها.",
-"Les notifications de cette application sont bloquées dans les réglages du téléphone. Appuie encore sur l’interrupteur pour ouvrir les réglages et les activer."
-],
-[
-"فضاء التلميذ يُفتح قريبًا.",
-"L’espace élève ouvre bientôt."
-],
-[
-"فضاء التلميذ متوقف مؤقتًا. أعد المحاولة لاحقًا.",
-"L’espace élève est en pause. Réessaie plus tard."
-]
-]
-},
-"all": {
-"cours.js": [
-[
-"style=\"text-align:right\"",
-""
-],
-[
-";text-align:right\"",
-"\""
-],
-[
-"')}: ",
-"')} : "
-]
-],
-"app.js": [
-[
-"(W - X(i))",
-"X(i)"
-],
-[
-"ar-MA-u-nu-latn",
-"fr-FR"
-]
-],
-"powers.js": [
-[
-"موجبة'}: ",
-"موجبة'} : "
-]
-]
-}
+ "code": {
+  "cours.js": [
+   [
+    "go:'<path d=\"M15 5l-7 7 7 7\"/>'",
+    "go:'<path d=\"M9 5l7 7-7 7\"/>'"
+   ],
+   [
+    "bk:'<path d=\"M9 5l7 7-7 7\"/>'",
+    "bk:'<path d=\"M15 5l-7 7 7 7\"/>'"
+   ],
+   [
+    "<small>${x[3]}</small>",
+    ""
+   ],
+   [
+    "<div class=\"ar\">${x[3]}</div>",
+    ""
+   ],
+   [
+    "out?pn+far",
+    "out?'Le '+pn.slice(3)+far"
+   ],
+   [
+    "md==2?`${pn}",
+    "md==2?`Le ${pn.slice(3)}"
+   ],
+   [
+    "['symetrie-1',11.8]",
+    "['symetrie-fr-1',12.7]"
+   ],
+   [
+    "['puissances-2',7.3]",
+    "['puissances-fr-1',9.2]"
+   ],
+   [
+    "['droites-2',6.4]",
+    "['droites-fr-1',7.1]"
+   ],
+   [
+    "['paralleles-2',4.6]",
+    "['paralleles-fr-1',4.6]"
+   ]
+  ],
+  "powers.js": [
+   [
+    "<div class=\"ar\">${x[3]}</div>",
+    ""
+   ]
+  ],
+  "app.js": [
+   [
+    "[\"1AC\", \"الأولى\"], [\"2AC\", \"الثانية\"], [\"3AC\", \"الثالثة\"]",
+    "[\"1AC\", \"الأولى\"], [\"2AC\", \"الثانية\"], [\"3AC\", \"الثالثة\"]"
+   ]
+  ],
+  "cours-data.js": [
+   [
+    "window.CH4=[[2.8, \"المرآة والماء\"], [44.4, \"طي الورقة\"], [94.7, \"كيف نرسم الصورة\"], [143.2, \"القطعة والمستقيم والدائرة\"], [176.4, \"محاكاة: القياسات\"], [215.1, \"محاور تماثل الأشكال\"], [257.0, \"تمرين\"], [313.3, \"الخلاصة\"]];",
+    "window.CH4=[[2.8, \"المرآة والماء\"], [46.5, \"طي الورقة\"], [94.2, \"كيف نرسم الصورة\"], [142.0, \"القطعة والمستقيم والدائرة\"], [176.5, \"محاكاة: القياسات\"], [224.7, \"محاور تماثل الأشكال\"], [272.2, \"تمرين\"], [333.7, \"الخلاصة\"]];"
+   ],
+   [
+    "window.CH3=[[2.8, \"التعريف\"], [47.6, \"الخاصيات 1 و2 و3\"], [77.4, \"الخاصيتان 4 و5\"], [101.2, \"الخاصية 6 (جديدة)\"], [138.4, \"قوى العدد 10\"], [171.5, \"الكتابة العلمية\"], [218.3, \"تمرين\"], [251.9, \"الخلاصة\"]];",
+    "window.CH3=[[2.8, \"التعريف\"], [54.1, \"الخاصيات 1 و2 و3\"], [87.1, \"الخاصيتان 4 و5\"], [116.4, \"الخاصية 6 (جديدة)\"], [176.9, \"قوى العدد 10\"], [213.9, \"الكتابة العلمية\"], [281, \"تمرين\"], [323.6, \"الخلاصة\"]];"
+   ],
+   [
+    "window.CH5=[[2.8, \"البداية\"], [23.7, \"الواسطات\"], [59.8, \"الارتفاعات\"], [91.0, \"المنصفات\"], [119.3, \"المتوسطات\"], [152.3, \"تمرين\"], [186.4, \"الخلاصة\"]];",
+    "window.CH5=[[2.8, \"البداية\"], [27.3, \"الواسطات\"], [64.2, \"الارتفاعات\"], [100, \"المنصفات\"], [130.4, \"المتوسطات\"], [165.8, \"تمرين\"], [208.7, \"الخلاصة\"]];"
+   ],
+   [
+    "window.CH6=[[2.8, \"البداية\"], [22.7, \"المنتصفان\"], [57.3, \"الطول\"], [73.2, \"العكسية\"], [95.3, \"التناسب\"], [119.5, \"تمرين\"], [147.6, \"الخلاصة\"]];",
+    "window.CH6=[[2.8, \"البداية\"], [19.4, \"المنتصفان\"], [53.1, \"الطول\"], [68.3, \"العكسية\"], [89.3, \"التناسب\"], [111.9, \"تمرين\"], [139.2, \"الخلاصة\"]];"
+   ]
+  ]
+ },
+ "text": {
+  "cours-data.js": [
+   [
+    "العمليات على الأعداد الصحيحة والأعداد العشرية الموجبة",
+    ""
+   ],
+   [
+    "الأعداد الكسرية",
+    ""
+   ],
+   [
+    "الأعداد العشرية النسبية",
+    ""
+   ],
+   [
+    "المفاهيم الأساسية في الهندسة",
+    ""
+   ],
+   [
+    "المثلث",
+    ""
+   ],
+   [
+    "النشر والتعميل",
+    ""
+   ],
+   [
+    "المعادلات",
+    ""
+   ],
+   [
+    "التماثل المركزي ومتوازي الأضلاع، الرباعيات الخاصة، متوازيان وقاطع",
+    ""
+   ],
+   [
+    "الدائرة",
+    ""
+   ],
+   [
+    "الموشور القائم والأسطوانة القائمة",
+    ""
+   ],
+   [
+    "المستقيم المدرج والمعلم في المستوى",
+    ""
+   ],
+   [
+    "التناسبية",
+    ""
+   ],
+   [
+    "الإحصاء",
+    ""
+   ],
+   [
+    "الأعداد العشرية النسبية وتقديم الأعداد الجذرية",
+    ""
+   ],
+   [
+    "العمليات على الأعداد الجذرية",
+    ""
+   ],
+   [
+    "القوى",
+    ""
+   ],
+   [
+    "التماثل المحوري",
+    ""
+   ],
+   [
+    "المستقيمات الهامة في المثلث",
+    ""
+   ],
+   [
+    "المستقيم المار من منتصفي ضلعين في مثلث؛ مستقيم يوازي ضلع مثلث ويقطع الضلعين الآخرين",
+    ""
+   ],
+   [
+    "الحساب الحرفي",
+    ""
+   ],
+   [
+    "المعادلات",
+    ""
+   ],
+   [
+    "الترتيب والعمليات",
+    ""
+   ],
+   [
+    "المثلث القائم الزاوية والدائرة",
+    ""
+   ],
+   [
+    "المتجهات والإزاحة",
+    ""
+   ],
+   [
+    "الهرم والمخروط الدوراني",
+    ""
+   ],
+   [
+    "التناسبية",
+    ""
+   ],
+   [
+    "الإحصاء",
+    ""
+   ],
+   [
+    "الجذور المربعة",
+    ""
+   ],
+   [
+    "الحساب العددي: المتطابقات الهامة؛ القوى",
+    ""
+   ],
+   [
+    "الترتيب والعمليات",
+    ""
+   ],
+   [
+    "مبرهنة طاليس",
+    ""
+   ],
+   [
+    "المثلث القائم الزاوية والحساب المثلثي",
+    ""
+   ],
+   [
+    "المثلثات المتقايسة؛ المثلثات المتشابهة",
+    ""
+   ],
+   [
+    "المعادلات والمتراجحات",
+    ""
+   ],
+   [
+    "نظمة معادلتين",
+    ""
+   ],
+   [
+    "الإزاحة؛ ضرب متجهة في عدد حقيقي",
+    ""
+   ],
+   [
+    "الهندسة التحليلية",
+    ""
+   ],
+   [
+    "حساب الحجوم",
+    ""
+   ],
+   [
+    "الدوال الخطية؛ الدوال التآلفية",
+    ""
+   ],
+   [
+    "الإحصاء",
+    ""
+   ],
+   [
+    "التعريف",
+    "Définition"
+   ],
+   [
+    "الخاصيات 1 و2 و3",
+    "Propriétés 1, 2 et 3"
+   ],
+   [
+    "الخاصيتان 4 و5",
+    "Propriétés 4 et 5"
+   ],
+   [
+    "الخاصية 6 (جديدة)",
+    "Propriété 6 (nouvelle)"
+   ],
+   [
+    "قوى العدد 10",
+    "Puissances de 10"
+   ],
+   [
+    "الكتابة العلمية",
+    "Écriture scientifique"
+   ],
+   [
+    "تمرين",
+    "Exercice"
+   ],
+   [
+    "الخلاصة",
+    "Résumé"
+   ],
+   [
+    "المرآة والماء",
+    "Le miroir et l’eau"
+   ],
+   [
+    "طي الورقة",
+    "Plier la feuille"
+   ],
+   [
+    "كيف نرسم الصورة",
+    "Construire le symétrique"
+   ],
+   [
+    "القطعة والمستقيم والدائرة",
+    "Segment, droite et cercle"
+   ],
+   [
+    "محاكاة: القياسات",
+    "Simulation : les mesures"
+   ],
+   [
+    "محاور تماثل الأشكال",
+    "Axes de symétrie des figures"
+   ],
+   [
+    "تمرين",
+    "Exercice"
+   ],
+   [
+    "الخلاصة",
+    "Résumé"
+   ],
+   [
+    "البداية",
+    "Introduction"
+   ],
+   [
+    "الواسطات",
+    "Médiatrices"
+   ],
+   [
+    "الارتفاعات",
+    "Hauteurs"
+   ],
+   [
+    "المنصفات",
+    "Bissectrices"
+   ],
+   [
+    "المتوسطات",
+    "Médianes"
+   ],
+   [
+    "تمرين",
+    "Exercice"
+   ],
+   [
+    "الخلاصة",
+    "Résumé"
+   ],
+   [
+    "البداية",
+    "Introduction"
+   ],
+   [
+    "المنتصفان",
+    "Les milieux"
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "العكسية",
+    "Réciproque"
+   ],
+   [
+    "التناسب",
+    "Proportionnalité"
+   ],
+   [
+    "تمرين",
+    "Exercice"
+   ],
+   [
+    "الخلاصة",
+    "Résumé"
+   ]
+  ],
+  "powers.js": [
+   [
+    "لا تُبسَّط بجمع الأسس. الجداء وحده يجمع الأسس، والأس السالب يعطي المقلوب.",
+    "ne se simplifie pas en ajoutant les exposants. Seul le produit ajoute les exposants, et un exposant négatif donne l’inverse."
+   ],
+   [
+    "الأساس نفسه، نجمع الأسس:",
+    "Même base : on ajoute les exposants :"
+   ],
+   [
+    "في القسمة نطرح الأسس:",
+    "Dans un quotient, on soustrait les exposants :"
+   ],
+   [
+    "قوة قوة، نضرب الأسس:",
+    "Puissance d’une puissance : on multiplie les exposants :"
+   ],
+   [
+    "، إذن الأس الناقص هو",
+    ", donc l’exposant manquant est"
+   ],
+   [
+    "نجمع في البسط ثم نطرح:",
+    "On ajoute au numérateur, puis on soustrait :"
+   ],
+   [
+    "انتبه:",
+    "Attention :"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "الأس نفسه، نضرب الأساسين ونحتفظ بالأس:",
+    "Même exposant : on multiplie les bases et on garde l’exposant :"
+   ],
+   [
+    "الأس نفسه، نقسم الأساسين:",
+    "Même exposant : on divise les bases :"
+   ],
+   [
+    "الأس فردي، إذن النتيجة سالبة:",
+    "L’exposant est impair, donc le résultat est négatif :"
+   ],
+   [
+    "الأس زوجي، إذن النتيجة موجبة:",
+    "L’exposant est pair, donc le résultat est positif :"
+   ],
+   [
+    "بلا قوسين، القوة تخص العدد",
+    "Sans parenthèses, la puissance ne porte que sur le nombre"
+   ],
+   [
+    "وحده، ثم نضع الإشارة:",
+    "seul, puis on met le signe :"
+   ],
+   [
+    "كل عدد غير منعدم أسه صفر يساوي",
+    "Tout nombre non nul d’exposant zéro est égal à"
+   ],
+   [
+    "العدد",
+    "Le nombre"
+   ],
+   [
+    "مكرر",
+    "est écrit"
+   ],
+   [
+    "مرات في الجداء، إذن",
+    "fois dans le produit, donc"
+   ],
+   [
+    "الأس",
+    "L’exposant"
+   ],
+   [
+    "فردي، إذن النتيجة سالبة",
+    "est impair, donc le résultat est négatif"
+   ],
+   [
+    "زوجي، إذن النتيجة موجبة",
+    "est pair, donc le résultat est positif"
+   ],
+   [
+    "نرفع البسط والمقام معًا:",
+    "On élève le numérateur et le dénominateur :"
+   ],
+   [
+    "الأس السالب يعطي المقلوب.",
+    "L’exposant négatif donne l’inverse."
+   ],
+   [
+    "الخاصية السادسة في الاتجاه المعاكس:",
+    "La propriété 6 dans l’autre sens :"
+   ],
+   [
+    "نقلب الكسر فيصير الأس موجبًا:",
+    "On inverse la fraction et l’exposant devient positif :"
+   ],
+   [
+    "نجمع الأسس مع إشاراتها:",
+    "On ajoute les exposants avec leurs signes :"
+   ],
+   [
+    "نطرح الأس السالب:",
+    "On soustrait l’exposant négatif :"
+   ],
+   [
+    "نضرب الأسس:",
+    "On multiplie les exposants :"
+   ],
+   [
+    "مقلوب المقلوب يعيدنا إلى العدد نفسه:",
+    "L’inverse de l’inverse redonne le nombre :"
+   ],
+   [
+    "الرقم 1 متبوعًا بـ",
+    "Le chiffre 1 suivi de"
+   ],
+   [
+    "أصفار.",
+    "zéros."
+   ],
+   [
+    "أرقام بعد الفاصلة:",
+    "chiffres après la virgule :"
+   ],
+   [
+    "نعد الأرقام بعد الفاصلة:",
+    "On compte les chiffres après la virgule :"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "الأس موجب: الفاصلة تتحرك",
+    "Exposant positif : la virgule se déplace de"
+   ],
+   [
+    "مراتب إلى اليمين.",
+    "rangs vers la droite."
+   ],
+   [
+    "الأس سالب: الفاصلة تتحرك",
+    "Exposant négatif : la virgule se déplace de"
+   ],
+   [
+    "مراتب إلى اليسار.",
+    "rangs vers la gauche."
+   ],
+   [
+    "نضرب الأسس:",
+    "On multiplie les exposants :"
+   ],
+   [
+    "الفاصلة تتحرك",
+    "La virgule se déplace de"
+   ],
+   [
+    "مراتب إلى اليسار، والعدد كبير فالأس موجب:",
+    "rangs vers la gauche, et le nombre est grand, donc l’exposant est positif :"
+   ],
+   [
+    "الفاصلة تتحرك",
+    "La virgule se déplace de"
+   ],
+   [
+    "مراتب إلى اليمين، والعدد أصغر من 1 فالأس سالب:",
+    "rangs vers la droite, et le nombre est plus petit que 1, donc l’exposant est négatif :"
+   ],
+   [
+    "العدد الذي قبل القوة يجب أن يحقق",
+    "Le nombre placé devant la puissance doit vérifier"
+   ],
+   [
+    "العدد 1 مقبول، والعدد 10 غير مقبول.",
+    "1 est accepté, 10 ne l’est pas."
+   ],
+   [
+    "، إذن الأس يزيد بواحد:",
+    ", donc l’exposant augmente de 1 :"
+   ],
+   [
+    "، إذن الأس ينقص بواحد:",
+    ", donc l’exposant diminue de 1 :"
+   ],
+   [
+    "و",
+    "et"
+   ],
+   [
+    "، ثم",
+    ", puis"
+   ],
+   [
+    "إذن",
+    "Donc"
+   ],
+   [
+    "الفاصلة تتحرك",
+    "La virgule se déplace de"
+   ],
+   [
+    "مراتب",
+    "rangs"
+   ],
+   [
+    "إلى اليمين",
+    "vers la droite"
+   ],
+   [
+    "إلى اليسار",
+    "vers la gauche"
+   ],
+   [
+    "و",
+    "et"
+   ],
+   [
+    "في الكتابة العلمية نقارن الأسس أولًا: أكبر أس هنا هو",
+    "En écriture scientifique, on compare d’abord les exposants. Le plus grand ici est"
+   ],
+   [
+    "العدد a مكرر n مرات في الجداء",
+    ""
+   ],
+   [
+    "نفس الأساس، جداء: نجمع الأسس",
+    ""
+   ],
+   [
+    "نفس الأساس، خارج: نطرح الأسس",
+    ""
+   ],
+   [
+    "قوة قوة: نضرب الأسس",
+    ""
+   ],
+   [
+    "نفس الأس، جداء: نضرب الأساسين",
+    ""
+   ],
+   [
+    "نفس الأس، خارج: نقسم الأساسين",
+    ""
+   ],
+   [
+    "الأس السالب يعطي المقلوب",
+    ""
+   ],
+   [
+    "أس موجب: الفاصلة إلى اليمين. أس سالب: إلى اليسار",
+    ""
+   ],
+   [
+    "عدد كبير: أس موجب. عدد أصغر من 1: أس سالب",
+    ""
+   ],
+   [
+    "غيّر الأس",
+    "Change l’exposant"
+   ],
+   [
+    "الخاصيات",
+    "Propriétés"
+   ],
+   [
+    "الكتابة العلمية",
+    "Écriture scientifique"
+   ],
+   [
+    "الأس n",
+    "L’exposant n"
+   ],
+   [
+    "الأساس",
+    "La base"
+   ],
+   [
+    "العدد",
+    "Le nombre"
+   ],
+   [
+    "مكرر",
+    "est écrit"
+   ],
+   [
+    "مرة",
+    "fois"
+   ],
+   [
+    "مرتين",
+    "fois"
+   ],
+   [
+    "مرات",
+    "fois"
+   ],
+   [
+    "في الجداء. انقص الأس بواحد وراقب: نقسم على",
+    "dans le produit. Diminue l’exposant de 1 et observe : on divise par"
+   ],
+   [
+    "كل عدد غير منعدم أسه صفر يساوي",
+    "Tout nombre non nul d’exposant zéro est égal à"
+   ],
+   [
+    "واصل إلى الأسس السالبة.",
+    "Continue vers les exposants négatifs."
+   ],
+   [
+    "الخاصية السادسة:",
+    "Propriété 6 :"
+   ],
+   [
+    "، أي مقلوب",
+    ", c’est l’inverse de"
+   ],
+   [
+    "والنتيجة موجبة.",
+    "Le résultat est positif."
+   ],
+   [
+    "الإشارة سالبة لأن الأس فردي.",
+    "Le signe est négatif car l’exposant est impair."
+   ],
+   [
+    "الإشارة موجبة: الأس زوجي.",
+    "Le signe est positif : l’exposant est pair."
+   ],
+   [
+    "الخاصية",
+    "Propriété"
+   ],
+   [
+    "الخاصية",
+    "Propriété"
+   ],
+   [
+    "انقص n",
+    "Diminuer n"
+   ],
+   [
+    "زد n",
+    "Augmenter n"
+   ],
+   [
+    "انقص m",
+    "Diminuer m"
+   ],
+   [
+    "زد m",
+    "Augmenter m"
+   ],
+   [
+    "عوامل ثم",
+    "facteurs, puis"
+   ],
+   [
+    "، والمجموع",
+    ", en tout"
+   ],
+   [
+    "نجمع الأسس.",
+    "On ajoute les exposants."
+   ],
+   [
+    "نختزل",
+    "On simplifie"
+   ],
+   [
+    "في البسط و",
+    "au numérateur et "
+   ],
+   [
+    "في المقام، يبقى",
+    "au dénominateur, il reste"
+   ],
+   [
+    "في البسط.",
+    "au numérateur."
+   ],
+   [
+    "كل العوامل تُختزل، والنتيجة",
+    "Tous les facteurs se simplifient, et le résultat est"
+   ],
+   [
+    "يبقى",
+    "Il reste"
+   ],
+   [
+    "في المقام:",
+    "au dénominateur :"
+   ],
+   [
+    "من هنا جاءت الخاصية السادسة!",
+    "C’est de là que vient la propriété 6 !"
+   ],
+   [
+    "مجموعات في كل واحدة",
+    "groupes, et dans chacun"
+   ],
+   [
+    "عوامل:",
+    "facteurs :"
+   ],
+   [
+    "نضرب الأسس.",
+    "On multiplie les exposants."
+   ],
+   [
+    "كل",
+    "Chaque"
+   ],
+   [
+    "مع",
+    "avec un"
+   ],
+   [
+    "يعطيان",
+    "donne"
+   ],
+   [
+    "، ولدينا",
+    ", et il y a"
+   ],
+   [
+    "أزواج. نضرب الأساسين ونحتفظ بالأس.",
+    "paire${n>1?'s':''}. On multiplie les bases et on garde l’exposant."
+   ],
+   [
+    "كل كسر",
+    "Chaque fraction"
+   ],
+   [
+    "يساوي",
+    "est égale à"
+   ],
+   [
+    "، ولدينا",
+    ", et il y a"
+   ],
+   [
+    "كسور. نقسم الأساسين ونحتفظ بالأس.",
+    "fraction${n>1?'s':''}. On divise les bases et on garde l’exposant."
+   ],
+   [
+    "الأس السالب يعطي المقلوب، والنتيجة موجبة:",
+    "L’exposant négatif donne l’inverse, et le résultat est positif :"
+   ],
+   [
+    "وليس",
+    "et non"
+   ],
+   [
+    "الفاصلة",
+    "La virgule"
+   ],
+   [
+    "عدد جديد",
+    "Nouveau nombre"
+   ],
+   [
+    "حرّكتَ الفاصلة",
+    "Tu as déplacé la virgule de"
+   ],
+   [
+    "مرتبة",
+    "rang"
+   ],
+   [
+    "مرتبتين",
+    "rangs"
+   ],
+   [
+    "مراتب",
+    "rangs"
+   ],
+   [
+    "إلى",
+    "vers la"
+   ],
+   [
+    "اليسار، فالأس موجب",
+    "gauche, donc l’exposant est positif"
+   ],
+   [
+    "اليمين، فالأس سالب",
+    "droite, donc l’exposant est négatif"
+   ],
+   [
+    "اسحب الفاصلة الحمراء.",
+    "Fais glisser la virgule rouge."
+   ],
+   [
+    "هذه هي الكتابة العلمية:",
+    "Voici l’écriture scientifique :"
+   ],
+   [
+    "العدد",
+    "Le nombre"
+   ],
+   [
+    "ليس أصغر من",
+    "n’est pas plus petit que"
+   ],
+   [
+    "واصل إلى اليسار.",
+    "Continue vers la gauche."
+   ],
+   [
+    "العدد",
+    "Le nombre"
+   ],
+   [
+    "أصغر من",
+    "est plus petit que"
+   ],
+   [
+    "واصل إلى اليمين.",
+    "Continue vers la droite."
+   ]
+  ],
+  "cours.js": [
+   [
+    "الأولى",
+    "1re"
+   ],
+   [
+    "الثانية",
+    "2e"
+   ],
+   [
+    "الثالثة",
+    "3e"
+   ],
+   [
+    "القوى",
+    ""
+   ],
+   [
+    "التماثل المحوري",
+    ""
+   ],
+   [
+    "المستقيمات الهامة في المثلث",
+    ""
+   ],
+   [
+    "المثلثات والمستقيمات المتوازية",
+    ""
+   ],
+   [
+    "أنجزت",
+    "Étapes faites :"
+   ],
+   [
+    "من 4 مراحل",
+    "sur 4"
+   ],
+   [
+    "إعدادي",
+    "année"
+   ],
+   [
+    "في أي سنة إعدادية تدرس؟",
+    "En quelle année de collège es‑tu ?"
+   ],
+   [
+    "نعرض لك دروس مستواك.",
+    "On t’affiche les cours de ton niveau."
+   ],
+   [
+    "المستوى",
+    "Niveau"
+   ],
+   [
+    "دروس",
+    "Cours de"
+   ],
+   [
+    "تُفتح قريبًا. اطّلع على اللائحة.",
+    "Ils ouvrent bientôt. Regarde la liste."
+   ],
+   [
+    "واصل درسك",
+    "Continue ton cours"
+   ],
+   [
+    "ابدأ هذا الدرس",
+    "Commence ce cours"
+   ],
+   [
+    "راجع الدرس",
+    "Revoir le cours"
+   ],
+   [
+    "أكمل الدرس",
+    "Continuer le cours"
+   ],
+   [
+    "ابدأ الدرس",
+    "Commencer le cours"
+   ],
+   [
+    "الدورة",
+    "Semestre"
+   ],
+   [
+    "الأولى",
+    "1"
+   ],
+   [
+    "الثانية",
+    "2"
+   ],
+   [
+    "قريبًا",
+    "Bientôt"
+   ],
+   [
+    "دروسي في الرياضيات",
+    "Mes cours de maths"
+   ],
+   [
+    "اختر مستواك",
+    "Choisis ton niveau"
+   ],
+   [
+    "مستواك من قسمك:",
+    "Ton niveau, d’après ta classe :"
+   ],
+   [
+    "مستواك:",
+    "Ton niveau :"
+   ],
+   [
+    "تتصفح دروس مستوى آخر",
+    "Tu regardes les cours d’un autre niveau"
+   ],
+   [
+    "المستوى",
+    "Niveau"
+   ],
+   [
+    "الدورة",
+    "Semestre"
+   ],
+   [
+    "الدورة",
+    "Semestre"
+   ],
+   [
+    "الأولى",
+    "1"
+   ],
+   [
+    "الثانية",
+    "2"
+   ],
+   [
+    "درسك الآن",
+    "Ton cours du moment"
+   ],
+   [
+    "تُفتح الدروس واحدًا بعد الآخر بعد مراجعة الأستاذ.",
+    "Les cours ouvrent un par un, après la relecture du professeur."
+   ],
+   [
+    "منتصفان، إذن توازٍ",
+    ""
+   ],
+   [
+    "منتصفان، إذن النصف",
+    ""
+   ],
+   [
+    "منتصف وتوازٍ، إذن منتصف",
+    ""
+   ],
+   [
+    "توازٍ فقط، إذن تناسب",
+    ""
+   ],
+   [
+    "الفيديو",
+    "Vidéo"
+   ],
+   [
+    "شاهد الشرح في 3 دقائق",
+    "Regarde le cours en 3 minutes"
+   ],
+   [
+    "الملخص",
+    "Résumé"
+   ],
+   [
+    "أربع خاصيات تحفظها",
+    "Quatre propriétés à retenir"
+   ],
+   [
+    "جرّب",
+    "Essaie"
+   ],
+   [
+    "حرّك المثلث بنفسك",
+    "Déplace le triangle toi-même"
+   ],
+   [
+    "تمارين",
+    "Exercices"
+   ],
+   [
+    "أسئلة بأعداد جديدة",
+    "questions, nouveaux nombres"
+   ],
+   [
+    "الواسطات",
+    "Médiatrices"
+   ],
+   [
+    "الارتفاعات",
+    "Hauteurs"
+   ],
+   [
+    "المنصفات",
+    "Bissectrices"
+   ],
+   [
+    "المتوسطات",
+    "Médianes"
+   ],
+   [
+    "الواسطات: مركز الدائرة المحيطة",
+    ""
+   ],
+   [
+    "الارتفاعات: مركز التعامد",
+    ""
+   ],
+   [
+    "المنصفات: مركز الدائرة المحاطة",
+    ""
+   ],
+   [
+    "المتوسطات: مركز الثقل",
+    ""
+   ],
+   [
+    "القوى والكتابة العلمية",
+    "Puissances et écriture scientifique"
+   ],
+   [
+    "ست خاصيات وتعريفان",
+    "Six propriétés, deux définitions"
+   ],
+   [
+    "غيّر الأس وحرّك الفاصلة",
+    "Change l’exposant, déplace la virgule"
+   ],
+   [
+    "المرآة والطي ومحاور التماثل",
+    "Le miroir, le pliage et les axes"
+   ],
+   [
+    "ستة عناصر تحفظها",
+    "Six points à retenir"
+   ],
+   [
+    "حرّك المثلث ودوّر المحور",
+    "Déplace le triangle, tourne l’axe"
+   ],
+   [
+    "أربع عائلات من المستقيمات",
+    "Quatre familles de droites"
+   ],
+   [
+    "شاهد الشرح في 3 دقائق",
+    "Regarde le cours en 3 minutes"
+   ],
+   [
+    "أربعة تعاريف وأربع نقط",
+    "Quatre définitions, quatre points"
+   ],
+   [
+    "أربع خاصيات تحفظها",
+    "Quatre propriétés à retenir"
+   ],
+   [
+    "حرّك المثلث وراقب نقطة التلاقي",
+    "Déplace le triangle, observe le point"
+   ],
+   [
+    "حرّك المثلث بنفسك",
+    "Déplace le triangle toi-même"
+   ],
+   [
+    "شاهد الشرح ·",
+    "Regarder la vidéo ·"
+   ],
+   [
+    "ميغا",
+    "Mo"
+   ],
+   [
+    "مقاطع الفيديو",
+    "Passages de la vidéo"
+   ],
+   [
+    "الخاصية",
+    "Propriété"
+   ],
+   [
+    "و J منتصفان",
+    "et J milieux"
+   ],
+   [
+    "أينما تريد",
+    "où tu veux"
+   ],
+   [
+    "مثلث يمكن تحريك رؤوسه",
+    "Triangle dont on peut déplacer les sommets"
+   ],
+   [
+    "رجوع إلى الدروس",
+    "Retour aux cours"
+   ],
+   [
+    "الثانية إعدادي، الدورة الأولى",
+    "2e année · semestre 1"
+   ],
+   [
+    "مراحل الدرس",
+    "Étapes du cours"
+   ],
+   [
+    "رجوع إلى",
+    "Retour :"
+   ],
+   [
+    "التالي:",
+    "Suivant :"
+   ],
+   [
+    "حرّك النقطة",
+    "Déplacer le point"
+   ],
+   [
+    "خارج المثلث وبعيدة عن الشاشة. صغّر الزاوية المنفرجة لتراها.",
+    "est à l’extérieur du triangle, loin de l’écran. Réduis l’angle obtus pour le voir."
+   ],
+   [
+    "الزاوية",
+    "L’angle"
+   ],
+   [
+    "منفرجة:",
+    "est obtus :"
+   ],
+   [
+    "الزاوية",
+    "L’angle"
+   ],
+   [
+    "قائمة:",
+    "est droit :"
+   ],
+   [
+    "الزوايا الثلاث حادة:",
+    "Les trois angles sont aigus :"
+   ],
+   [
+    "النقطة",
+    "le point"
+   ],
+   [
+    "خارج المثلث",
+    "est à l’extérieur du triangle"
+   ],
+   [
+    "منتصف الوتر",
+    "est le milieu de l’hypoténuse"
+   ],
+   [
+    "داخل المثلث",
+    "est à l’intérieur du triangle"
+   ],
+   [
+    "الأطوال الثلاثة متساوية دائمًا.",
+    "Les trois longueurs sont toujours égales."
+   ],
+   [
+    "خارج المثلث.",
+    "est à l’extérieur du triangle."
+   ],
+   [
+    "هي الرأس",
+    "est le sommet"
+   ],
+   [
+    "نفسه.",
+    "lui-même."
+   ],
+   [
+    "داخل المثلث.",
+    "est à l’intérieur du triangle."
+   ],
+   [
+    "داخل المثلث دائمًا، وتبعد بالمسافة نفسها عن الأضلاع الثلاثة.",
+    "est toujours à l’intérieur du triangle, à la même distance des trois côtés."
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "ضعف الطول",
+    "est le double de la longueur"
+   ],
+   [
+    "، أي ثلثا الطول",
+    ", soit les deux tiers de la longueur"
+   ],
+   [
+    "حرّك النقطة",
+    "Déplacer le point"
+   ],
+   [
+    "حرّك M: النسب الثلاث تتغير معًا وتبقى متساوية.",
+    "Déplace M : les trois rapports changent ensemble et restent égaux."
+   ],
+   [
+    "حرّك أي رأس:",
+    "Déplace un sommet : la droite"
+   ],
+   [
+    "يبقى موازيًا لـ",
+    "reste parallèle à la droite"
+   ],
+   [
+    "، و",
+    ", et la longueur"
+   ],
+   [
+    "نصف",
+    "est la moitié de la longueur"
+   ],
+   [
+    "و J منتصفان، إذن",
+    "et J sont les milieux, donc"
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "ضعف الطول",
+    "est le double de la longueur"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "كل ضلع في المثلث",
+    "Chaque côté du triangle"
+   ],
+   [
+    "نصف ضلع في المثلث",
+    "est la moitié d’un côté du triangle"
+   ],
+   [
+    "، إذن المحيط نصف المحيط:",
+    ", donc le périmètre est aussi la moitié :"
+   ],
+   [
+    "،",
+    ","
+   ],
+   [
+    "،",
+    ","
+   ],
+   [
+    "، والمجموع",
+    ", et la somme est"
+   ],
+   [
+    "منتصف وتوازٍ، إذن النقطة",
+    "Un milieu et une parallèle, donc le point"
+   ],
+   [
+    "منتصف القطعة",
+    "est le milieu du segment"
+   ],
+   [
+    "، و",
+    ", et"
+   ],
+   [
+    "النقطة",
+    "Le point"
+   ],
+   [
+    "منتصف القطعة",
+    "est le milieu du segment"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "منتصف ضلع مع التوازي يعطي منتصف الضلع الآخر.",
+    "Le milieu d’un côté et une parallèle donnent le milieu de l’autre côté."
+   ],
+   [
+    "نحتاج منتصفًا وتوازيًا معًا.",
+    "Il faut à la fois un milieu et une parallèle."
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "نبدأ من الرأس نفسه: طول صغير على طول كبير في كل نسبة.",
+    "On part du même sommet : petite longueur sur grande longueur dans chaque rapport."
+   ],
+   [
+    "المعطيات أولًا (المنتصفان)، ثم الاستنتاج. الشكل وحده لا يكفي للبرهان.",
+    "Les données d’abord (les deux milieux), puis la conclusion. La figure seule ne prouve rien."
+   ],
+   [
+    "لنستنتج التوازي نحتاج المنتصفين معًا.",
+    "Pour conclure que les droites sont parallèles, il faut les deux milieux."
+   ],
+   [
+    "المعطيات منتصفان والمطلوب طول: خاصية نصف الضلع الثالث.",
+    "On connaît deux milieux et on cherche une longueur : c’est la propriété de la moitié du troisième côté."
+   ],
+   [
+    "نذكر المنتصف والتوازي، ثم نستنتج.",
+    "On cite le milieu et la parallèle, puis on conclut."
+   ],
+   [
+    "لا يوجد منتصف هنا، بل توازٍ فقط: نستعمل النسب المتساوية.",
+    "Ici, pas de milieu, seulement une parallèle : on utilise l’égalité des rapports."
+   ],
+   [
+    "المستقيم",
+    "La droite"
+   ],
+   [
+    "يوازي المستقيم",
+    "est parallèle à la droite"
+   ],
+   [
+    "، والطول",
+    ", et la longueur"
+   ],
+   [
+    "ضعف الطول",
+    "est le double de la longueur"
+   ],
+   [
+    "المستقيم",
+    "La droite"
+   ],
+   [
+    "يوازي المستقيم",
+    "est parallèle à la droite"
+   ],
+   [
+    "، والزاويتان متناظرتان إذن متقايستان:",
+    ", et les deux angles sont correspondants, donc égaux :"
+   ],
+   [
+    "المستقيم",
+    "La droite"
+   ],
+   [
+    "يوازي المستقيم",
+    "est parallèle à la droite"
+   ],
+   [
+    "، والطول",
+    ", et la longueur"
+   ],
+   [
+    "يساوي الطول",
+    "est égale à la longueur"
+   ],
+   [
+    "ضلعان متقابلان متوازيان ومتقايسان.",
+    "deux côtés opposés sont parallèles et de même longueur."
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "ضعف الطول",
+    "est le double de la longueur"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "عمودي + منتصف القطعة = واسط.",
+    "Perpendiculaire + milieu du segment = médiatrice."
+   ],
+   [
+    "رأس + عمودي = ارتفاع.",
+    "Sommet + perpendiculaire = hauteur."
+   ],
+   [
+    "زاوية مقسومة إلى زاويتين متقايستين = منصف.",
+    "Angle partagé en deux angles égaux = bissectrice."
+   ],
+   [
+    "رأس + منتصف = متوسط.",
+    "Sommet + milieu = médiane."
+   ],
+   [
+    "الارتفاع يمر من الرأس ويكون عموديًا على حامل الضلع المقابل.",
+    "La hauteur passe par le sommet et elle est perpendiculaire au support du côté opposé."
+   ],
+   [
+    "الواسط يمر من منتصف الضلع عموديًا عليه، وقد لا يمر من أي رأس.",
+    "La médiatrice passe par le milieu du côté et lui est perpendiculaire. Elle peut ne passer par aucun sommet."
+   ],
+   [
+    "النقطة O تبعد بالمسافة نفسها عن الرؤوس الثلاثة: مركز الدائرة المحيطة.",
+    "Le point O est à la même distance des trois sommets : centre du cercle circonscrit."
+   ],
+   [
+    "نقطة تلاقي الارتفاعات هي مركز التعامد.",
+    "Le point de concours des hauteurs est l’orthocentre."
+   ],
+   [
+    "النقطة I تبعد بالمسافة نفسها عن الأضلاع: مركز الدائرة المحاطة.",
+    "Le point I est à la même distance des trois côtés : centre du cercle inscrit."
+   ],
+   [
+    "نقطة تلاقي المتوسطات هي مركز الثقل.",
+    "Le point de concours des médianes est le centre de gravité."
+   ],
+   [
+    "مركز الدائرة المحاطة هو نقطة تلاقي المنصفات.",
+    "Le centre du cercle inscrit est le point de concours des bissectrices."
+   ],
+   [
+    "الدائرة التي تمر من الرؤوس هي المحيطة، ومركزها نقطة تلاقي الواسطات.",
+    "Le cercle qui passe par les sommets est le cercle circonscrit. Son centre est le point de concours des médiatrices."
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "ثلثا الطول",
+    "est égale aux deux tiers de la longueur"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "ثلث الطول",
+    "est le tiers de la longueur"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "نصف الطول",
+    "est la moitié de la longueur"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "الطول",
+    "La longueur"
+   ],
+   [
+    "ثلثا الطول",
+    "est égale aux deux tiers de la longueur"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "النقطة",
+    "Le point"
+   ],
+   [
+    "أقرب إلى المنتصف منها إلى الرأس: الطول",
+    "est plus près du milieu que du sommet : la longueur"
+   ],
+   [
+    "ثلثا الطول",
+    "est égale aux deux tiers de la longueur"
+   ],
+   [
+    "المنصف يقسم الزاوية إلى زاويتين متقايستين، إذن",
+    "La bissectrice partage l’angle en deux angles égaux, donc"
+   ],
+   [
+    "الزاوية",
+    "L’angle"
+   ],
+   [
+    "ضعف الزاوية",
+    "est le double de l’angle"
+   ],
+   [
+    "المثلث",
+    "Le triangle"
+   ],
+   [
+    "قائم الزاوية في النقطة",
+    "est rectangle au point"
+   ],
+   [
+    "، إذن",
+    ", donc"
+   ],
+   [
+    "في المثلث",
+    "Dans le triangle"
+   ],
+   [
+    "النقطة",
+    "Le point"
+   ],
+   [
+    "تبعد بالمسافة نفسها عن الرؤوس، إذن",
+    "est à la même distance des sommets, donc"
+   ],
+   [
+    "في مثلث قائم الزاوية، ارتفاعان هما الضلعان القائمان، ويلتقيان في رأس الزاوية القائمة.",
+    "Dans un triangle rectangle, deux hauteurs sont les côtés de l’angle droit : elles se coupent au sommet de cet angle."
+   ],
+   [
+    "في مثلث قائم الزاوية، مركز الدائرة المحيطة هو منتصف الوتر.",
+    "Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l’hypoténuse."
+   ],
+   [
+    "المركز منتصف الوتر",
+    "Le centre est le milieu de l’hypoténuse"
+   ],
+   [
+    "، إذن الشعاع",
+    ", donc le rayon est"
+   ],
+   [
+    "إذا كانت زاوية منفرجة، يلتقي حوامل الارتفاعات خارج المثلث.",
+    "Si un angle est obtus, les supports des hauteurs se coupent à l’extérieur du triangle."
+   ],
+   [
+    "في مثلث متساوي الساقين، المتوسط والارتفاع والمنصف من الرأس الرئيسي وواسط القاعدة كلها المستقيم نفسه.",
+    "Dans un triangle isocèle, la médiane, la hauteur et la bissectrice issues du sommet principal et la médiatrice de la base sont une même droite."
+   ],
+   [
+    "ممتاز، أتقنت الدرس!",
+    "Excellent, tu maîtrises le cours !"
+   ],
+   [
+    "جيد. أعد المحاولة لتصل إلى 5.",
+    "Bien. Recommence pour arriver à 5."
+   ],
+   [
+    "راجع الملخص ثم أعد المحاولة.",
+    "Revois le résumé, puis recommence."
+   ],
+   [
+    "تمارين جديدة",
+    "Nouveaux exercices"
+   ],
+   [
+    "رجوع إلى الدروس",
+    "Retour aux cours"
+   ],
+   [
+    "صحيح.",
+    "Juste."
+   ],
+   [
+    "ليس بعد.",
+    "Pas encore."
+   ],
+   [
+    "النتيجة",
+    "Résultat"
+   ],
+   [
+    "السؤال التالي",
+    "Question suivante"
+   ],
+   [
+    "يُحمَّل الفيديو…",
+    "Chargement de la vidéo…"
+   ],
+   [
+    "يُحمَّل الفيديو…",
+    "Chargement de la vidéo…"
+   ],
+   [
+    "تعذّر التحميل. تحقق من الإنترنت ثم اضغط من جديد.",
+    "Le chargement a échoué. Vérifie ta connexion, puis appuie de nouveau."
+   ]
+  ],
+  "app.js": [
+   [
+    "تعذّر تحميل الصفحة. أعد المحاولة بعد قليل.",
+    "Impossible de charger la page. Réessaie dans un moment."
+   ],
+   [
+    "تمرين واحد",
+    "un exercice"
+   ],
+   [
+    "تمرينان",
+    "deux exercices"
+   ],
+   [
+    "تمارين",
+    "exercices"
+   ],
+   [
+    "رجوع",
+    "Retour"
+   ],
+   [
+    "فضاء التلميذ متوقف مؤقتًا. أعد المحاولة لاحقًا.",
+    "L’espace élève est en pause. Réessaie plus tard."
+   ],
+   [
+    "انتهت جلستك. ادخل من جديد.",
+    "Ta session a expiré. Connecte-toi de nouveau."
+   ],
+   [
+    "تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.",
+    "Connexion impossible. Vérifie Internet, puis réessaie."
+   ],
+   [
+    "فضاء التلميذ",
+    "Espace élève"
+   ],
+   [
+    "دروس الرياضيات بالفيديو والتمارين، وفروضك المصحَّحة سؤالًا بسؤال.",
+    "Des cours de maths en vidéo, des exercices, et tes contrôles corrigés question par question."
+   ],
+   [
+    "دخول",
+    "Connexion"
+   ],
+   [
+    "حساب جديد",
+    "Nouveau compte"
+   ],
+   [
+    "اسمك الأول",
+    "Ton prénom"
+   ],
+   [
+    "البريد الإلكتروني",
+    "Adresse e-mail"
+   ],
+   [
+    "الرمز الذي وصلك في البريد (6 أرقام)",
+    "Le code reçu par e-mail (6 chiffres)"
+   ],
+   [
+    "كلمة سر جديدة",
+    "Nouveau mot de passe"
+   ],
+   [
+    "كلمة السر",
+    "Mot de passe"
+   ],
+   [
+    "قرأت",
+    "J’ai lu les"
+   ],
+   [
+    "الشروط",
+    "conditions"
+   ],
+   [
+    "و",
+    "et la "
+   ],
+   [
+    "سياسة الخصوصية",
+    "politique de confidentialité"
+   ],
+   [
+    "، وأخبرت وليّ أمري.",
+    ", et j’ai prévenu mes parents."
+   ],
+   [
+    "دخول",
+    "Se connecter"
+   ],
+   [
+    "فتح حسابي",
+    "Créer mon compte"
+   ],
+   [
+    "أرسل الرمز",
+    "Envoyer le code"
+   ],
+   [
+    "نسيت كلمة السر؟",
+    "Mot de passe oublié ?"
+   ],
+   [
+    "العودة إلى الدخول",
+    "Retour à la connexion"
+   ],
+   [
+    "نقطك ترى أنت وحدك. لا يُنشر اسمك ولا صورة ورقتك، بل ما قرأه الذكاء الاصطناعي من أجوبتك وملاحظة أستاذك.",
+    "Toi seul(e) vois tes notes. Ni ton nom ni l’image de ta copie ne sont publiés : seulement ce que l’IA a lu de tes réponses, et la remarque de ton professeur."
+   ],
+   [
+    "اكتب بريدك الإلكتروني كاملًا.",
+    "Écris ton adresse e-mail complète."
+   ],
+   [
+    "أكّد بريدك أولًا: افتح الرسالة التي وصلتك واضغط على الرابط.",
+    "Confirme d’abord ton e-mail : ouvre le message reçu et appuie sur le lien."
+   ],
+   [
+    "البريد أو كلمة السر غير صحيحة.",
+    "E-mail ou mot de passe incorrect."
+   ],
+   [
+    "اكتب اسمك الأول.",
+    "Écris ton prénom."
+   ],
+   [
+    "كلمة السر 8 أحرف على الأقل.",
+    "Le mot de passe doit avoir au moins 8 caractères."
+   ],
+   [
+    "وافق على الشروط أولًا.",
+    "Accepte d’abord les conditions."
+   ],
+   [
+    "لهذا البريد حساب من قبل. ادخل به، أو اختر «نسيت كلمة السر».",
+    "Cet e-mail a déjà un compte. Connecte-toi, ou choisis « Mot de passe oublié ? »."
+   ],
+   [
+    "تعذّر فتح الحساب. أعد المحاولة بعد قليل.",
+    "Impossible de créer le compte. Réessaie dans un moment."
+   ],
+   [
+    "أرسلنا رسالة تأكيد إلى بريدك. افتحها واضغط على الرابط، ثم عد وادخل.",
+    "Nous t’avons envoyé un e-mail de confirmation. Ouvre-le, appuie sur le lien, puis reviens te connecter."
+   ],
+   [
+    "حفظ كلمة السر",
+    "Enregistrer le mot de passe"
+   ],
+   [
+    "إن كان لهذا البريد حساب، يصله رمز من 6 أرقام. اكتبه هنا مع كلمة سر جديدة.",
+    "Si cet e-mail a un compte, il reçoit un code de 6 chiffres. Écris-le ici avec un nouveau mot de passe."
+   ],
+   [
+    "كلمة السر 8 أحرف على الأقل.",
+    "Le mot de passe doit avoir au moins 8 caractères."
+   ],
+   [
+    "الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزًا جديدًا.",
+    "Le code est faux ou expiré. Demande un nouveau code."
+   ],
+   [
+    "تعذّر حفظ كلمة السر. اختر كلمة أقوى ثم أعد المحاولة.",
+    "Mot de passe non enregistré. Choisis-en un plus solide, puis réessaie."
+   ],
+   [
+    "تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.",
+    "Connexion impossible. Vérifie Internet, puis réessaie."
+   ],
+   [
+    "يناير",
+    "janvier"
+   ],
+   [
+    "فبراير",
+    "février"
+   ],
+   [
+    "مارس",
+    "mars"
+   ],
+   [
+    "أبريل",
+    "avril"
+   ],
+   [
+    "ماي",
+    "mai"
+   ],
+   [
+    "يونيو",
+    "juin"
+   ],
+   [
+    "يوليوز",
+    "juillet"
+   ],
+   [
+    "غشت",
+    "août"
+   ],
+   [
+    "شتنبر",
+    "septembre"
+   ],
+   [
+    "أكتوبر",
+    "octobre"
+   ],
+   [
+    "نونبر",
+    "novembre"
+   ],
+   [
+    "دجنبر",
+    "décembre"
+   ],
+   [
+    "ربط القسم",
+    "Lier ma classe"
+   ],
+   [
+    "اربط حسابك بقسمك",
+    "Lie ton compte à ta classe"
+   ],
+   [
+    "مرة واحدة فقط. تجد رمز التفعيل في الورقة الصغيرة التي سلّمك إياها أستاذك.",
+    "Une seule fois. Le code d’activation est sur le petit papier que ton professeur t’a donné."
+   ],
+   [
+    "رمز مسار",
+    "Code Massar"
+   ],
+   [
+    "تاريخ الازدياد",
+    "Date de naissance"
+   ],
+   [
+    "اليوم",
+    "Jour"
+   ],
+   [
+    "الشهر",
+    "Mois"
+   ],
+   [
+    "السنة",
+    "Année"
+   ],
+   [
+    "رمز التفعيل",
+    "Code d’activation"
+   ],
+   [
+    "خانات)",
+    "caractères)"
+   ],
+   [
+    "ربط حسابي بقسمي",
+    "Lier mon compte à ma classe"
+   ],
+   [
+    "بعد الربط يصير الرمز خاصًا بحسابك وحده. أضعتَه؟ اطلب من أستاذك رمزًا جديدًا. بعد 5 محاولات خاطئة انتظر 15 دقيقة.",
+    "Après la liaison, le code n’appartient qu’à ton compte. Tu l’as perdu ? Demande un nouveau code à ton professeur. Après 5 essais faux, attends 15 minutes."
+   ],
+   [
+    "اكتب رمز مسار كاملًا كما في ورقتك.",
+    "Écris ton code Massar complet, comme sur ton papier."
+   ],
+   [
+    "اختر يوم الازدياد وشهره وسنته.",
+    "Choisis le jour, le mois et l’année de naissance."
+   ],
+   [
+    "اكتب رمز التفعيل كاملًا (6 خانات).",
+    "Écris le code d’activation complet (6 caractères)."
+   ],
+   [
+    "المعلومات لا تطابق. تحقق من رمز مسار وتاريخ الازدياد ورمز التفعيل كما في ورقتك.",
+    "Les informations ne correspondent pas. Vérifie le code Massar, la date de naissance et le code d’activation sur ton papier."
+   ],
+   [
+    "محاولات كثيرة. انتظر 15 دقيقة ثم أعد المحاولة.",
+    "Trop d’essais. Attends 15 minutes, puis réessaie."
+   ],
+   [
+    "هذا الرمز مربوط بحساب آخر. اطلب من أستاذك رمزًا جديدًا.",
+    "Ce code est lié à un autre compte. Demande un nouveau code à ton professeur."
+   ],
+   [
+    "تعذّر الربط. أعد المحاولة.",
+    "La liaison a échoué. Réessaie."
+   ],
+   [
+    "هذا حساب أستاذ. افتح حساب تلميذ ببريد آخر.",
+    "Ce compte est celui d’un professeur. Crée un compte élève avec un autre e-mail."
+   ],
+   [
+    "غ",
+    "Abs"
+   ],
+   [
+    "معدل القسم",
+    "moyenne de la classe"
+   ],
+   [
+    "تطوّري",
+    "Mes progrès"
+   ],
+   [
+    "منذ أول فرض",
+    "depuis le premier contrôle"
+   ],
+   [
+    "نقطتي (على 20)",
+    "Ma note (sur 20)"
+   ],
+   [
+    "معدل القسم",
+    "Moyenne de la classe"
+   ],
+   [
+    "هل يصحّح أستاذك بـ iCorrected؟",
+    "Ton professeur corrige avec iCorrected ?"
+   ],
+   [
+    "اربط حسابك بقسمك لترى فروضك المصحَّحة وتمارين من أخطائك. تحتاج رمز التفعيل الذي يعطيك إياه أستاذك.",
+    "Lie ton compte à ta classe pour voir tes contrôles corrigés et des exercices tirés de tes erreurs. Il te faut le code d’activation donné par ton professeur."
+   ],
+   [
+    "ربط حسابي بقسمي",
+    "Lier mon compte à ma classe"
+   ],
+   [
+    "،",
+    ","
+   ],
+   [
+    "تمرين اليوم",
+    "Exercice du jour"
+   ],
+   [
+    "من أخطائك",
+    "sur tes erreurs"
+   ],
+   [
+    "يوم واحد",
+    "1 jour"
+   ],
+   [
+    "يومان متتاليان",
+    "2 jours de suite"
+   ],
+   [
+    "يومًا متتاليًا",
+    "jours de suite"
+   ],
+   [
+    "أيام متتالية",
+    "jours de suite"
+   ],
+   [
+    "أنهيت تمارين اليوم. أحسنت!",
+    "Exercices du jour terminés. Bravo !"
+   ],
+   [
+    "تمارين من درسك",
+    "Exercices de ton cours"
+   ],
+   [
+    "أسئلة تتغيّر كل مرة",
+    "questions qui changent à chaque fois"
+   ],
+   [
+    "مرحبًا",
+    "Bonjour"
+   ],
+   [
+    "آخر فرض",
+    "Dernier contrôle"
+   ],
+   [
+    "سؤال يحتاج مراجعة",
+    "question à revoir"
+   ],
+   [
+    "سؤالان يحتاجان مراجعة",
+    "questions à revoir"
+   ],
+   [
+    "سؤالًا يحتاج مراجعة",
+    "questions à revoir"
+   ],
+   [
+    "أسئلة تحتاج مراجعة",
+    "questions à revoir"
+   ],
+   [
+    "لم ينشر أستاذك أي فرض بعد. ستجد نتائجك هنا فور نشرها.",
+    "Ton professeur n’a pas encore publié de contrôle. Tes résultats apparaîtront ici."
+   ],
+   [
+    "فروضي",
+    "Mes contrôles"
+   ],
+   [
+    "النتائج والأخطاء كما نشرها أستاذك",
+    "Résultats et erreurs publiés par ton professeur"
+   ],
+   [
+    "لم ينشر أستاذك أي فرض بعد.",
+    "Ton professeur n’a pas encore publié de contrôle."
+   ],
+   [
+    "راجع هذا الدرس",
+    "Revoir ce cours"
+   ],
+   [
+    "تدرّب على مثله",
+    "S’entraîner"
+   ],
+   [
+    "رجوع إلى فروضي",
+    "Retour à mes contrôles"
+   ],
+   [
+    "لم نجد هذا الفرض.",
+    "Contrôle introuvable."
+   ],
+   [
+    "ما كتبتَ (كما قُرئ من ورقتك)",
+    "Ce que tu as écrit (lu sur ta copie)"
+   ],
+   [
+    "ما كتبتَ",
+    "Ce que tu as écrit"
+   ],
+   [
+    "لم تُجب عن هذا السؤال.",
+    "Tu n’as pas répondu à cette question."
+   ],
+   [
+    "لا تفاصيل أسئلة لهذا الفرض.",
+    "Pas de détail des questions pour ce contrôle."
+   ],
+   [
+    "لم تخطئ في أي سؤال. أحسنت!",
+    "Aucune erreur. Bravo !"
+   ],
+   [
+    "رجوع إلى فروضي",
+    "Retour à mes contrôles"
+   ],
+   [
+    "غ",
+    "Abs"
+   ],
+   [
+    "على",
+    "sur"
+   ],
+   [
+    "معدل القسم",
+    "moyenne de la classe"
+   ],
+   [
+    "أعلى نقطة",
+    "meilleure note"
+   ],
+   [
+    "صحيحة",
+    "juste${c(\"ok\") > 1 ? \"s\" : \"\"}"
+   ],
+   [
+    "جزئية",
+    "partielle${c(\"part\") > 1 ? \"s\" : \"\"}"
+   ],
+   [
+    "خاطئة",
+    "fausse${c(\"bad\") + c(\"blank\") > 1 ? \"s\" : \"\"}"
+   ],
+   [
+    "سجّلك أستاذك غائبًا في هذا الفرض.",
+    "Ton professeur t’a noté absent(e) à ce contrôle."
+   ],
+   [
+    "كل الأسئلة",
+    "Toutes les questions"
+   ],
+   [
+    "ما أخطأت فيه (",
+    "Mes erreurs ("
+   ],
+   [
+    "هذه قراءة آلية لورقتك. إن رأيت خطأً في القراءة أو في النقطة فكلّم أستاذك: هو صاحب الكلمة الأخيرة.",
+    "Ta copie a été lue automatiquement. Si tu vois une erreur de lecture ou de note, parles-en à ton professeur : c’est lui qui décide."
+   ],
+   [
+    "تمارين اليوم",
+    "Exercices du jour"
+   ],
+   [
+    "تمارينك تُحضَّر من أخطائك… عد بعد قليل.",
+    "Tes exercices se préparent à partir de tes erreurs… Reviens dans un moment."
+   ],
+   [
+    "لا تمارين الآن: لم تخطئ في أسئلة الفروض المنشورة، أو لم يُنشر فرض بعد.",
+    "Pas d’exercice pour l’instant : aucune erreur dans les contrôles publiés, ou aucun contrôle publié."
+   ],
+   [
+    "من خطئك في:",
+    "Ton erreur dans :"
+   ],
+   [
+    "اختر الجواب الصحيح",
+    "Choisis la bonne réponse"
+   ],
+   [
+    "اختر جوابًا",
+    "Choisis une réponse"
+   ],
+   [
+    "تمارين اليوم تتغيّر أعدادها كل صباح، فلا تُحفظ أجوبتها.",
+    "Les nombres changent chaque matin : inutile d’apprendre les réponses par cœur."
+   ],
+   [
+    "أحسنت! ✓",
+    "Bravo ! ✓"
+   ],
+   [
+    "ليس بعد.",
+    "Pas encore."
+   ],
+   [
+    "جرّب مرة أخرى.",
+    "Essaie encore une fois."
+   ],
+   [
+    "التمرين التالي",
+    "Exercice suivant"
+   ],
+   [
+    "إنهاء",
+    "Terminer"
+   ],
+   [
+    "،",
+    ","
+   ],
+   [
+    "حسابي",
+    "Mon compte"
+   ],
+   [
+    "البريد",
+    "E-mail"
+   ],
+   [
+    "مرتبط بقسمك",
+    "Lié à ta classe"
+   ],
+   [
+    "تصلك نتائجك فور نشرها.",
+    "Tes résultats arrivent dès leur publication."
+   ],
+   [
+    "غير مرتبط بقسم",
+    "Pas lié à une classe"
+   ],
+   [
+    "الدروس مفتوحة لك. لرؤية فروضك اربط حسابك بقسمك.",
+    "Les cours sont ouverts. Pour voir tes contrôles, lie ton compte à ta classe."
+   ],
+   [
+    "مستواك:",
+    "Ton niveau :"
+   ],
+   [
+    "يُحدَّد من رمز قسمك.",
+    "Il vient du code de ta classe."
+   ],
+   [
+    "مستواك في الإعدادي",
+    "Ton niveau au collège"
+   ],
+   [
+    "المستوى",
+    "Niveau"
+   ],
+   [
+    "الأولى",
+    "1re"
+   ],
+   [
+    "الثانية",
+    "2e"
+   ],
+   [
+    "الثالثة",
+    "3e"
+   ],
+   [
+    "ربط قسم أو أستاذ آخر",
+    "Lier une autre classe ou un autre professeur"
+   ],
+   [
+    "ربط حسابي بقسمي",
+    "Lier mon compte à ma classe"
+   ],
+   [
+    "تسجيل الخروج",
+    "Se déconnecter"
+   ],
+   [
+    "أستاذ آخر يصحّح بـ iCorrected؟ اطلب منه رمز تفعيله، ثم «ربط قسم أو أستاذ آخر».",
+    "Un autre professeur corrige avec iCorrected ? Demande-lui son code d’activation, puis « Lier une autre classe ou un autre professeur »."
+   ],
+   [
+    "تذكير تمرين اليوم",
+    "Rappel de l’exercice du jour"
+   ],
+   [
+    "إشعار واحد في اليوم، لا يصلك إن أنهيت تمارينك.",
+    "Une seule notification par jour, aucune si tu as fini tes exercices."
+   ],
+   [
+    "الساعة",
+    "Heure"
+   ],
+   [
+    "الإشعارات متوقفة لهذا التطبيق في إعدادات الهاتف. اضغط على المفتاح مرة أخرى لفتح الإعدادات وتفعيلها.",
+    "Les notifications de cette application sont bloquées dans les réglages du téléphone. Appuie encore sur l’interrupteur pour ouvrir les réglages et les activer."
+   ],
+   [
+    "فضاء التلميذ يُفتح قريبًا.",
+    "L’espace élève ouvre bientôt."
+   ],
+   [
+    "فضاء التلميذ متوقف مؤقتًا. أعد المحاولة لاحقًا.",
+    "L’espace élève est en pause. Réessaie plus tard."
+   ],
+   [
+    "الاسم والنسب",
+    "Prénom et nom"
+   ],
+   [
+    "نقطك تراها أنت وأستاذك فقط. لا يُنشر اسمك ولا صورة ورقتك، بل ما قرأه الذكاء الاصطناعي من أجوبتك وملاحظة أستاذك.",
+    "Tes notes ne sont visibles que par toi et ton professeur. Ni ton nom ni la photo de ta copie ne sont publiés, seulement tes réponses lues par l’IA et la remarque de ton professeur."
+   ],
+   [
+    "اكتب اسمك ونسبك.",
+    "Écris ton prénom et ton nom."
+   ],
+   [
+    "تظهر نقطك بعد موافقة أستاذك.",
+    "Tes notes apparaissent après l’accord de ton professeur."
+   ],
+   [
+    "الدروس مفتوحة لك. يُربط حسابك عندما يضيف أستاذك قسمك.",
+    "Les cours te sont ouverts. Ton compte sera lié quand ton professeur ajoutera ta classe."
+   ],
+   [
+    "أستاذك يرى أوقات دخولك وما أنجزته من دروس وتمارين.",
+    "Ton professeur voit tes heures de connexion et les cours et exercices que tu as faits."
+   ]
+  ]
+ },
+ "all": {
+  "cours.js": [
+   [
+    "style=\"text-align:right\"",
+    ""
+   ],
+   [
+    ";text-align:right\"",
+    "\""
+   ],
+   [
+    "')}: ",
+    "')} : "
+   ]
+  ],
+  "app.js": [
+   [
+    "(W - X(i))",
+    "X(i)"
+   ],
+   [
+    "ar-MA-u-nu-latn",
+    "fr-FR"
+   ]
+  ],
+  "powers.js": [
+   [
+    "موجبة'}: ",
+    "موجبة'} : "
+   ]
+  ]
+ }
 }
