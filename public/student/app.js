@@ -128,7 +128,7 @@
     const day = tot && left ? ["#practice", "تمرين اليوم", `${nT(left)} من أخطائك${me.streak ? ` · ${me.streak === 1 ? "يوم واحد" : me.streak === 2 ? "يومان متتاليان" : me.streak + (me.streak > 10 ? " يومًا متتاليًا" : " أيام متتالية")}` : ""}`]
       : C.has() ? [C.link("quiz", C.next()), tot ? "أنهيت تمارين اليوم. أحسنت!" : "تمارين من درسك", "5 أسئلة تتغيّر كل مرة"] : null;
     const last = me.exams[0], wr = last ? (last.marks || []).filter(x => x !== "ok").length : 0;
-    app.innerHTML = `<div class="top"><div class="av">${esc(nm.slice(0, 1))}</div><div><h1>مرحبًا ${esc(nm)}</h1><small>${esc(sub)}</small></div>${LBT()}</div>
+    app.innerHTML = `<div class="top"><div class="av">${esc(nm.slice(0, 1))}</div><div><h1>${AC.hello() || `مرحبًا ${esc(nm)}`}</h1><small>${esc(sub)}</small></div>${LBT()}</div>
       <div class="hg">${C.card()}<div class="col2" style="display:flex;flex-direction:column;gap:18px">
         ${day ? `<a class="card row" id="hP" href="${day[0]}"><span class="back" style="background:var(--paper2);border:0">${ic("pen")}</span><div><b>${day[1]}</b><br><span class="mut">${day[2]}</span></div>${ic("go")}</a>` : ""}
         ${!lk ? linkCard() : last ? `<div><div class="sec" style="margin-bottom:10px"><b>آخر فرض</b>${wr && !last.absent ? `<small>${wr === 1 ? "سؤال يحتاج مراجعة" : wr === 2 ? "سؤالان يحتاجان مراجعة" : wr + (wr > 10 ? " سؤالًا يحتاج مراجعة" : " أسئلة تحتاج مراجعة")}</small>` : ""}</div>${examCard(last)}</div>` : `<div class="card empty">لم ينشر أستاذك أي فرض بعد. ستجد نتائجك هنا فور نشرها.</div>`}
@@ -211,7 +211,7 @@
     const own = !C.fromClass() && !S.me.linked, cl = (S.me.classes || []).map(c => c.cls).join("، ");
     app.innerHTML = `<div class="top"><div><h1>حسابي</h1></div>${LBT()}</div>
       <div class="card" style="display:flex;flex-direction:column;gap:18px"><div class="row">${ic("me")}<div><span class="mut">البريد</span><br><b dir="ltr" style="word-break:break-all">${esc(S.user.email)}</b></div></div>
-        <div class="row">${ic("link")}<div>${S.me.linked ? `<b>مرتبط بقسمك</b><br><span class="mut">${esc(cl)}. ${seen() ? "تصلك نتائجك فور نشرها." : "تظهر نقطك بعد موافقة أستاذك."}</span>` : `<b>غير مرتبط بقسم</b><br><span class="mut">الدروس مفتوحة لك. يُربط حسابك عندما يضيف أستاذك قسمك.</span>`}</div></div>
+        <div class="row">${ic("link")}<div>${AC.role() || (S.me.linked ? `<b>مرتبط بقسمك</b><br><span class="mut">${esc(cl)}. ${seen() ? "تصلك نتائجك فور نشرها." : "تظهر نقطك بعد موافقة أستاذك."}</span>` : `<b>غير مرتبط بقسم</b><br><span class="mut">الدروس مفتوحة لك. يُربط حسابك عندما يضيف أستاذك قسمك.</span>`)}</div></div>
         ${own ? "" : `<div class="row">${ic("les")}<div><b>مستواك: ${C.levelName()}</b><br><span class="mut">يُحدَّد من رمز قسمك.</span></div></div>`}</div>
       ${own ? `<div class="lkc"><b>مستواك في الإعدادي</b><div class="lvl" role="group" aria-label="المستوى">${[["1AC", "الأولى"], ["2AC", "الثانية"], ["3AC", "الثالثة"]].map(([k, t]) => `<button type="button" data-own="${k}" aria-pressed="${k === C.level()}">${t}</button>`).join("")}</div></div>` : ""}
       <button class="btn ghost" type="button" id="mO" style="color:var(--red)">تسجيل الخروج</button>
@@ -267,7 +267,7 @@
     // المستوى: ما حددته الإدارة للقسم (levels)، أو رمز القسم، وإلا ما اختاره التلميذ عند التفعيل. all = كل المستويات
     const lv = (S.me.levels || (S.me.classes || []).map(c => { const m = /^\s*([123])\s*A/i.exec(c.cls || ""); return m ? m[1] + "AC" : ""; })).filter(x => /^[123]AC$/.test(x)).sort().pop() || null;
     let done = null; try { done = (await rpc("ss_lessons")) || {}; } catch (e) { /* يبقى التقدم في هذا الهاتف */ }
-    C.init({ uid: S.user.id, auto: S.me.all ? null : lv, only: !!st && !S.me.all, own: S.me.level || (S.me.all && lv) || (S.user.user_metadata || {}).level, done, setLevel: v => { if (st) rpc("ss_level", { p_level: v }).catch(() => {}); sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
+    C.init({ uid: S.user.id, auto: S.me.all ? null : lv, only: !!st && !S.me.all, own: S.me.level || (S.me.all && lv) || (S.user.user_metadata || {}).level || (AC.adm() ? "2AC" : null), done, setLevel: v => { if (st) rpc("ss_level", { p_level: v }).catch(() => {}); sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
       push: (d, k, n) => { if (done) rpc("ss_lesson_mark", { p_lesson: d, p_step: k, p_score: n || 0 }).catch(() => {}); } });
     C.changed = route; ping();
     route();

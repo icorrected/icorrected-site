@@ -127,7 +127,7 @@
     const day = tot && left ? ["#practice", "Exercice du jour", `${nT(left)} sur tes erreurs${me.streak ? ` · ${me.streak === 1 ? "1 jour" : me.streak === 2 ? "2 jours de suite" : me.streak + (me.streak > 10 ? " jours de suite" : " jours de suite")}` : ""}`]
       : C.has() ? [C.link("quiz", C.next()), tot ? "Exercices du jour terminés. Bravo !" : "Exercices de ton cours", "5 questions qui changent à chaque fois"] : null;
     const last = me.exams[0], wr = last ? (last.marks || []).filter(x => x !== "ok").length : 0;
-    app.innerHTML = `<div class="top"><div class="av">${esc(nm.slice(0, 1))}</div><div><h1>Bonjour ${esc(nm)}</h1><small>${esc(sub)}</small></div>${LBT()}</div>
+    app.innerHTML = `<div class="top"><div class="av">${esc(nm.slice(0, 1))}</div><div><h1>${AC.hello() || `Bonjour ${esc(nm)}`}</h1><small>${esc(sub)}</small></div>${LBT()}</div>
       <div class="hg">${C.card()}<div class="col2" style="display:flex;flex-direction:column;gap:18px">
         ${day ? `<a class="card row" id="hP" href="${day[0]}"><span class="back" style="background:var(--paper2);border:0">${ic("pen")}</span><div><b>${day[1]}</b><br><span class="mut">${day[2]}</span></div>${ic("go")}</a>` : ""}
         ${!lk ? linkCard() : last ? `<div><div class="sec" style="margin-bottom:10px"><b>Dernier contrôle</b>${wr && !last.absent ? `<small>${wr === 1 ? "question à revoir" : wr === 2 ? "questions à revoir" : wr + (wr > 10 ? " questions à revoir" : " questions à revoir")}</small>` : ""}</div>${examCard(last)}</div>` : `<div class="card empty">Ton professeur n’a pas encore publié de contrôle. Tes résultats apparaîtront ici.</div>`}
@@ -210,7 +210,7 @@
     const own = !C.fromClass() && !S.me.linked, cl = (S.me.classes || []).map(c => c.cls).join(", ");
     app.innerHTML = `<div class="top"><div><h1>Mon compte</h1></div>${LBT()}</div>
       <div class="card" style="display:flex;flex-direction:column;gap:18px"><div class="row">${ic("me")}<div><span class="mut">E-mail</span><br><b dir="ltr" style="word-break:break-all">${esc(S.user.email)}</b></div></div>
-        <div class="row">${ic("link")}<div>${S.me.linked ? `<b>Lié à ta classe</b><br><span class="mut">${esc(cl)}. ${seen() ? "Tes résultats arrivent dès leur publication." : "Tes notes apparaissent après l’accord de ton professeur."}</span>` : `<b>Pas lié à une classe</b><br><span class="mut">Les cours te sont ouverts. Ton compte sera lié quand ton professeur ajoutera ta classe.</span>`}</div></div>
+        <div class="row">${ic("link")}<div>${AC.role() || (S.me.linked ? `<b>Lié à ta classe</b><br><span class="mut">${esc(cl)}. ${seen() ? "Tes résultats arrivent dès leur publication." : "Tes notes apparaissent après l’accord de ton professeur."}</span>` : `<b>Pas lié à une classe</b><br><span class="mut">Les cours te sont ouverts. Ton compte sera lié quand ton professeur ajoutera ta classe.</span>`)}</div></div>
         ${own ? "" : `<div class="row">${ic("les")}<div><b>Ton niveau : ${C.levelName()}</b><br><span class="mut">Il vient du code de ta classe.</span></div></div>`}</div>
       ${own ? `<div class="lkc"><b>Ton niveau au collège</b><div class="lvl" role="group" aria-label="Niveau">${[["1AC", "1re"], ["2AC", "2e"], ["3AC", "3e"]].map(([k, t]) => `<button type="button" data-own="${k}" aria-pressed="${k === C.level()}">${t}</button>`).join("")}</div></div>` : ""}
       <button class="btn ghost" type="button" id="mO" style="color:var(--red)">Se déconnecter</button>
@@ -266,7 +266,7 @@
    
     const lv = (S.me.levels || (S.me.classes || []).map(c => { const m = /^\s*([123])\s*A/i.exec(c.cls || ""); return m ? m[1] + "AC" : ""; })).filter(x => /^[123]AC$/.test(x)).sort().pop() || null;
     let done = null; try { done = (await rpc("ss_lessons")) || {}; } catch (e) {  }
-    C.init({ uid: S.user.id, auto: S.me.all ? null : lv, only: !!st && !S.me.all, own: S.me.level || (S.me.all && lv) || (S.user.user_metadata || {}).level, done, setLevel: v => { if (st) rpc("ss_level", { p_level: v }).catch(() => {}); sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
+    C.init({ uid: S.user.id, auto: S.me.all ? null : lv, only: !!st && !S.me.all, own: S.me.level || (S.me.all && lv) || (S.user.user_metadata || {}).level || (AC.adm() ? "2AC" : null), done, setLevel: v => { if (st) rpc("ss_level", { p_level: v }).catch(() => {}); sb.auth.updateUser({ data: { level: v } }).then(r => { if (r.data && r.data.user) S.user = r.data.user; }).catch(() => {}); },
       push: (d, k, n) => { if (done) rpc("ss_lesson_mark", { p_lesson: d, p_step: k, p_score: n || 0 }).catch(() => {}); } });
     C.changed = route; ping();
     route();

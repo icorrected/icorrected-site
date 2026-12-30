@@ -101,8 +101,12 @@
     }
 
     /* بطاقة الرئيسية والفروض لمن لا تظهر نقطه بعد */
-    const card = () => { const w = S.me.waiting, k = (S.me.classes || []).find(x => !x.ok) || {};
+    const adm = () => !!(S.me && S.me.all && !S.me.linked);                 // حساب الإدارة: معاينة بلا تفعيل
+    const hello = () => adm() ? X("مرحبًا بالمدير", "Bonjour, directeur") : "";
+    const role = () => adm() ? `<b>${X("حساب الإدارة", "Compte administrateur")}</b><br><span class="mut">${X("ترى دروس كل المستويات، بلا تفعيل ولا رمز.", "Vous voyez les cours de tous les niveaux, sans activation ni code.")}</span>` : "";
+    const card = () => { if (adm()) return `<div class="lkc"><b style="font:700 21px 'Reem Kufi'">${X("أنت تعاين فضاء التلميذ", "Vous visitez l’espace élève")}</b><span class="mut">${X("هذا حساب الإدارة: كل المستويات مفتوحة لك، ولا تُطلب منك بيانات التلميذ. لتجرّب التفعيل كما يراه التلميذ، ادخل بحساب تلميذ.", "Ceci est le compte administrateur : tous les niveaux sont ouverts et aucune donnée d’élève n’est demandée. Pour tester l’activation, connectez-vous avec un compte élève.")}</span><a class="btn ghost" href="/admin/">${X("لوحة الإدارة", "Tableau de bord")}</a></div>`;
+      const w = S.me.waiting, k = (S.me.classes || []).find(x => !x.ok) || {};
       return `<div class="lkc"><b style="font:700 21px 'Reem Kufi'">${w ? X("ننتظر موافقة أستاذك", "En attente de l’accord de ton professeur") : X("نقطك تظهر هنا", "Tes notes apparaîtront ici")}</b><span class="mut">${w ? X(`أستاذك ${esc(k.teacher || "")} يوافق على حسابك من موقعه، ثم تظهر فروضك المصحَّحة. ذكّره إن تأخر.`, `Ton professeur ${esc(k.teacher || "")} valide ton compte sur son site, puis tes contrôles corrigés apparaissent. Rappelle-le-lui si besoin.`) : X("عندما يضيف أستاذك قسمك في iCorrected يصلك هنا سؤال لتأكيده. لا تحتاج إلى فعل أي شيء الآن.", "Quand ton professeur ajoutera ta classe dans iCorrected, une question de confirmation s’affichera ici. Tu n’as rien à faire pour l’instant.")}</span></div>`; };
-    return { activate, ask, closed, card, pend };
+    return { activate, ask, closed, card, pend, adm, hello, role };
   };
 })();
