@@ -1,7 +1,7 @@
 /* فضاء التلميذ (29 دجنبر 2026): الدفتر المربّع بهامشه الأحمر، والدروس معلّقة على الهامش. */
-:root{color-scheme:light;--paper:#F4F2EC;--paper2:#EAE6DD;--sheet:#FFFEFB;--ink:#16130F;--ink2:#3B352E;--mut:#6F675E;--line:#E2DBCF;--red:#D2261C;--blue:#2348A8;--ok:#1A8A4F;--okbg:#E6F4EC;--amb:#B87700;--badbg:#FDECEA}
+:root{color-scheme:light;--paper:#F5F5F6;--paper2:#EDEDF0;--sheet:#FFFFFF;--ink:#16130F;--ink2:#3B352E;--mut:#6F675E;--line:#DEDEE2;--red:#D2261C;--blue:#2348A8;--ok:#1A8A4F;--okbg:#E6F4EC;--amb:#B87700;--badbg:#FDECEA}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15.5px/1.65 'Readex Pro',Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 15.5px/1.65 'Readex Pro',Tahoma,sans-serif;overflow-x:clip}
 button,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 h1,h2,h3{font-family:'Reem Kufi',Tahoma,sans-serif;line-height:1.35;text-wrap:balance}
@@ -152,3 +152,4 @@ html[dir=ltr] .book::before{right:auto;left:51px}html[dir=ltr] .frow .in{padding
 #cBox{display:flex;flex-direction:column;gap:10px}#cBox p{margin:0}.codes input{min-width:0;width:100%}.act .link{align-self:center}.act .link:disabled{opacity:.6}
 .dob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.1fr);gap:8px}.dob .in{appearance:none;-webkit-appearance:none;padding:0 8px;text-align:center;text-align-last:center;font-size:16px;background:#fff}
 .who{border:1.5px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}.who b{font:700 22px 'Reem Kufi'}.act .lvl button{padding:0 2px;font-size:14px}
+.clm{background:#FBE9E7;border:1.5px solid #E7B3AE;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}.clm[hidden]{display:none}.clm b{font-weight:600}

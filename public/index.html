@@ -10,16 +10,17 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<title>iCorrected · القلم الأحمر</title>
+<title>iCorrected، تصحيح الفروض للأستاذ</title>
+<meta name="description" content="برنامج يصحّح أوراق تلاميذك بالذكاء الاصطناعي ويكتب النقط في ملف مسار، والكلمة الأخيرة لك.">
 <link rel="canonical" href="https://icorrected.ma/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;700&family=Caveat:wght@600;700&family=Aref+Ruqaa:wght@700&display=swap">
 <style>
-/* الفكرة: الصفحة ورقة امتحان، وقلم أحمر يصحّحها أمامك. ثم تنزل الورقة إلى «غرفة المراقبة» الداكنة حيث يعمل البرنامج.
+/* الفكرة: الاسم بعرض الشاشة وأمامه رزمة مصحَّحة، ثم ورقة بيضاء مربّعة تشرح الرحلة. لون الضغط واحد: الأحمر.
    تصميم بعالمين مقصودين (ورق مربّع + ليل) لا يتبع مظهر النظام، فكل لون محدد صراحة. */
 :root{
-  --paper:#F4F2EC; --paper2:#EAE6DD; --sheet:#FFFEFB; --grid:rgba(24,20,16,.055);
-  --ink:#16130F; --ink2:#3B352E; --mut:#6F675E; --line:#DDD6CB;
+  --paper:#FFFFFF; --paper2:#F3F3F4; --sheet:#FFFFFF; --grid:rgba(35,72,168,.07);
+  --ink:#16130F; --ink2:#3B352E; --mut:#66625E; --line:#DEDEE2;
   --red:#D2261C; --red-d:#A3180F; --red-soft:rgba(210,38,28,.09); --blue:#2348A8;
   --night:#0C0B0E; --night2:#141318; --night3:#1C1B21; --nline:#2B2A31; --nmut:#9A96A3; --ntext:#EFECF3;
   --ok:#3FCB7B; --part:#6E98FF; --bad:#FF5B4F; --amb:#F4B740;
@@ -44,9 +45,6 @@ button{font:inherit}
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:26px 26px}
 .night{background:var(--night);color:var(--ntext)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--red)}
-.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
-.night .eyebrow{color:#FF7A70}
 .h2{font-size:clamp(34px,4.8vw,66px);line-height:1.18}
 .sub{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:56ch;margin-top:18px;font-weight:300}
 .night .sub{color:var(--nmut)}
@@ -153,8 +151,8 @@ text.stu{font-family:var(--f-hand);font-size:23px;fill:var(--blue);font-weight:6
 .massar .mh i{width:22px;height:22px;border-radius:6px;background:#1F7A3E;display:inline-block;position:relative}
 .massar .mh i::after{content:"X";position:absolute;inset:0;color:#fff;font:700 12px/22px var(--f-body);text-align:center}
 .massar table{width:100%;border-collapse:collapse;font-size:13.5px}
-.massar td,.massar th{border:1px solid #E3DED6;padding:6px 8px;text-align:start}
-.massar th{background:#F4F1EC;font-weight:500;color:var(--mut);font-size:12.5px}
+.massar td,.massar th{border:1px solid #DEDEE2;padding:6px 8px;text-align:start}
+.massar th{background:#F2F2F4;font-weight:500;color:var(--mut);font-size:12.5px}
 .massar td.n{text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
 .massar tr.hl td{background:#FFF3F2}
 .massar tr.hl td.new{color:var(--red);font:700 19px var(--f-hand);background:#FFE6E3}
@@ -264,7 +262,7 @@ text.stu{font-family:var(--f-hand);font-size:23px;fill:var(--blue);font-weight:6
 .t7{grid-column:span 7}.t5{grid-column:span 5}.t4{grid-column:span 4}.t12{grid-column:span 12}
 .vis{margin-top:auto;border-radius:18px;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px;padding:18px;min-height:150px;position:relative}
 .ruler{position:relative;height:64px;margin-top:20px;direction:ltr}
-.ruler .bar{position:absolute;left:0;right:0;top:26px;height:10px;border-radius:5px;background:linear-gradient(90deg,#efe9e1,#e6dfd5)}
+.ruler .bar{position:absolute;left:0;right:0;top:26px;height:10px;border-radius:5px;background:linear-gradient(90deg,#E6E6E9,#E6E6E9)}
 .ruler .fill{position:absolute;left:0;top:26px;height:10px;width:50%;border-radius:5px;background:repeating-linear-gradient(45deg,rgba(210,38,28,.25) 0 6px,rgba(210,38,28,.12) 6px 12px)}
 .ruler .flo{position:absolute;left:50%;top:6px;bottom:4px;width:2px;background:var(--red)}
 .ruler .flo span{position:absolute;top:-4px;left:6px;white-space:nowrap;font:700 18px var(--f-ruq);color:var(--red);direction:rtl}
@@ -291,7 +289,7 @@ text.stu{font-family:var(--f-hand);font-size:23px;fill:var(--blue);font-weight:6
 .a4 .st{align-self:flex-start;font:700 11px var(--f-ruq);color:var(--red);border:1.5px solid var(--red);border-radius:6px;padding:1px 6px;transform:rotate(-4deg)}
 .a4 .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.a4 .kp i{height:20px;border-radius:4px;background:#F1ECE6}.a4 .kp i:first-child{background:#16130F}
 .a4 .dist{display:flex;height:10px;border-radius:5px;overflow:hidden}.a4 .dist i{display:block}
-.a4 .ln{height:5px;background:#E9E3DB;border-radius:3px}
+.a4 .ln{height:5px;background:#E4E4E7;border-radius:3px}
 .geo svg{display:block;width:100%;height:150px}
 .gn{display:flex;flex-wrap:wrap;gap:10px}
 .gn span{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;background:#fff;transition:all .4s}
@@ -303,7 +301,7 @@ text.stu{font-family:var(--f-hand);font-size:23px;fill:var(--blue);font-weight:6
 .pricing .seg{min-width:min(420px,100%);margin-top:0}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
 .plan{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 50px -42px rgba(40,28,18,.5);position:relative;min-width:0}
-.plan.feat2{background:var(--ink);color:#F4F0EA}
+.plan.feat2{background:var(--ink);color:#F5F5F6}
 .plan h3{font-size:22px;font-weight:600}
 .price{display:flex;align-items:baseline;gap:10px;position:relative;width:max-content}
 .price b{font:700 clamp(60px,6vw,84px)/1 var(--f-disp);direction:ltr}
@@ -397,7 +395,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
 .device .bar2{display:flex;gap:6px;align-items:center;padding:4px 6px 10px;direction:ltr}
 .device .bar2 i{width:10px;height:10px;border-radius:50%;background:#3a3940}.device .bar2 i:first-child{background:#FF5B4F}
 .device .bar2 span{margin-left:auto;font-size:12px;color:var(--nmut)}
-.screen{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#F7F3EF}
+.screen{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#F5F5F6}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transform:scale(1.025);transition:opacity .7s ease,transform 6.5s ease-out}
 .screen img.on{opacity:1;transform:none}
 .shotnote{margin-top:14px;font-size:13px;color:var(--nmut)}
@@ -425,7 +423,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
   .pill ul{display:none}.pill{justify-content:space-between}
   .hero .in,.jgrid,.rgrid,.faq,.appgrid{grid-template-columns:1fr}
   .hero .in>div:first-child{order:0}
-  .stagecol{top:calc(env(safe-area-inset-top,0px) + 76px);z-index:2;background:linear-gradient(var(--paper) 85%,rgba(244,242,236,0))}
+  .stagecol{top:calc(env(safe-area-inset-top,0px) + 76px);z-index:2;background:linear-gradient(var(--paper) 85%,rgba(255,255,255,0))}
   .stage{height:min(430px,54vh);min-height:330px}
   .step{min-height:48vh}
   .cols{grid-template-columns:repeat(2,1fr)!important}.cols .lv:nth-child(n+3){display:none!important}
@@ -440,6 +438,89 @@ footer a{text-decoration:none}footer a:hover{color:var(--ntext)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* ===== إعادة التصميم (31 دجنبر): لون ضغط واحد، بلا توهج ولا ظلال، حركة واحدة ===== */
+.btn{border-radius:10px;transition:background .2s}.btn:hover{transform:none}.btn.red{box-shadow:none}
+.tl{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;font-weight:500;font-size:16px;white-space:nowrap;padding:10px 4px}.tl:hover{text-decoration-thickness:3px}
+/* الشريط العلوي */
+.nav{padding:0}
+.pill{width:100%;border-radius:0;border:0;border-bottom:1px solid var(--line);box-shadow:none;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;gap:18px;min-height:64px;transition:none;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) max(20px,env(safe-area-inset-right,0px),calc((100vw - 1200px)/2)) 8px max(20px,env(safe-area-inset-left,0px),calc((100vw - 1200px)/2))}
+.nav.dark .pill{background:var(--night);border-color:var(--nline)}.nav.top .pill{background:transparent;border-color:transparent}
+.logo{padding-inline:0}.logo i,.me{box-shadow:none}.logo i{border-radius:9px}.me{background:var(--red)}
+.pill ul a,.pill ul a:hover{background:none!important}.pill ul a:hover{text-decoration:underline;text-underline-offset:6px}
+.pill .tl{font-size:15px;text-decoration:none}.pill .tl:hover{text-decoration:underline}
+.nav.top .btn.red{display:none}
+@media(max-width:1200px){.pill>.tl:first-of-type{margin-inline-start:auto}}
+@media(max-width:560px){.pill{gap:12px}}
+/* البطل */
+.hero{padding:0;overflow:clip;background:var(--night);color:var(--ntext);display:block}.hero::after{content:none}
+.hstage{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;isolation:isolate}
+.hname{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + max(78px,13vh));z-index:1;line-height:0}
+.hname svg{display:block;width:100%;height:auto;padding-inline:1.2vw;fill:#F4F2F6}
+.hlight{position:absolute;z-index:0;left:50%;top:-22%;width:min(1100px,150vw);height:80%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 30%,rgba(255,250,242,.17),rgba(255,250,242,0))}
+.hprod{position:absolute;z-index:2;left:50%;bottom:92px;height:min(62vh,62svh);aspect-ratio:900/1074;transform:translateX(-50%)}
+.hprod img{position:relative;display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 55%;will-change:transform}
+.hshade{position:absolute;left:-14%;right:-14%;bottom:-4%;height:16%;background:radial-gradient(50% 50% at 50% 50%,#000,transparent)}
+.hfacts{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.6;color:#A9A5B1}
+.hfacts li{position:absolute;z-index:3;width:210px}.hfacts b{display:block;color:var(--ntext);font-weight:500;font-size:17px}
+.hfacts li:nth-child(1),.hfacts li:nth-child(3){inset-inline-start:max(24px,calc((100vw - 1200px)/2))}
+.hfacts li:nth-child(2),.hfacts li:nth-child(4){inset-inline-end:max(24px,calc((100vw - 1200px)/2));text-align:end}
+.hfacts li:nth-child(1),.hfacts li:nth-child(2){bottom:212px}.hfacts li:nth-child(3),.hfacts li:nth-child(4){bottom:112px}
+.hbar{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;background:rgba(12,11,14,.78);border-top:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:10px max(24px,env(safe-area-inset-right,0px),calc((100vw - 1200px)/2)) calc(10px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px),calc((100vw - 1200px)/2))}
+.hbar p{font-size:17px;color:#F4F2F6;line-height:1.5}
+@media(max-width:760px){
+  .hname{top:calc(env(safe-area-inset-top,0px) + 92px)}
+  .hprod{height:auto;width:min(76vw,43svh);bottom:auto;top:calc(env(safe-area-inset-top,0px) + 92px + 9.5vw)}
+  .hfacts{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(96px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font-size:13px}
+  .hfacts li,.hfacts li:nth-child(n){position:static;width:auto;text-align:start}.hfacts b{font-size:15.5px}
+  .hbar{padding-inline:20px;gap:14px}.hbar p{font-size:14px}.hbar .btn{flex:none;padding:0 18px;min-height:48px}
+}
+@media(max-height:640px) and (max-width:760px){.hfacts li:nth-child(n+3){display:none}}
+/* ماذا يفعل */
+.wgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,90px);align-items:center}.wgrid>*{min-width:0}
+.h2.xl{font-size:clamp(40px,5.6vw,80px);line-height:1.16}.what2{margin-top:26px}
+.sheetwrap,.replay{transform:none}.sheetwrap svg{filter:none;border:1px solid var(--line)}.replay button{text-decoration:underline;text-underline-offset:6px;min-height:44px}
+.subjects{border-color:var(--line);padding-block:clamp(56px,7vw,96px)}.subjects p{margin-top:18px;font-size:clamp(20px,2.2vw,30px);line-height:1.8;color:var(--ink2);font-weight:300;max-width:46ch}
+/* الرحلة */
+.jrows{list-style:none;margin:clamp(30px,5vw,70px) 0 0;padding:0}
+.jrow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:center;border-top:1px solid var(--line);padding-block:26px}
+.jrow h3{font-size:clamp(28px,3vw,42px);line-height:1.3}.jrow p{margin-top:12px;color:var(--ink2);font-weight:300;max-width:44ch;font-size:18px}
+.jrow .stage{height:420px;min-height:0;overflow:hidden}.jrow .sheet{width:270px}.jrow .stage[data-s="1"] .sheet{transform:translate(-50%,-50%);top:calc(50% + 24px)}.jrow .slot{top:0;width:330px}.stage[data-s="6"] .sheet{transform:translate(-50%,-50%) rotate(-3deg) scale(.8);top:34%}.jrow .stage *{transition:none!important;animation:none!important}
+.sheet,.zoom,.decide,.massar,.slot{box-shadow:none;border:1px solid var(--line)}.zoom,.decide,.massar{border-radius:10px;border-color:#BDBDC4}.slot{border:0;border-radius:8px;background:#1d1b1f}
+.zoom{inset-inline-start:0}.decide{inset-inline-end:0}.zoom h4,.decide h4{color:var(--ink)}.decide .row span{border-radius:8px}.decide .row span:first-child{background:var(--ink);border-color:var(--ink)}
+.massar th{background:var(--paper2)}.massar td,.massar th{border-color:var(--line)}.beam{box-shadow:none;top:44%!important}.stage[data-s="2"] .corners i{box-shadow:none}
+/* التصحيح المباشر */
+.room::before{content:none}.proof{margin-top:34px;max-width:70ch;color:var(--nmut);font-size:15.5px}.proof b{display:block;color:var(--ntext);font:600 clamp(24px,2.6vw,34px)/1.4 var(--f-disp)}
+.console,.modes,.flowsvg,.device{border-radius:12px;background:#141318;box-shadow:none}.console{margin-top:40px}.lv{border-radius:8px}.cbar i{background:#EFECF3;box-shadow:none}.timer i{background:var(--ok);box-shadow:none;animation:none}.lvp .scan{box-shadow:none}
+.lvp,.screen{background:#fff}.lvp .hd{background:repeating-linear-gradient(90deg,#dcdce0 0 30%,transparent 30% 35%)}
+.gsel,.seg,.seg button,.gsel button,.cchip,.stop,.lvh .who,.nb{border-radius:8px}.gsel button[aria-pressed="true"]{background:var(--ntext);color:var(--night)}.stop{border-color:#6b6872;color:var(--ntext)}#nmNote{color:var(--ntext)}
+.feat div{display:block}
+/* الخصوصية */
+.fpc{min-width:0!important}.flowsvg .fph{display:none;min-width:0}.three div{border-top-color:var(--nline);border-top-width:1px}
+/* البرنامج والتطبيقات */
+.tab{border-radius:0;border:0;border-top:1px solid var(--nline);grid-template-columns:1fr;padding:18px 0}.tab.on{background:none;border-color:#8d8995}.tab b{color:var(--nmut)}.tab.on b{color:var(--ntext);text-decoration:underline;text-underline-offset:8px}
+.screen{border-radius:6px}.screen img{transition:none;transform:none}.device .bar2 i:first-child{background:#3a3940}
+.a3{grid-template-columns:1fr;gap:0}.a3c{background:none;border:0;border-top:1px solid var(--nline);border-radius:0;padding:36px 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:center}
+.a3c .ph{order:2;justify-self:center;width:min(270px,78%);box-shadow:none;border-radius:26px;margin:0}.a3c .ph img{border-radius:19px}.a3h b{font-size:clamp(28px,3vw,42px)}.a3h small{font-size:16px}.a3t ul{margin:22px 0;font-size:17px;gap:12px}
+.a3c li::before,.subc li::before,.plan li::before,.plan.feat2 li::before{border-color:currentColor;opacity:.6}
+/* التفاصيل */
+.bento{gap:0;border-top:1px solid var(--line)}.tile{border-radius:0;box-shadow:none;background:none;border-bottom:1px solid var(--line);padding:28px 0}.tile.t7,.tile.t5,.tile.t4{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:clamp(24px,6vw,90px);align-items:start}
+.tile .vis{grid-column:2;grid-row:1/3;margin:0;border-radius:0;background:#fff;border:1px solid var(--line);display:grid;align-items:center;min-height:190px}.tile h3{font-size:clamp(26px,2.6vw,36px)}
+.ruler .pin,.handg .ocr,.phone .nt{animation:none}.handg .ocr{opacity:.7}.ruler .pin,.phone,.a4{box-shadow:none}.a4{border:1px solid var(--line);border-radius:2px}.ruler .bar{background:#E4E4E8}.ruler .flo span{top:-22px}.phone .scr{background:#26242C}.a4 .kp i,.a4 .ln{background:#E9E9EC}
+.gn span,.okchip{border-radius:8px}.gn span.on{background:var(--paper2);border-color:var(--ink);color:var(--ink)}
+/* الأسعار */
+.plan,.subc{border-radius:12px;box-shadow:none;border:1px solid var(--line)}.cap,.subc .price b{color:inherit}.plan.feat2 .cap{color:#fff}.plan.feat2{border-color:var(--ink)}
+.tear{height:30px}
+/* النهاية */
+.final{text-align:start}.fcta{justify-content:flex-start}.fsub{text-align:start}
+@media(max-width:980px){
+  .wgrid,.jrow,.a3c,.tile.t7,.tile.t5,.tile.t4{grid-template-columns:minmax(0,1fr)}.tile .vis{grid-column:1;grid-row:auto}
+  .jrow .stage{height:410px}.a3c .ph{order:-1}
+}
+@media(max-width:640px){.fpc{display:none!important}.flowsvg .fph{display:block;max-width:360px;margin-inline:auto}.jrow{padding-block:28px}}
+.sec{padding-block:clamp(72px,8vw,120px)}.room,.details{padding-top:clamp(100px,10vw,150px)}
+
 /* ===== الزائر الداخل: html[data-u=t] أستاذ، [data-u=s] تلميذ. data-out لغير الداخل · data-in للداخل · data-t للأستاذ وحده ===== */
 html[data-u] [data-out],html:not([data-u]) [data-in],html:not([data-u=t]) [data-t],html[data-u=t] [data-nt]{display:none!important}
 .me{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;margin-inline-start:auto;text-decoration:none;color:#fff;font:700 17px var(--f-disp);background:radial-gradient(circle at 32% 25%,#EE5A4E,#D2261C 60%,#B01A11);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),0 10px 18px -10px rgba(210,38,28,.8);transition:transform .2s ease}
@@ -471,57 +552,63 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
 
 <div class="site" dir="rtl" lang="ar">
 
-<header class="nav" id="nav">
+<header class="nav dark top" id="nav">
   <div class="pill">
     <a class="logo" href="#top" aria-label="iCorrected"><i>iC</i>iCorrected</a>
     <a class="wm" href="#top" tabindex="-1" aria-hidden="true"><b>iC</b>orrected<svg viewBox="0 0 160 10" preserveAspectRatio="none"><path pathLength="1" d="M3 6.5C38 2.5 92 1.8 157 4.2C122 4.4 84 5.6 58 8.6"/></svg></a>
     <ul>
       <li><a href="#journey">الرحلة</a></li>
-      <li><a href="#room">غرفة المراقبة</a></li>
+      <li><a href="#room">التصحيح المباشر</a></li>
       <li><a href="#privacy">الخصوصية</a></li>
       <li><a href="#app">البرنامج</a></li>
-      <li><a href="#details">التفاصيل</a></li>
       <li><a href="#pricing">الأسعار</a></li>
     </ul>
-    <a class="btn stu" data-out href="/student/" title="للتلاميذ: نتائجك وتمارينك"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>فضاء التلميذ</a>
-    <a class="btn ghost" href="/account/" data-out>دخول<span class="lgx">&nbsp;/ حساب جديد</span></a>
-    <a class="btn red" href="/account/#signup" data-gp data-out>أنشئ حسابك مجانًا</a>
+    <a class="tl" data-out href="/student/" title="للتلاميذ: نتائجك وتمارينك">فضاء التلميذ</a>
+    <a class="tl" href="/account/" data-out>دخول</a>
+    <a class="btn red" href="/account/#signup" data-gp data-out>أنشئ حسابك</a>
     <a class="me" href="/account/" data-in data-home data-me>iC</a>
   </div>
 </header>
 <script>icWho()</script>
 
 <!-- ============ البطل ============ -->
-<section class="hero paperbg" id="top" data-tone="paper">
-  <div class="in">
-    <div>
-      <h1>صحّح فرضًا كاملًا<br>قبل أن يبرد <span class="mark">الشاي<svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path id="tea" class="ann" d="M4 20 C 40 8, 80 26, 118 14 S 176 8, 196 18" style="stroke-width:5"/></svg></span>.</h1>
-      <p class="lead">iCorrected يقرأ أوراق تلاميذك في كل المواد بعد المسح، ويصحّح كل سؤال في إطاره، ويترك لك الكلمة الأخيرة. ثم يكتب النقط في ملف مسار.</p>
-      <div class="cta">
-        <a class="btn red" href="/account/#signup" data-gp data-out>أنشئ حسابك مجانًا</a>
-        <a class="btn red" href="/account/" data-in data-home data-hometxt>افتح حسابي</a>
-        <a class="btn ghost" href="#journey">شاهد رحلة الورقة</a>
-        <a class="btn ghost" href="/account/" data-out>دخول / حساب جديد</a>
-      </div>
-      <div class="clock">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="23" fill="none" stroke="#16130F" stroke-width="3"/><circle cx="32" cy="36" r="23" fill="none" stroke="#D2261C" stroke-width="3" stroke-dasharray="20 145" transform="rotate(-90 32 36)"/><rect x="28" y="4" width="8" height="6" rx="2" fill="#16130F"/><path class="hand" d="M32 36 L32 20" stroke="#D2261C" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#16130F"/></svg>
-        <div><b>نحو <em>3</em> دقائق</b><span>لتصحيح قسم من 40 ورقة بالذكاء الاصطناعي</span><small>حسب تجربة حقيقية على أربعة أقسام</small></div>
-      </div>
-      <div class="facts"><span>لكل المواد</span><span>يعمل على ويندوز</span><span>تطبيق مرافق للأندرويد</span><span>عربي، فرنسي، إنجليزي</span></div>
-    </div>
+<section class="hero" id="top" data-tone="night">
+  <div class="hstage">
+    <h1 class="hname"><svg viewBox="69 -797 4834 817" role="img" aria-label="iCorrected"><path d="M72 -437H212V0H72ZM69 -592Q69 -623 94 -643Q118 -663 146 -663Q174 -663 198 -643Q221 -623 221 -592Q221 -561 198 -542Q174 -522 146 -522Q118 -522 94 -542Q69 -561 69 -592ZM931 -61Q919 -51 886 -34Q854 -17 807 -4Q760 9 703 8Q616 6 548 -24Q479 -53 432 -104Q384 -155 359 -221Q334 -287 334 -362Q334 -446 360 -516Q385 -586 432 -637Q480 -688 546 -716Q612 -744 692 -744Q766 -744 823 -724Q880 -704 916 -681L859 -544Q834 -563 792 -584Q751 -604 697 -604Q641 -604 592 -573Q544 -542 514 -490Q485 -437 485 -370Q485 -299 512 -246Q539 -192 589 -162Q639 -132 706 -132Q765 -132 807 -151Q849 -170 871 -191ZM1019 -224Q1019 -291 1050 -344Q1082 -397 1139 -428Q1196 -458 1270 -458Q1345 -458 1400 -428Q1455 -397 1484 -344Q1514 -291 1514 -224Q1514 -157 1484 -104Q1455 -50 1400 -19Q1345 12 1268 12Q1196 12 1140 -16Q1083 -44 1051 -97Q1019 -150 1019 -224ZM1160 -223Q1160 -189 1174 -162Q1188 -134 1212 -118Q1236 -102 1266 -102Q1315 -102 1344 -136Q1373 -171 1373 -223Q1373 -275 1344 -310Q1315 -344 1266 -344Q1236 -344 1212 -328Q1188 -312 1174 -285Q1160 -258 1160 -223ZM1750 -437 1763 -317 1760 -335Q1779 -374 1812 -402Q1845 -429 1878 -444Q1910 -459 1927 -459L1920 -319Q1871 -325 1836 -303Q1801 -281 1782 -245Q1763 -209 1763 -171V0H1624V-437ZM2160 -437 2173 -317 2170 -335Q2189 -374 2222 -402Q2255 -429 2288 -444Q2320 -459 2337 -459L2330 -319Q2281 -325 2246 -303Q2211 -281 2192 -245Q2173 -209 2173 -171V0H2034V-437ZM2659 12Q2579 12 2524 -18Q2468 -48 2439 -101Q2410 -154 2410 -223Q2410 -289 2444 -342Q2478 -395 2535 -426Q2592 -458 2662 -458Q2756 -458 2816 -404Q2877 -349 2895 -246L2555 -138L2524 -214L2770 -297L2741 -284Q2733 -310 2712 -330Q2692 -349 2651 -349Q2604 -349 2576 -317Q2548 -285 2548 -231Q2548 -170 2581 -138Q2614 -107 2662 -107Q2685 -107 2706 -115Q2728 -123 2749 -136L2811 -32Q2776 -12 2736 0Q2695 12 2659 12ZM3368 -39Q3339 -16 3296 -2Q3252 12 3210 12Q3135 12 3080 -16Q3024 -43 2994 -94Q2963 -146 2963 -219Q2963 -292 2996 -344Q3029 -395 3082 -422Q3136 -449 3195 -449Q3254 -449 3298 -433Q3341 -417 3372 -391L3304 -301Q3290 -312 3266 -324Q3241 -335 3208 -335Q3179 -335 3155 -320Q3131 -305 3117 -279Q3103 -253 3103 -219Q3103 -187 3118 -160Q3133 -133 3160 -118Q3186 -102 3222 -102Q3245 -102 3264 -108Q3284 -115 3298 -127ZM3517 -629H3657V-439H3763V-330H3657V0H3517V-330H3449V-439H3517ZM4085 12Q4005 12 3950 -18Q3894 -48 3865 -101Q3836 -154 3836 -223Q3836 -289 3870 -342Q3904 -395 3961 -426Q4018 -458 4088 -458Q4182 -458 4242 -404Q4303 -349 4321 -246L3981 -138L3950 -214L4196 -297L4167 -284Q4159 -310 4138 -330Q4118 -349 4077 -349Q4030 -349 4002 -317Q3974 -285 3974 -231Q3974 -170 4007 -138Q4040 -107 4088 -107Q4111 -107 4132 -115Q4154 -123 4175 -136L4237 -32Q4202 -12 4162 0Q4121 12 4085 12ZM4601 12Q4540 12 4492 -16Q4444 -45 4416 -99Q4389 -153 4389 -227Q4389 -301 4419 -353Q4449 -405 4501 -432Q4553 -459 4619 -459Q4661 -459 4700 -446Q4738 -433 4764 -406V-362V-789H4903V0H4763V-85L4774 -55Q4740 -27 4698 -8Q4656 12 4601 12ZM4647 -106Q4689 -106 4717 -122Q4745 -139 4763 -172V-279Q4751 -311 4720 -330Q4689 -349 4647 -349Q4616 -349 4590 -334Q4563 -318 4547 -291Q4531 -264 4531 -229Q4531 -194 4547 -166Q4563 -138 4590 -122Q4616 -106 4647 -106Z"/></svg></h1>
+    <i class="hlight" aria-hidden="true"></i>
+    <div class="hprod"><i class="hshade" aria-hidden="true"></i><img id="hPaper" src="shots/paper-1.webp" srcset="shots/paper-1s.webp 560w, shots/paper-1.webp 900w" sizes="(max-width:760px) 70vw, 480px" width="900" height="1074" fetchpriority="high" alt="رزمة أوراق فرض في الرياضيات، صُحّحت الورقة الأولى بالقلم الأحمر ونقطتها 17,5 من 20"></div>
+    <ul class="hfacts">
+      <li><b>نحو 3 دقائق</b>لتصحيح قسم من 40 ورقة</li>
+      <li><b>نحو <span id="hCost">6</span> دراهم</b>كلفة القسم في وضع التوفير</li>
+      <li><b><span data-gpn>5</span> أوراق هدية</b>بعد ملء بطاقتك</li>
+      <li><b>ملف مسار جاهز</b>بالنقط في صفوفها</li>
+    </ul>
+    <div class="hbar"><p>يصحّح أوراق تلاميذك بالذكاء الاصطناعي، والكلمة الأخيرة لك.</p>
+      <a class="btn red" href="/account/#signup" data-gp data-out>أنشئ حسابك</a>
+      <a class="btn red" href="/account/" data-in data-home data-hometxt>افتح حسابي</a></div>
+  </div>
+</section>
 
+<!-- ============ ماذا يفعل ============ -->
+<section class="sec what paperbg" id="what" data-tone="paper">
+  <div class="in wgrid">
+    <div>
+      <h2 class="h2 xl">صحّح فرضًا كاملًا قبل أن يبرد الشاي.</h2>
+      <p class="lead">iCorrected برنامج للأستاذ على ويندوز. يقرأ أوراق تلاميذك بعد المسح، ويصحّح كل سؤال في إطاره حسب إجابتك وسلّم تنقيطك، ثم يكتب النقط في ملف مسار.</p>
+      <p class="lead">قسم من 40 ورقة يأخذ نحو ثلاث دقائق، حسب تجربة حقيقية على أربعة أقسام.</p>
+      <p class="what2"><a class="tl" href="#journey">شاهد رحلة الورقة</a></p>
+    </div>
     <div>
       <div class="sheetwrap">
-        <span class="clip" aria-hidden="true"></span>
         <svg id="heroSheet" viewBox="0 0 520 700" role="img" aria-label="ورقة فرض في الرياضيات صحّحها القلم الأحمر: علامات صح، ونقطة جزئية مع تصحيح، والمجموع 17,5 من 20 محاطًا بدائرة، وكلمة أحسنت" style="direction:ltr">
-          <rect x="0" y="0" width="520" height="700" rx="6" fill="#FFFEFB"/>
+          <rect width="520" height="700" fill="#FFFFFF"/>
           <g font-family="Times New Roman, Times, serif" fill="#1d1a17">
             <rect x="24" y="24" width="472" height="70" fill="none" stroke="#1d1a17" stroke-width="1"/>
             <line x1="180" y1="24" x2="180" y2="94" stroke="#1d1a17"/><line x1="340" y1="24" x2="340" y2="94" stroke="#1d1a17"/>
             <text x="34" y="52" font-size="12">Établissement : ………</text>
             <text x="34" y="74" font-size="12">A.S : 2026 / 2027</text>
             <text x="260" y="54" font-size="15" font-weight="700" text-anchor="middle">Devoir surveillé N°2</text>
-            <text x="260" y="76" font-size="12" text-anchor="middle">Semestre 1 · Durée : 1 h</text>
+            <text x="260" y="76" font-size="12" text-anchor="middle">Semestre 1, durée : 1 h</text>
             <text x="352" y="52" font-size="12">Niveau : 2APIC</text>
             <text x="352" y="74" font-size="12">Matière : Maths</text>
             <text x="26" y="124" font-size="12.5">Nom : <tspan font-weight="700">Élève 17</tspan>     Classe : <tspan font-weight="700">2APIC-3</tspan>     N° : <tspan font-weight="700">17</tspan></text>
@@ -548,7 +635,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
           <text class="stu" x="48" y="383">B = 18/12 = 3/2</text>
           <text class="stu" x="48" y="511">2x = 12   donc   x = 6</text>
           <text class="stu" x="48" y="585">= x² − 6</text>
-          <defs><linearGradient id="fadeb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEFB" stop-opacity="0"/><stop offset="1" stop-color="#FFFEFB"/></linearGradient></defs>
+          <defs><linearGradient id="fadeb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
           <rect x="0" y="610" width="520" height="90" fill="url(#fadeb)"/>
           <!-- القلم الأحمر -->
           <path class="ann" data-o="1" d="M440 296 l8 9 l17 -22"/>
@@ -573,97 +660,119 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
           </g>
         </svg>
       </div>
-      <div class="replay"><button type="button" id="replay"><span aria-hidden="true">↺</span> صحّح الورقة من جديد</button></div>
+      <div class="replay"><button type="button" id="replay">شاهد القلم يصحّحها</button></div>
     </div>
   </div>
 </section>
 
 <!-- ============ كل المواد ============ -->
-<div class="subjects" aria-label="المواد التي يصحّحها">
-  <p class="lab">يصحّح كل مادة تكتب لها إجابة نموذجية وسلّم تنقيط</p>
-  <div class="track" aria-hidden="true">
-    <span>الرياضيات</span><i></i><span>الفيزياء والكيمياء</span><i></i><span>علوم الحياة والأرض</span><i></i><span>اللغة العربية</span><i></i><span>Français</span><i></i><span>English</span><i></i><span>الاجتماعيات</span><i></i><span>التربية الإسلامية</span><i></i><span>المعلوميات</span><i></i><span>الفلسفة</span><i></i>
-    <span>الرياضيات</span><i></i><span>الفيزياء والكيمياء</span><i></i><span>علوم الحياة والأرض</span><i></i><span>اللغة العربية</span><i></i><span>Français</span><i></i><span>English</span><i></i><span>الاجتماعيات</span><i></i><span>التربية الإسلامية</span><i></i><span>المعلوميات</span><i></i><span>الفلسفة</span><i></i>
-  </div>
-</div>
+<section class="subjects" data-tone="paper"><div class="in">
+  <h2 class="h2">لكل مادة تكتب لها إجابة نموذجية.</h2>
+  <p>الرياضيات، الفيزياء والكيمياء، علوم الحياة والأرض، اللغة العربية، الفرنسية، الإنجليزية، الاجتماعيات، التربية الإسلامية، المعلوميات، الفلسفة.</p>
+</div></section>
 
 <!-- ============ الرحلة ============ -->
-<section class="sec journey paperbg" id="journey" data-tone="paper" style="padding-top:20px">
+<section class="sec journey paperbg" id="journey" data-tone="paper">
   <div class="in">
     <div class="head">
-      <span class="eyebrow">رحلة الورقة</span>
-      <h2 class="h2" style="margin-top:16px">ورقة واحدة، ستّ محطات.</h2>
-      <p class="sub">من الطابعة إلى ملف مسار. مرّر الصفحة لترى ما يفعله البرنامج بكل ورقة من أوراق قسمك.</p>
+      <h2 class="h2">ورقة واحدة، ستّ محطات.</h2>
+      <p class="sub">من الطابعة إلى ملف مسار، هذا ما يفعله البرنامج بكل ورقة من أوراق قسمك.</p>
     </div>
-    <div class="jgrid">
-      <div class="stagecol">
-        <div class="stage" id="stage" data-s="4" aria-hidden="true">
-          <div class="slot"><i></i></div>
-          <div class="sheet">
+    <ol class="jrows">
+      <li class="jrow"><div class="jtxt"><h3>تُطبع الورقة باسم صاحبها</h3><p>لكل تلميذ ورقته: الاسم والرقم والقسم ورمز QR، على وجه أو وجهين. ويمكنك توزيع نموذجين A وB في القسم، ونموذج مكيَّف لمن يحتاجه.</p></div><div class="stage" data-s="1" aria-hidden="true"><div class="slot"><i></i></div><div class="sheet">
             <div class="sh-head"><b></b><b></b><b></b></div>
-            <div class="sh-id"><span>N° 17 · 2APIC-3</span><span class="qr"></span></div>
+            <div class="sh-id"><span>N° 17, 2APIC-3</span><span class="qr"></span></div>
             <div class="sh-q" style="--i:0;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
             <div class="sh-q" style="--i:1;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
             <div class="sh-q" style="--i:2;--c:#D2261C;--cb:rgba(210,38,28,.07)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk bad">✗ 0</span></div>
             <div class="sh-q focus" style="--i:3;--c:#B26A00;--cb:rgba(244,183,64,.12)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk amb">?</span></div>
             <div class="corners"><i></i><i></i><i></i><i></i></div>
             <div class="beam"></div>
-          </div>
-          <span class="tagred tag1" style="top:2%;inset-inline-end:4%">طُبعت باسمه</span>
-          <div class="zoom">
+          </div></div></li>
+      <li class="jrow"><div class="jtxt"><h3>تُمسح الرزمة كما هي</h3><p>من ماسح الطابعة مباشرة أو من مجلد، ولعدة أقسام في جلسة واحدة. الصفحة المائلة تُقوَّم، والبيضاء تُستبعد وحدها.</p></div><div class="stage" data-s="2" aria-hidden="true"><div class="sheet">
+            <div class="sh-head"><b></b><b></b><b></b></div>
+            <div class="sh-id"><span>N° 17, 2APIC-3</span><span class="qr"></span></div>
+            <div class="sh-q" style="--i:0;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:1;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:2;--c:#D2261C;--cb:rgba(210,38,28,.07)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk bad">✗ 0</span></div>
+            <div class="sh-q focus" style="--i:3;--c:#B26A00;--cb:rgba(244,183,64,.12)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk amb">?</span></div>
+            <div class="corners"><i></i><i></i><i></i><i></i></div>
+            <div class="beam"></div>
+          </div></div></li>
+      <li class="jrow"><div class="jtxt"><h3>يعرف صاحب كل ورقة</h3><p>من رمز QR، أو من الرقم المكتوب، أو من ترتيب الرزمة إن كانت الأوراق مرتبة. وما يشك فيه يسألك عنه.</p></div><div class="stage" data-s="3" aria-hidden="true"><div class="sheet">
+            <div class="sh-head"><b></b><b></b><b></b></div>
+            <div class="sh-id"><span>N° 17, 2APIC-3</span><span class="qr"></span></div>
+            <div class="sh-q" style="--i:0;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:1;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:2;--c:#D2261C;--cb:rgba(210,38,28,.07)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk bad">✗ 0</span></div>
+            <div class="sh-q focus" style="--i:3;--c:#B26A00;--cb:rgba(244,183,64,.12)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk amb">?</span></div>
+            <div class="corners"><i></i><i></i><i></i><i></i></div>
+            <div class="beam"></div>
+          </div><div class="zoom">
             <h4>تعرّف على صاحب الورقة</h4>
             <div class="kv"><span>الرقم</span><b>17</b></div>
             <div class="kv"><span>القسم</span><b>2APIC-3</b></div>
             <div class="kv"><span>الفرض</span><b>الثاني</b></div>
             <div class="kv"><span>من</span><b>رمز QR ✓</b></div>
-          </div>
-          <div class="decide">
-            <h4>السؤال 4 · مشكوك فيه</h4>
+          </div></div></li>
+      <li class="jrow"><div class="jtxt"><h3>يصحّح كل سؤال في إطاره</h3><p>يقارن جواب كل سؤال بإجابتك النموذجية وسلّم تنقيطك، ثم يحكم: صحيح، أو جزئي، أو خطأ، أو «لست متأكدًا».</p></div><div class="stage" data-s="4" aria-hidden="true"><div class="sheet">
+            <div class="sh-head"><b></b><b></b><b></b></div>
+            <div class="sh-id"><span>N° 17, 2APIC-3</span><span class="qr"></span></div>
+            <div class="sh-q" style="--i:0;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:1;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:2;--c:#D2261C;--cb:rgba(210,38,28,.07)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk bad">✗ 0</span></div>
+            <div class="sh-q focus" style="--i:3;--c:#B26A00;--cb:rgba(244,183,64,.12)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk amb">?</span></div>
+            <div class="corners"><i></i><i></i><i></i><i></i></div>
+            <div class="beam"></div>
+          </div></div></li>
+      <li class="jrow"><div class="jtxt"><h3>الكلمة الأخيرة لك</h3><p>لا تراجع إلا ما شكّ فيه. ويتوقف بعد أول ثلاث أوراق لتتأكد أنه فهم إجابتك قبل أن يكمل القسم.</p></div><div class="stage" data-s="5" aria-hidden="true"><div class="sheet">
+            <div class="sh-head"><b></b><b></b><b></b></div>
+            <div class="sh-id"><span>N° 17, 2APIC-3</span><span class="qr"></span></div>
+            <div class="sh-q" style="--i:0;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:1;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:2;--c:#D2261C;--cb:rgba(210,38,28,.07)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk bad">✗ 0</span></div>
+            <div class="sh-q focus" style="--i:3;--c:#B26A00;--cb:rgba(244,183,64,.12)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk amb">?</span></div>
+            <div class="corners"><i></i><i></i><i></i><i></i></div>
+            <div class="beam"></div>
+          </div><div class="decide">
+            <h4>السؤال 4 يحتاج نظرتك</h4>
             <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="color:var(--mut)">نقطة مقترحة</span><span class="pts">1,5 / 3</span></div>
             <div class="row"><span>موافق</span><span>عدّل</span></div>
-          </div>
-          <span class="tagred tag5" style="bottom:30%;inset-inline-start:2%">القرار لك</span>
-          <div class="massar">
-            <div class="mh"><i></i>مسار · 2APIC-3 · الدورة الأولى</div>
+          </div><span class="tagred tag5" style="bottom:30%;inset-inline-start:2%">القرار لك</span></div></li>
+      <li class="jrow"><div class="jtxt"><h3>النقط في مسار</h3><p>يجهّز ملف مسار بالنقط في صفوفها الصحيحة، ومعه إحصاءات القسم وتقرير الامتحان.</p></div><div class="stage" data-s="6" aria-hidden="true"><div class="sheet">
+            <div class="sh-head"><b></b><b></b><b></b></div>
+            <div class="sh-id"><span>N° 17, 2APIC-3</span><span class="qr"></span></div>
+            <div class="sh-q" style="--i:0;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:1;--c:#2F8A45;--cb:rgba(47,138,69,.08)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk ok">✓ 2</span></div>
+            <div class="sh-q" style="--i:2;--c:#D2261C;--cb:rgba(210,38,28,.07)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk bad">✗ 0</span></div>
+            <div class="sh-q focus" style="--i:3;--c:#B26A00;--cb:rgba(244,183,64,.12)"><span class="ln"></span><span class="sc"></span><span class="fr"></span><span class="mk amb">?</span></div>
+            <div class="corners"><i></i><i></i><i></i><i></i></div>
+            <div class="beam"></div>
+          </div><div class="massar">
+            <div class="mh"><i></i>ملف مسار، القسم 2APIC-3</div>
             <table><thead><tr><th>الرقم</th><th>الاسم</th><th>الفرض 1</th><th>الفرض 2</th></tr></thead>
               <tbody>
                 <tr><td class="n">16</td><td>التلميذ 16</td><td class="n">12,25</td><td class="n">14</td></tr>
                 <tr class="hl"><td class="n">17</td><td>التلميذ 17</td><td class="n">15,5</td><td class="n new">17,5</td></tr>
                 <tr><td class="n">18</td><td>التلميذ 18</td><td class="n">9,75</td><td class="n">11,5</td></tr>
               </tbody></table>
-          </div>
-        </div>
-      </div>
-      <ol class="steps">
-        <li class="step" data-s="1"><span class="n">01</span><h3>تُطبع الورقة باسم صاحبها</h3><p>لكل تلميذ ورقته: الاسم والرقم والقسم ورمز QR. بنموذج A أو B، أو بنموذج مكيَّف لمن يحتاجه.</p><div class="chiprow"><span class="chip">نماذج متعددة في القسم</span><span class="chip">طباعة على الوجهين</span></div></li>
-        <li class="step" data-s="2"><span class="n">02</span><h3>تُمسح الرزمة كما هي</h3><p>من ماسح الطابعة مباشرة أو من مجلد، وجهًا أو وجهين. والصفحات البيضاء تُستبعد وحدها.</p><div class="chiprow"><span class="chip">تقويم الصفحة المائلة</span><span class="chip">أقسام متعددة في جلسة</span></div></li>
-        <li class="step" data-s="3"><span class="n">03</span><h3>يعرف صاحب كل ورقة</h3><p>من رمز QR، أو من الرقم المكتوب، أو من ترتيب الرزمة إن كانت الأوراق مرتبة. وما يشك فيه يسألك عنه.</p></li>
-        <li class="step on" data-s="4"><span class="n">04</span><h3>يصحّح كل سؤال في إطاره</h3><p>يقطع جواب كل سؤال ويقارنه بإجابتك النموذجية وسلّم تنقيطك: صحيح، جزئي، خطأ، أو «لست متأكدًا».</p><div class="chiprow"><span class="chip" style="color:#2F8A45">صحيح</span><span class="chip" style="color:#2D5BB5">جزئي</span><span class="chip" style="color:#D2261C">خطأ</span><span class="chip" style="color:#B26A00">للمراجعة</span></div></li>
-        <li class="step" data-s="5"><span class="n">05</span><h3>الكلمة الأخيرة لك</h3><p>لا تراجع إلا ما شكّ فيه. ويتوقف بعد أول ثلاث أوراق لتتأكد أنه فهم إجابتك قبل أن يكمل القسم.</p></li>
-        <li class="step" data-s="6"><span class="n">06</span><h3>النقط في مسار</h3><p>يجهّز ملف مسار بالنقط في صفوفها الصحيحة، ومعه إحصاءات القسم وتقرير الحراسة العامة.</p></li>
-      </ol>
-    </div>
+          </div></div></li>
+    </ol>
   </div>
 </section>
 
 <!-- ============ غرفة المراقبة ============ -->
 <section class="sec room night" id="room" data-tone="night">
-  <svg class="tear top" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#F4F2EC" d="M0 0H1200V18L1176 26 1150 15 1122 28 1096 17 1066 30 1040 19 1012 31 986 20 954 33 928 21 900 30 872 18 846 29 818 16 790 27 762 19 734 32 706 20 678 28 650 16 622 30 594 21 566 33 538 19 510 27 482 15 454 29 426 20 398 31 370 18 342 28 314 17 286 30 258 21 230 32 202 19 174 28 146 16 118 29 90 20 62 31 34 18 0 27Z"/></svg>
+  <svg class="tear top" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFFFFF" d="M0 0H1200V18L1176 26 1150 15 1122 28 1096 17 1066 30 1040 19 1012 31 986 20 954 33 928 21 900 30 872 18 846 29 818 16 790 27 762 19 734 32 706 20 678 28 650 16 622 30 594 21 566 33 538 19 510 27 482 15 454 29 426 20 398 31 370 18 342 28 314 17 286 30 258 21 230 32 202 19 174 28 146 16 118 29 90 20 62 31 34 18 0 27Z"/></svg>
   <div class="in">
-    <span class="eyebrow">غرفة المراقبة</span>
-    <h2 class="h2" style="margin-top:16px;max-width:18ch">حتى ستة مصححين يعملون معك، وترى كل سؤال وهو يُقرأ.</h2>
+    <h2 class="h2" style="max-width:18ch">حتى ستة مصححين يعملون معك، وترى كل سؤال وهو يُقرأ.</h2>
     <p class="sub">قسمك كله في دقائق. والتصحيح لا يختفي في صندوق أسود: أمامك الورقة، والسؤال الذي يُقرأ الآن، والنقطة لحظة وضعها.</p>
 
-    <div class="stats">
-      <div class="stat hot"><b>≈ 3<small>دقائق</small></b><span>لقسم كامل من 40 ورقة، من أول سؤال إلى آخر نقطة.</span></div>
-      <div class="stat"><b>480</b><span>جوابًا تقريبًا في القسم، يُقرأ كل واحد منها وحده.</span></div>
-      <div class="stat"><b>6</b><span>مصححين كحد أقصى، تختار عددهم حسب جهازك وخدمتك.</span></div>
-    </div>
-    <p class="statnote">من تجربة حقيقية يوم 2 دجنبر 2026: فرض من ورقة واحدة (صفحتان) صُحّح في أربعة أقسام، بين 3 و3,2 دقائق للقسم.</p>
+    <p class="proof"><b>نحو 3 دقائق لقسم من 40 ورقة.</b> من تجربة حقيقية يوم 2 دجنبر 2026: فرض من ورقة واحدة (صفحتان) صُحّح في أربعة أقسام، بين 3 و3,2 دقائق للقسم.</p>
 
     <div class="console">
       <div class="ctop">
-        <b>التصحيح المباشر · الفرض الثاني · 2APIC-3</b><span class="sp"></span>
+        <b>الفرض الثاني، القسم 2APIC-3</b><span class="sp"></span>
         <span class="timer"><i></i><span id="cTime">02:08</span></span>
         <span class="pct" id="cPct">64%</span><span class="cbar"><i id="cBar"></i></span>
         <span class="cchip">الأوراق <b id="cPap">25 / 40</b></span>
@@ -717,15 +826,16 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
       <div class="names" id="names"><span class="lbl">انتهت:</span></div>
       <div id="nmNote" aria-live="polite"></div>
     </div>
+    <p class="shotnote">محاكاة مسرّعة لهذه التجربة، والنقط الظاهرة فيها أمثلة.</p>
 
     <div class="rgrid">
       <div class="feat">
-        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span><span><h3>رأي ثانٍ عند الشك</h3><p>إذا تردّد النموذج الأول، يقرأ نموذج أقوى السؤال نفسه. وإن اختلفا كثيرًا يصلك السؤال لتحكم.</p></span></div>
-        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span><h3>يتوقف بعد ثلاث أوراق</h3><p>يصحّح أول ثلاث أوراق ثم ينتظرك، لتتأكد أنه فهم إجابتك النموذجية قبل أن يكمل القسم كله.</p></span></div>
-        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><h3>راجع وهو يعمل</h3><p>اضغط رقم أي ورقة انتهت لتفتحها وتراجعها، والتصحيح مستمر في الخلفية.</p></span></div>
+        <div><h3>رأي ثانٍ عند الشك</h3><p>إذا تردّد النموذج الأول، يقرأ نموذج أقوى السؤال نفسه. وإن اختلفا كثيرًا يصلك السؤال لتحكم.</p></div>
+        <div><h3>يتوقف بعد ثلاث أوراق</h3><p>يصحّح أول ثلاث أوراق ثم ينتظرك، لتتأكد أنه فهم إجابتك النموذجية قبل أن يكمل القسم كله.</p></div>
+        <div><h3>راجع وهو يعمل</h3><p>اضغط رقم أي ورقة انتهت لتفتحها وتراجعها، والتصحيح مستمر في الخلفية.</p></div>
       </div>
       <div class="modes">
-        <h3>درجة الدقة <span class="soon">قريبًا</span></h3>
+        <h3>درجة الدقة</h3>
         <div class="seg" role="group" aria-label="درجة الدقة">
           <button type="button" data-mode="eco" aria-pressed="false">التوفير</button>
           <button type="button" data-mode="bal" aria-pressed="true">متوازن</button>
@@ -743,17 +853,16 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
 <!-- ============ الخصوصية ============ -->
 <section class="sec priv night" id="privacy" data-tone="night">
   <div class="in">
-    <span class="eyebrow">الخصوصية</span>
-    <h2 class="big" style="margin-top:18px">الأسماء <em>لا تغادر</em> حاسوبك.</h2>
+    <h2 class="big">الأسماء لا تغادر حاسوبك.</h2>
     <p class="sub">اللوائح والأسماء والنقط والتقارير تبقى على جهازك. لا يخرج إلا قصاصة جواب واحدة، بلا اسم ولا رقم، لتُقرأ ثم تعود نتيجتها.</p>
     <div class="flowsvg">
-      <svg viewBox="0 0 960 300" role="img" aria-label="رسم: من حاسوب الأستاذ تُقصّ الترويسة ويبقى الاسم، ولا تخرج إلا قصاصة الجواب إلى خدمة الذكاء الاصطناعي، ثم تعود النتيجة" direction="rtl">
-        <defs><linearGradient id="lng" x1="0" x2="1"><stop offset="0" stop-color="#FF6B5E" stop-opacity=".1"/><stop offset=".5" stop-color="#FF6B5E" stop-opacity=".7"/><stop offset="1" stop-color="#FF6B5E" stop-opacity=".1"/></linearGradient></defs>
+      <svg class="fpc" viewBox="0 0 960 300" role="img" aria-label="رسم: من حاسوب الأستاذ تُقصّ الترويسة ويبقى الاسم، ولا تخرج إلا قصاصة الجواب إلى خدمة الذكاء الاصطناعي، ثم تعود النتيجة" direction="rtl">
+        
         <!-- حاسوب الأستاذ -->
         <rect x="690" y="46" width="230" height="150" rx="14" fill="#1C1B21" stroke="#2B2A31"/>
         <rect x="704" y="60" width="202" height="122" rx="6" fill="#FBFAF6"/>
         <rect x="716" y="70" width="178" height="24" rx="3" fill="#EDE7DF"/>
-        <text x="805" y="87" text-anchor="middle" font-size="12" fill="#1d1a17" direction="ltr">Élève 17 · 2APIC-3</text>
+        <text x="805" y="87" text-anchor="middle" font-size="12" fill="#1d1a17" direction="ltr">Élève 17, 2APIC-3</text>
         <line x1="708" y1="102" x2="902" y2="102" stroke="#FF6B5E" stroke-width="2" stroke-dasharray="6 5"/>
         <g transform="translate(902 96)" fill="none" stroke="#FF6B5E" stroke-width="2"><circle cx="-4" cy="-6" r="4"/><circle cx="-4" cy="8" r="4"/><path d="M0 -4l14 10M0 6l14 -10"/></g>
         <rect x="716" y="114" width="178" height="56" rx="5" fill="none" stroke="#3FCB7B" stroke-width="2"/>
@@ -762,21 +871,29 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
         <text x="805" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#EFECF3">حاسوبك</text>
         <text x="805" y="270" text-anchor="middle" font-size="13" fill="#9A96A3">الأسماء، اللوائح، النقط، الأوراق كاملة</text>
         <!-- الخط -->
-        <line x1="680" y1="142" x2="260" y2="142" stroke="url(#lng)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-        <text x="470" y="200" text-anchor="middle" font-size="13.5" fill="#FFB3AC">قصاصة جواب واحدة · بلا اسم ولا رقم</text>
+        <line x1="680" y1="142" x2="260" y2="142" stroke="#6b6872" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <text x="470" y="200" text-anchor="middle" font-size="13.5" fill="#FFB3AC">قصاصة جواب واحدة، بلا اسم ولا رقم</text>
         <!-- القصاصة المتنقلة -->
-        <g class="crop">
+        <g transform="translate(-176 0)">
           <rect x="606" y="118" width="80" height="48" rx="6" fill="#FBFAF6" stroke="#3FCB7B" stroke-width="2"/>
           <path d="M614 145c8-8 12 6 20 0s12 6 20-2 12 6 22 0" fill="none" stroke="#2348A8" stroke-width="2" stroke-linecap="round"/>
-          <g class="res"><rect x="652" y="104" width="38" height="20" rx="6" fill="#2F8A45"/><text x="671" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" direction="ltr">✓ 2</text></g>
+          <g><rect x="652" y="104" width="38" height="20" rx="6" fill="#2F8A45"/><text x="671" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" direction="ltr">✓ 2</text></g>
         </g>
         <!-- الخدمة -->
         <circle cx="160" cy="142" r="78" fill="#17161B" stroke="#2B2A31"/>
         <circle cx="160" cy="142" r="56" fill="none" stroke="#FF6B5E" stroke-opacity=".35" stroke-dasharray="3 6"/>
-        <path d="M160 112l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#FF6B5E"/>
+        <g fill="none" stroke="#EFECF3" stroke-width="2"><rect x="126" y="106" width="68" height="72" rx="6"/><path d="M126 130h68M126 154h68"/></g><g fill="#3FCB7B"><circle cx="138" cy="118" r="3"/><circle cx="138" cy="142" r="3"/><circle cx="138" cy="166" r="3"/></g>
         <text x="160" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#EFECF3">خدمة الذكاء الاصطناعي</text>
         <text x="160" y="270" text-anchor="middle" font-size="13" fill="#9A96A3">تقرأ القصاصة وتقترح النقطة</text>
       </svg>
+      <svg class="fph" viewBox="0 0 340 520" role="img" aria-label="من حاسوبك تخرج قصاصة جواب واحدة بلا اسم ولا رقم، ثم تعود نتيجتها" direction="rtl">
+        <rect x="55" y="16" width="230" height="150" rx="10" fill="#1C1B21" stroke="#2B2A31"/><rect x="69" y="30" width="202" height="122" rx="4" fill="#fff"/><rect x="81" y="40" width="178" height="24" rx="3" fill="#ECECEE"/>
+        <text x="170" y="57" text-anchor="middle" font-size="13" fill="#1d1a17" direction="ltr">Élève 17, 2APIC-3</text><path d="M73 72h194" stroke="#FF6B5E" stroke-width="2" stroke-dasharray="6 5"/><rect x="81" y="84" width="178" height="56" rx="4" fill="none" stroke="#3FCB7B" stroke-width="2"/><path d="M91 116c14-12 22 8 34 0s20 8 34-2 20 8 34 0 18 6 30-2" fill="none" stroke="#2348A8" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="170" y="194" text-anchor="middle" font-size="17" font-weight="600" fill="#EFECF3">حاسوبك</text><text x="170" y="216" text-anchor="middle" font-size="13.5" fill="#A9A5B1">الأسماء، اللوائح، النقط، الأوراق كاملة</text>
+        <path d="M170 232v122" stroke="#6b6872" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><rect x="125" y="262" width="90" height="50" rx="4" fill="#fff" stroke="#3FCB7B" stroke-width="2"/><path d="M137 290c8-8 12 6 20 0s12 6 20-2 12 6 22 0" fill="none" stroke="#2348A8" stroke-width="2" stroke-linecap="round"/>
+        <text x="170" y="336" text-anchor="middle" font-size="13.5" fill="#FFB3AC" stroke="#121115" stroke-width="6" paint-order="stroke">قصاصة واحدة، بلا اسم ولا رقم</text>
+        <g fill="none" stroke="#EFECF3" stroke-width="2"><rect x="136" y="366" width="68" height="72" rx="6"/><path d="M136 390h68M136 414h68"/></g><g fill="#3FCB7B"><circle cx="148" cy="378" r="3"/><circle cx="148" cy="402" r="3"/><circle cx="148" cy="426" r="3"/></g>
+        <text x="170" y="468" text-anchor="middle" font-size="17" font-weight="600" fill="#EFECF3">خدمة الذكاء الاصطناعي</text><text x="170" y="490" text-anchor="middle" font-size="13.5" fill="#A9A5B1">تقرأ القصاصة وتقترح النقطة</text></svg>
     </div>
     <div class="three">
       <div><b>الترويسة تُقصّ أولًا</b>الاسم والرقم والقسم لا تُرسل أبدًا مع القصاصة.</div>
@@ -789,14 +906,13 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
 <!-- ============ البرنامج كما هو ============ -->
 <section class="sec app night" id="app" data-tone="night">
   <div class="in">
-    <span class="eyebrow">البرنامج كما هو</span>
-    <h2 class="h2" style="margin-top:16px;max-width:16ch">لا رسومات هنا. هذه شاشات البرنامج نفسه.</h2>
+    <h2 class="h2" style="max-width:16ch">لا رسومات هنا. هذه شاشات البرنامج نفسه.</h2>
     <div class="appgrid">
       <div class="tabs" role="tablist" aria-label="شاشات البرنامج">
-        <button class="tab on auto" type="button" role="tab" aria-selected="true" data-t="0"><span class="k">01</span><b>الإجابات النموذجية</b><small>اضغط على سؤال في صورة الامتحان واكتب جوابه بشريط الرموز، ومعه ملاحظاتك العامة للتصحيح.</small><i class="bar"></i></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-t="1"><span class="k">02</span><b>التصحيح المباشر</b><small>المصححون يعملون أمامك، والأوراق المنتهية تظهر أسماؤها فتراجع أيًّا منها والتصحيح مستمر.</small><i class="bar"></i></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-t="2"><span class="k">03</span><b>مراجعة الورقة</b><small>كل سؤال بلون حكمه ونقطته، والمجموع في الأعلى، وتعدّل أي نقطة بضغطة.</small><i class="bar"></i></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-t="3"><span class="k">04</span><b>مركز الإحصاء</b><small>معدل القسم وتوزيع النقط وأصعب الأسئلة، وتقرير الحراسة العامة جاهز للطباعة.</small><i class="bar"></i></button>
+        <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="0"><b>الإجابات النموذجية</b><small>اضغط على سؤال في صورة الامتحان واكتب جوابه بشريط الرموز، ومعه ملاحظاتك العامة للتصحيح.</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="1"><b>التصحيح المباشر</b><small>المصححون يعملون أمامك، والأوراق المنتهية تظهر أسماؤها فتراجع أيًّا منها والتصحيح مستمر.</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="2"><b>مراجعة الورقة</b><small>كل سؤال بلون حكمه ونقطته، والمجموع في الأعلى، وتعدّل أي نقطة بضغطة.</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="3"><b>مركز الإحصاء</b><small>معدل القسم وتوزيع النقط وأصعب الأسئلة، وتقرير الامتحان جاهز للطباعة.</small></button>
       </div>
       <div>
         <div class="device">
@@ -812,20 +928,16 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
       </div>
     </div>
     <div class="apps3" id="apps">
-      <span class="eyebrow">تطبيقات الهاتف</span>
-      <h2 class="h2" style="margin-top:16px;max-width:18ch">ثلاثة تطبيقات: اثنان لك، وواحد لتلميذك.</h2>
+      <h2 class="h2" style="max-width:18ch">ثلاثة تطبيقات: اثنان لك، وواحد لتلميذك.</h2>
       <p class="sub">للأندرويد. ويمكنك استعمال تطبيقي الأستاذ من هاتفك وحده، ثم تربطهما بالحاسوب متى شئت.</p>
       <div class="a3">
-        <article class="a3c"><div class="ph"><img src="shots/app-icorrected.jpg" width="560" height="1120" alt="تطبيق iCorrected: تسجيل غياب قسم بالصوت، مع عدد الحاضرين والغائبين" loading="lazy"></div>
-          <div class="a3h"><i>iC</i><div><b><bdi>iCorrected</bdi></b><small>رفيق الأستاذ في القسم</small></div></div>
-          <ul><li>تتابع التصحيح ونقط تلاميذك مباشرة</li><li>تسجّل الغياب بصوتك: تقول الاسم فيُسجَّل</li><li>الضبط وتقاريره، ومراقبة الدفاتر والأدوات والواجبات</li></ul></article>
-        <article class="a3c"><div class="ph"><img src="shots/app-daftar.jpg" width="560" height="1120" alt="تطبيق دفتر النصوص: حصص اليوم مع الدرس المقترح لكل قسم" loading="lazy"></div>
-          <div class="a3h"><img src="shots/logo-daftar.svg" alt=""><div><b>دفتر النصوص</b><small>دروسك مدوّنة في حينها</small></div></div>
-          <ul><li>يقترح درس كل حصة، وتؤكده بضغطة</li><li>يقرأ استعمال الزمن من صورة، ويذكّرك بعد كل حصة</li><li>يطبع الدفتر كاملًا بالعربية أو الفرنسية</li></ul></article>
-        <article class="a3c"><div class="ph"><img src="shots/app-student.jpg" width="560" height="1106" alt="تطبيق IC Student: نقطة الفرض وما أخطأ فيه التلميذ مع الشرح" loading="lazy"></div>
-          <div class="a3h"><img src="shots/logo-student.svg" alt=""><div><b><bdi>IC Student</bdi></b><small>لتلميذك</small></div></div>
-          <ul><li>يرى نتيجته حين تنشرها، وما أخطأ فيه ولماذا</li><li>تمارين يومية من أخطائه، تتغيّر أعدادها كل صباح</li><li>يدخل برمز تسلّمه أنت إياه</li></ul>
-          <a class="btn ghost" data-nt href="/student/">فتح فضاء التلميذ</a></article>
+        <article class="a3c"><div class="ph"><img src="shots/app-icorrected.jpg" width="560" height="1120" alt="تطبيق iCorrected: تسجيل غياب قسم بالصوت، مع عدد الحاضرين والغائبين" loading="lazy"></div><div class="a3t"><div class="a3h"><i>iC</i><div><b><bdi>iCorrected</bdi></b><small>رفيق الأستاذ في القسم</small></div></div>
+          <ul><li>تتابع التصحيح ونقط تلاميذك مباشرة</li><li>تسجّل الغياب بصوتك: تقول الاسم فيُسجَّل</li><li>الضبط وتقاريره، ومراقبة الدفاتر والأدوات والواجبات</li></ul></div></article>
+        <article class="a3c"><div class="ph"><img src="shots/app-daftar.jpg" width="560" height="1120" alt="تطبيق دفتر النصوص: حصص اليوم مع الدرس المقترح لكل قسم" loading="lazy"></div><div class="a3t"><div class="a3h"><img src="shots/logo-daftar.svg" alt=""><div><b>دفتر النصوص</b><small>دروسك مدوّنة في حينها</small></div></div>
+          <ul><li>يقترح درس كل حصة، وتؤكده بضغطة</li><li>يقرأ استعمال الزمن من صورة، ويذكّرك بعد كل حصة</li><li>يطبع الدفتر كاملًا بالعربية أو الفرنسية</li></ul></div></article>
+        <article class="a3c"><div class="ph"><img src="shots/app-student.jpg" width="560" height="1106" alt="تطبيق IC Student: نقطة الفرض وما أخطأ فيه التلميذ مع الشرح" loading="lazy"></div><div class="a3t"><div class="a3h"><img src="shots/logo-student.svg" alt=""><div><b><bdi>IC Student</bdi></b><small>لتلميذك</small></div></div>
+          <ul><li>يرى نتيجته حين تنشرها، وما أخطأ فيه ولماذا</li><li>تمارين يومية من أخطائه، تتغيّر أعدادها كل صباح</li><li>يفعّل حسابه برمز يصله في بريده، ولا يرى نقطة قبل موافقتك</li></ul>
+          <a class="tl" data-nt href="/student/">افتح فضاء التلميذ</a></div></article>
       </div>
       <p class="shotnote">لقطات حقيقية من التطبيقات ببيانات تجريبية.</p>
     </div>
@@ -836,8 +948,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
 <section class="sec details paperbg" id="details" data-tone="paper">
   <svg class="tear top" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#0C0B0E" d="M0 0H1200V22L1172 31 1146 19 1118 33 1092 21 1062 34 1036 23 1008 35 982 24 950 37 924 25 896 34 868 22 842 33 814 20 786 31 758 23 730 36 702 24 674 32 646 20 618 34 590 25 562 37 534 23 506 31 478 19 450 33 422 24 394 35 366 22 338 32 310 21 282 34 254 25 226 36 198 23 170 32 142 20 114 33 86 24 58 35 30 22 0 31Z"/></svg>
   <div class="in">
-    <span class="eyebrow">التفاصيل</span>
-    <h2 class="h2" style="margin-top:16px">تفاصيل لا ينتبه لها إلا أستاذ.</h2>
+    <h2 class="h2">تفاصيل لا ينتبه لها إلا أستاذ.</h2>
     <div class="bento">
       <article class="tile t7">
         <h3>النموذج المكيَّف</h3>
@@ -856,13 +967,13 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
       </article>
       <article class="tile t4">
         <h3>تطبيق الهاتف</h3>
-        <p>تابع التصحيح وراجع من هاتفك على الواي فاي نفسه، ويصلك إشعار حين ينتهي.</p>
+        <p>تابع التصحيح وعدّل النقط من هاتفك، ويصلك إشعار حين ينتهي.</p>
         <div class="vis" aria-hidden="true"><div class="phone"><div class="scr"><div class="tm">10:42</div><div class="nt"><b><i></i>iCorrected</b>انتهى تصحيح 2APIC-3: سبع أوراق تنتظر نظرتك.</div></div></div></div>
       </article>
       <article class="tile t4">
-        <h3>تقرير الحراسة العامة</h3>
-        <p>صفحة واحدة: المعدل والتوزيع والتلاميذ الذين يحتاجون دعمًا، بتوقيعك وتوقيع الحراسة.</p>
-        <div class="vis" aria-hidden="true"><div class="a4"><span class="st">إلى الحراسة العامة</span><div class="kp"><i></i><i></i><i></i><i></i></div><div class="dist"><i style="width:18%;background:#D2261C"></i><i style="width:32%;background:#F4B740"></i><i style="width:34%;background:#3FCB7B"></i><i style="width:16%;background:#2D5BB5"></i></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:72%"></div></div></div>
+        <h3>تقرير الامتحان</h3>
+        <p>صفحة واحدة: المعدل والتوزيع والتلاميذ الذين يحتاجون دعمًا، بتوقيعك.</p>
+        <div class="vis" aria-hidden="true"><div class="a4"><span class="st">تقرير الامتحان</span><div class="kp"><i></i><i></i><i></i><i></i></div><div class="dist"><i style="width:18%;background:#D2261C"></i><i style="width:32%;background:#F4B740"></i><i style="width:34%;background:#3FCB7B"></i><i style="width:16%;background:#2D5BB5"></i></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:72%"></div></div></div>
       </article>
       <article class="tile t12">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center">
@@ -878,7 +989,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
 <section class="sec pricing paperbg" id="pricing" data-tone="paper" style="padding-top:0">
   <div class="in">
     <div class="head">
-      <div><span class="eyebrow">الأسعار</span><h2 class="h2" style="margin-top:16px">ادفع على قدر ما تصحّح.</h2><p class="sub">اختر درجة الدقة لترى كم ورقة تكفيها كل باقة.</p></div>
+      <div><h2 class="h2">ادفع على قدر ما تصحّح.</h2><p class="sub">اختر درجة الدقة لترى كم ورقة تكفيها كل باقة.</p></div>
       <div class="seg" role="group" aria-label="درجة الدقة في الأسعار">
         <button type="button" data-mode="eco" aria-pressed="false">التوفير</button>
         <button type="button" data-mode="bal" aria-pressed="true">متوازن</button>
@@ -891,11 +1002,11 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
         <ul><li>كل مزايا التصحيح</li><li>التصحيح اليدوي بلا حدود</li><li>متابعة التصحيح من هاتفك</li></ul>
         <a class="btn ghost" data-out href="/account/#signup">أنشئ حسابك</a></div>
       <div class="plan feat2"><span class="badge">الأنسب للأستاذ</span><h3>باقة 100</h3>
-        <div class="price"><b>100</b><span>درهم · 100 CC</span><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ann" id="priceCirc" d="M150 10 C 196 22 198 76 120 90 C 50 100 6 80 8 50 C 10 20 70 6 130 8 C 150 9 166 14 176 22" style="stroke:#FF6B5E;stroke-width:2.4"/></svg></div>
+        <div class="price"><b>100</b><span>درهم مقابل 100 CC</span></div>
         <div><span class="cap" data-cc="100">140</span> <span class="capl">ورقة تقريبًا</span></div>
         <ul><li>تشحن متى شئت، بلا اشتراك</li><li>لا ينتهي رصيدك بنهاية الشهر</li><li>دعم بالعربية</li></ul>
         <a class="btn red" data-out href="/account/#signup">أنشئ حسابك ثم اشحن</a><a class="btn red" data-t href="/account/#topup">اشحن رصيدك</a></div>
-      <div class="plan"><h3>باقة 200</h3><div class="price"><b>200</b><span>درهم · 200 CC</span></div>
+      <div class="plan"><h3>باقة 200</h3><div class="price"><b>200</b><span>درهم مقابل 200 CC</span></div>
         <div><span class="cap" data-cc="200">270</span> <span class="capl">ورقة تقريبًا</span></div>
         <ul><li>تشحن متى شئت، بلا اشتراك</li><li>تكفي أقسامًا عدة في الدورة</li><li>دعم بالعربية</li></ul>
         <a class="btn ghost" data-out href="/account/#signup">أنشئ حسابك ثم اشحن</a><a class="btn ghost" data-t href="/account/#topup">اشحن رصيدك</a></div>
@@ -914,7 +1025,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
 <!-- ============ الأسئلة ============ -->
 <section class="sec paperbg" id="faq" data-tone="paper" style="padding-top:0">
   <div class="in faq">
-    <div><span class="eyebrow">أسئلة</span><h2 class="h2" style="margin-top:16px">ما يسأله الأساتذة أولًا.</h2></div>
+    <div><h2 class="h2">ما يسأله الأساتذة أولًا.</h2></div>
     <div>
       <details open><summary>هل يعمل دون إنترنت؟</summary><p>الطباعة والمسح والتعرف على الأوراق والتصحيح اليدوي والإحصاء تعمل كلها دون إنترنت. التصحيح بالذكاء الاصطناعي وحده يحتاجه.</p></details>
       <details><summary>هل يصحّح غير الرياضيات؟</summary><p>نعم. يصحّح أي مادة تكتب لها إجابة نموذجية وسلّم تنقيط: الرياضيات والعلوم واللغات والاجتماعيات وغيرها.</p></details>
@@ -930,19 +1041,15 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
 
 <!-- ============ النهاية ============ -->
 <section class="sec final night" id="start" data-tone="night">
-  <svg class="tear top" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#F4F2EC" d="M0 0H1200V18L1176 26 1150 15 1122 28 1096 17 1066 30 1040 19 1012 31 986 20 954 33 928 21 900 30 872 18 846 29 818 16 790 27 762 19 734 32 706 20 678 28 650 16 622 30 594 21 566 33 538 19 510 27 482 15 454 29 426 20 398 31 370 18 342 28 314 17 286 30 258 21 230 32 202 19 174 28 146 16 118 29 90 20 62 31 34 18 0 27Z"/></svg>
+  <svg class="tear top" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFFFFF" d="M0 0H1200V18L1176 26 1150 15 1122 28 1096 17 1066 30 1040 19 1012 31 986 20 954 33 928 21 900 30 872 18 846 29 818 16 790 27 762 19 734 32 706 20 678 28 650 16 622 30 594 21 566 33 538 19 510 27 482 15 454 29 426 20 398 31 370 18 342 28 314 17 286 30 258 21 230 32 202 19 174 28 146 16 118 29 90 20 62 31 34 18 0 27Z"/></svg>
   <div class="in">
     <h2>فرضك القادم،<br>صحّحه مع iCorrected.</h2>
-    <svg class="score" id="finalScore" viewBox="0 0 520 190" role="img" aria-label="عشرون على عشرين بالقلم الأحمر" style="direction:ltr">
-      <text class="annt" data-o="1" x="260" y="140" text-anchor="middle" font-size="150" style="fill:#FF5B4F;stroke:#FF5B4F">20/20</text>
-      <path class="ann" data-o="2" d="M420 30 C 500 60 492 168 270 178 C 70 184 14 140 26 92 C 38 40 160 14 300 16 C 360 17 400 24 432 36" style="stroke:#FF5B4F;stroke-width:3"/>
-    </svg>
-    <p class="sub" data-out style="margin:28px auto 0">أنشئ حسابك في دقيقة، وأكّد بريدك، ثم حمّل البرنامج.</p>
+    <p class="sub" data-out >أنشئ حسابك في دقيقة، وأكّد بريدك، ثم حمّل البرنامج.</p>
     <div class="fcta"><a class="btn red" data-in data-home data-hometxt href="/account/">افتح حسابي</a><a class="btn red" data-out href="/account/#signup" id="fGo"><span>أنشئ حسابك واحصل على <b data-gpn>5</b> أوراق مجانًا</span></a></div>
     <p class="fsub" data-out>لديك حساب؟ <a href="/account/">ادخل إلى حسابك</a></p>
     <footer>
       <a class="logo" href="#top"><i>iC</i>iCorrected</a><span class="sp"></span>
-      <span>© 2026 iCorrected</span><span>آخر تحديث: 6 دجنبر 2026</span><a href="/account/" data-home>حسابي</a><a href="/legal/privacy/">سياسة الخصوصية</a><a href="/legal/terms/">الشروط</a><a href="#start">اتصل بنا</a>
+      <span>© 2026 iCorrected</span><span>آخر تحديث: 31 دجنبر 2026</span><a href="/account/" data-home>حسابي</a><a href="/legal/privacy/">سياسة الخصوصية</a><a href="/legal/terms/">الشروط</a><a href="mailto:support@icorrected.ma">اتصل بنا</a>
     </footer>
   </div>
 </section>
@@ -991,31 +1098,25 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
   }
   const hero = $('#heroSheet'), pen = $('#pen');
   const runHero = () => { hero.dataset.run = String(Date.now()); write(hero, pen, hero.dataset.run); };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(runHero, 350));
   $('#replay').onclick = runHero;
-  /* خط تحت «الشاي» */
-  const tea = $('#tea'); if (tea && !RM) { const L = tea.getTotalLength(); tea.style.strokeDasharray = L; tea.style.strokeDashoffset = L;
-    setTimeout(() => tween(900, k => tea.style.strokeDashoffset = L * (1 - k)), 600); }
-
-  /* الرحلة: الخطوة التي في منتصف الشاشة تقود المسرح */
-  const stage = $('#stage'), steps = $$('.step');
-  const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-    steps.forEach(s => s.classList.toggle('on', s === e.target)); stage.dataset.s = e.target.dataset.s; }), {rootMargin: '-46% 0px -46% 0px'});
-  steps.forEach(s => io2.observe(s));
+  /* البطل: تقريب بطيء واحد للورقة مع التمرير، ويتوقف لمن طلب تقليل الحركة */
+  const hp = $('#hPaper'), top = $('#top'); let tick = 0;
+  const zoom = () => { tick = 0; const k = Math.min(1, Math.max(0, scrollY / Math.max(1, top.offsetHeight - innerHeight * .35)));
+    hp.style.transform = `scale(${(1 + k * .22).toFixed(4)})`; };
+  if (!RM) { addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(zoom); }, {passive: true}); zoom(); }
+  /* زر الشريط العلوي يظهر بعد البطل فقط: زر رئيسي واحد في أول الصفحة */
+  new IntersectionObserver(es => nav.classList.toggle('top', es[0].isIntersecting), {rootMargin: '-90px 0px 0px 0px'}).observe($('.hbar'));
 
   /* الحركة الدائمة تعمل فقط حين يكون القسم ظاهرًا */
   const io3 = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)), {threshold: .08});
-  $$('.room,.priv,.app').forEach(s => io3.observe(s));
+  $$('.room').forEach(s => io3.observe(s));
 
-  /* شاشات البرنامج: تتبدل وحدها كل 6.5 ثوانٍ حتى يضغط الزائر تبويبًا */
-  const tabs = $$('.tab'), shots = $$('.screen img'); let ti = 0, autoT = !RM;
-  const showTab = i => { ti = i;
-    tabs.forEach((t, k) => { const on = k === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on));
-      t.classList.remove('auto'); if (on && autoT) { void t.offsetWidth; t.classList.add('auto'); } });
+  /* شاشات البرنامج: واحدة كل مرة، يختارها الزائر */
+  const tabs = $$('.tab'), shots = $$('.screen img'); 
+  const showTab = i => {
+    tabs.forEach((t, k) => { const on = k === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
     shots.forEach((m, k) => m.classList.toggle('on', k === i)); };
-  tabs.forEach((t, i) => t.onclick = () => { autoT = false; showTab(i); });
-  if (!RM) setInterval(() => { if (autoT && $('#app').classList.contains('run')) showTab((ti + 1) % tabs.length); }, 6500);
-  if (RM) tabs.forEach(t => t.classList.remove('auto'));
+  tabs.forEach((t, i) => t.onclick = () => showTab(i));
   const stop = $('#stopBtn'); stop.onclick = () => { const on = $('#room').classList.toggle('hold');
     stop.textContent = on ? 'استئناف' : 'إيقاف'; stop.setAttribute('aria-pressed', on); };
 
@@ -1041,7 +1142,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
   const names = $('#names'), note = $('#nmNote');
   [[3, '12,5'], [5, '16'], [6, '9,25', 1], [8, '14'], [11, '18,5'], [12, '11'], [14, '7,5', 1], [15, '15'], [19, '13,25'], [21, '17'], [22, '10,5', 1], [23, '19']].forEach(([n, g, a]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'nb' + (a ? ' amb' : '');
-    b.innerHTML = `<i></i>${String(n).padStart(2, '0')} · <b>${g}</b>`;
+    b.innerHTML = `<i></i>${String(n).padStart(2, '0')} <b>${g}</b>`;
     b.onclick = () => { note.textContent = a ? `الورقة ${n}: فيها سؤال ينتظر نظرتك. في البرنامج تُفتح هنا للمراجعة والتصحيح مستمر.` : `الورقة ${n}: صُحّحت كلها. في البرنامج تُفتح هنا للمراجعة والتصحيح مستمر.`; };
     names.appendChild(b); });
 
@@ -1050,6 +1151,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
   let CCM = {eco: 23, bal: 21, pre: 21}, COST = {};   /* CC لكل دولار في كل وضع (تُستبدل بالقيم المعتمدة من لوحة الإدارة) */
   const costs = () => { for (const k in USD) COST[k] = USD[k] * CCM[k]; };
   costs(); let MODE = 'eco';
+  const hc = $('#hCost'), hcost = () => { const n = Math.max(1, Math.round(COST.eco * 40)); hc.textContent = n; hc.nextSibling.textContent = n > 2 && n < 11 ? ' دراهم' : ' درهمًا'; }; hcost();
   const WHO = {eco: 'نموذج سريع، ونادرًا ما يستعين بالأقوى', bal: 'نموذج سريع، وأقوى للحالات الصعبة', pre: 'النموذج الأقوى لأغلب الأسئلة'};
   const DOTS = {eco: 3, bal: 4, pre: 5};
   const fmt = v => v.toFixed(2).replace('.', ',');
@@ -1057,7 +1159,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
     if (RM) { el.textContent = to; return; } tween(600, k => el.textContent = Math.round(from + (to - from) * k)); }
   function setMode(m) {
     $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
-    $('#mCost').textContent = '≈ ' + fmt(COST[m]) + ' درهم للورقة · القسم (40 ورقة) ≈ ' + Math.max(1, Math.round(COST[m] * 40)) + ' درهم'; $('#mWho').textContent = WHO[m];
+    $('#mCost').textContent = '≈ ' + fmt(COST[m]) + ' درهم للورقة، ونحو ' + Math.max(1, Math.round(COST[m] * 40)) + ' درهم للقسم (40 ورقة)'; $('#mWho').textContent = WHO[m];
     $$('#mDots i').forEach((d, i) => d.classList.toggle('on', i < DOTS[m]));
     MODE = m; $$('[data-cc]').forEach(el => count(el, papers(+el.dataset.cc, m)));
   }
@@ -1065,7 +1167,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
   /* الأسعار الحية: الباقات وقيمة CC وهدية التسجيل من لوحة الإدارة */
   const plan = (p, i) => { const feat = i === 0;
     return `<div class="plan${feat ? ' feat2' : ''}">${feat ? '<span class="badge">الأنسب للأستاذ</span>' : ''}<h3>باقة ${p.cc}</h3>
-      <div class="price"><b>${p.mad}</b><span>درهم · ${p.cc} CC</span>${feat ? '<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ann" d="M150 10 C 196 22 198 76 120 90 C 50 100 6 80 8 50 C 10 20 70 6 130 8 C 150 9 166 14 176 22" style="stroke:#FF6B5E;stroke-width:2.4"/></svg>' : ''}</div>
+      <div class="price"><b>${p.mad}</b><span>درهم مقابل ${p.cc} CC</span></div>
       <div><span class="cap" data-cc="${p.cc}">${papers(p.cc, MODE)}</span> <span class="capl">ورقة تقريبًا</span></div>
       <ul><li>تشحن متى شئت، بلا اشتراك</li><li>${feat ? 'لا ينتهي رصيدك بنهاية الشهر' : 'تكفي أقسامًا عدة في الدورة'}</li><li>دعم بالعربية</li></ul>
       <a class="btn ${feat ? 'red' : 'ghost'}" data-out href="/account/#signup">أنشئ حسابك ثم اشحن</a><a class="btn ${feat ? 'red' : 'ghost'}" data-t href="/account/#topup">اشحن رصيدك</a></div>`; };
@@ -1074,7 +1176,7 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
     const r = await fetch(C.SUPABASE_URL + '/rest/v1/rpc/public_pricing', {method: 'POST', headers: {apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json'}, body: '{}'});
     if (!r.ok) return; const d = await r.json();
     const b = +d.cc_per_usd, mo = d.modes || {};
-    if (b > 0) { CCM = {eco: +mo.economy || b, bal: +mo.balanced || b, pre: +mo.precision || b}; costs(); setMode(MODE); }
+    if (b > 0) { CCM = {eco: +mo.economy || b, bal: +mo.balanced || b, pre: +mo.precision || b}; costs(); setMode(MODE); hcost(); }
     const g = +d.grant_papers; if (g > 0) { $('#gpN').textContent = g; $$('[data-gpn]').forEach(e => e.textContent = g); }
     let L = (d.packages || []).filter(p => +p.cc > 0 && +p.mad > 0).map(p => ({cc: +p.cc, mad: +p.mad})).sort((a, b) => a.cc - b.cc);
     if (L.length > 2) { const mid = L.findIndex(p => p.cc >= 100), at = Math.max(0, Math.min(L.length - 2, mid < 0 ? 0 : mid)); L = L.slice(at, at + 2); }
@@ -1084,14 +1186,6 @@ icWho();addEventListener('pageshow',icWho);addEventListener('storage',icWho);
   } catch (e) {} })();
   $$('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode)); setMode('eco');
 
-  /* الملاحظات الجاهزة تتبدل وحدها */
-  const gn = $$('#gn span'); if (!RM) { let i = 0; setInterval(() => { gn[i % gn.length].classList.toggle('on'); i += 4; }, 1500); }
-
-  /* دائرة السعر و«20/20» تُرسمان حين تظهران */
-  const once = (el, fn) => { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, {threshold: .5}); o.observe(el); };
-  const pc = $('#priceCirc'); if (pc && !RM) { const L = pc.getTotalLength(); pc.style.strokeDasharray = L; pc.style.strokeDashoffset = L;
-    once(pc, () => tween(1000, k => pc.style.strokeDashoffset = L * (1 - k))); }
-  const fs = $('#finalScore'); once(fs, () => { fs.dataset.run = 'f'; write(fs, null, 'f'); });
 
 })();
 </script>

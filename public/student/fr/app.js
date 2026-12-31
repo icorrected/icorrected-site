@@ -100,7 +100,7 @@
     const marks = x.marks || [], col = { ok: "#1F9D5B", part: "#F4B740", bad: "#D2261C", blank: "#D2261C" };
     return `<a class="ex" href="#exam/${x.id}"><div class="ring ${x.absent ? "n" : ringCls(x.total, x.max)}" style="font-size:${String(num(x.total)).length > 3 ? 26 : 32}px">${x.absent ? "Abs" : esc(num(x.total))}</div>
       <div class="t"><b>${esc(x.title)}</b><small>${esc(x.subject || "")}${x.given ? " · " + dfmt(x.given) : ""}${x.mean != null ? " · moyenne de la classe " + num(x.mean) : ""}</small>
-      ${marks.length ? `<div class="qb">${marks.map(s => `<i style="background:${col[s] || "#E8E2D7"}"></i>`).join("")}</div>` : ""}</div>${ic("go")}</a>`;
+      ${marks.length ? `<div class="qb">${marks.map(s => `<i style="background:${col[s] || "#E3E3E6"}"></i>`).join("")}</div>` : ""}</div>${ic("go")}</a>`;
   }
   function chart(ex) {
     const pts = ex.filter(x => x.total != null && !x.absent).slice(0, 6).reverse();
@@ -111,7 +111,7 @@
     const mline = pts.every(x => m(x) != null) ? pts.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(m(x)).toFixed(1)}`).join(" ") : "";
     const d = g(pts[pts.length - 1]) - g(pts[0]);
     return `<div class="card"><div class="sec" style="margin-bottom:6px"><b style="font:500 15.5px 'Readex Pro'">Mes progrès</b><small style="color:${d >= 0 ? "var(--ok)" : "var(--red)"};font-weight:500">${d >= 0 ? "↑ +" : "↓ "}${num(d)} depuis le premier contrôle</small></div>
-      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}"><line x1="0" y1="${Y(10)}" x2="${W}" y2="${Y(10)}" stroke="#E8E2D7" stroke-dasharray="4 5"/>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}"><line x1="0" y1="${Y(10)}" x2="${W}" y2="${Y(10)}" stroke="#E3E3E6" stroke-dasharray="4 5"/>
       ${mline ? `<path d="${mline}" fill="none" stroke="#A39A8F" stroke-width="2" stroke-dasharray="3 5"/>` : ""}<path d="${line}" fill="none" stroke="#D2261C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       ${pts.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(g(x)).toFixed(1)}" r="${i === pts.length - 1 ? 6 : 4.5}" fill="${i === pts.length - 1 ? "#D2261C" : "#FFFEFB"}" stroke="#D2261C" stroke-width="2.5"/>`).join("")}</svg>
       <div style="display:flex;gap:14px;font-size:11.5px;color:var(--mut)"><span>━ Ma note (sur 20)</span>${mline ? "<span>┅ moyenne de la classe</span>" : ""}</div></div>`;
@@ -261,6 +261,8 @@
     try { S.me = await rpc("ss_me"); } catch (e) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg err">${esc(/Could not find|does not exist/.test(e.message) ? "L’espace élève ouvre bientôt." : errText(e))}</div>`; return; }
     if (S.me.on === false) { app.innerHTML = `<div class="top"><a class="logo" href="/"><i>iC</i><b>iCorrected</b></a></div><div class="msg info">L’espace élève est en pause. Réessaie plus tard.</div>`; return; }
     const st = S.me.state;                                    
+    S.cl = {}; if (st === "new" || S.me.waiting) try { S.cl = (await rpc("ss_claim_me")) || {}; } catch (e) {  }
+    if (st === "new" && S.cl.open) { if (APP) try { APP.state('{"out":true}'); } catch (e) {} return AC.claimed(); }
     if (st && st !== "active") { if (APP) try { APP.state('{"out":true}'); } catch (e) {} return st === "suspended" ? AC.closed() : AC.activate(); }
     if ((S.me.ask || []).length) return AC.ask(S.me.ask);
    
